@@ -26,7 +26,7 @@ function Logo({ href }: { href: string }) {
   return (
     <Link href={href} className="logo" aria-label="Stellarwiz home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={174} height={50} style={{ height: 50, width: 'auto', display: 'block' }} />
+      <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={174} height={50} style={{ height: 50, width: 'auto', display: 'block', alignSelf: 'flex-start', objectFit: 'contain' }} />
       <span className="logo-tag">Global connections, Excellent solutions!</span>
     </Link>
   )
@@ -338,6 +338,13 @@ export function Floaters({ country }: { country?: Country }) {
   )
 }
 
+const SOCIAL: [string, string, string][] = [
+  ['LinkedIn', 'https://www.linkedin.com/company/stellarwiz-global-solutions-ltd/', 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.11 1.36-2.11 2.75V21h-4z'],
+  ['X', 'https://x.com/stellarwiz', 'M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.4 4.74H5.58z'],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=61558147169222', 'M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.6V21z'],
+  ['Instagram', 'https://www.instagram.com/stellarwiz/', 'M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.75a3.05 3.05 0 1 1 0-6.1 3.05 3.05 0 0 1 0 6.1zm4.9-8.95a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 3.6c2.73 0 3.05 0 4.13.06 2.77.13 4.07 1.44 4.2 4.2.05 1.08.06 1.4.06 4.14s0 3.06-.06 4.14c-.13 2.75-1.42 4.07-4.2 4.2-1.08.05-1.4.06-4.13.06s-3.06 0-4.14-.06c-2.78-.13-4.07-1.45-4.2-4.2C3.61 15.06 3.6 14.73 3.6 12s0-3.06.06-4.14c.13-2.76 1.43-4.07 4.2-4.2C8.94 3.61 9.27 3.6 12 3.6zM12 2c-2.72 0-3.06 0-4.13.06-3.64.17-5.66 2.18-5.83 5.83C2 8.94 2 9.28 2 12s0 3.06.06 4.13c.17 3.64 2.18 5.66 5.83 5.83C8.94 22 9.28 22 12 22s3.06 0 4.13-.06c3.63-.17 5.66-2.18 5.82-5.83.06-1.07.07-1.41.07-4.13s0-3.06-.07-4.13c-.16-3.63-2.18-5.66-5.82-5.83C15.06 2 14.72 2 12 2z'],
+]
+
 export function Footer({ country }: { country?: Country }) {
   const cc = country?.code ?? 'uk'
   const phone = country ? phoneFor(country) : UK_PHONE
@@ -346,7 +353,7 @@ export function Footer({ country }: { country?: Country }) {
       <div className="wrap footer-cols">
         <div className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={160} height={46} style={{ height: 46, width: 'auto' }} loading="lazy" />
+          <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={160} height={46} style={{ height: 46, width: 'auto', alignSelf: 'flex-start', objectFit: 'contain' }} loading="lazy" />
           <p style={{ margin: 0, lineHeight: 1.6, maxWidth: 340 }}>Stellarwiz Global Solutions Pvt. Ltd. helps businesses worldwide with expert finance and accounting support, so they can focus on growth.</p>
           <address>UK-registered accounting outsourcing firm<br />Delivery centre: 11, Ashirwad Complex, B/h. Sardar Patel Seva Samaj, Nr. Mithakhali Six Roads, Ahmedabad 380006, India</address>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
@@ -354,10 +361,11 @@ export function Footer({ country }: { country?: Country }) {
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · Monday to Friday
           </p>
           <p className="social" style={{ margin: 0 }}>
-            <a href="https://www.linkedin.com/company/stellarwiz-global-solutions-ltd/" rel="noopener">LinkedIn</a>
-            <a href="https://x.com/stellarwiz" rel="noopener">X</a>
-            <a href="https://www.facebook.com/profile.php?id=61558147169222" rel="noopener">Facebook</a>
-            <a href="https://www.instagram.com/stellarwiz/" rel="noopener">Instagram</a>
+            {SOCIAL.map(([label, href, path]) => (
+              <a key={label} href={href} rel="noopener" aria-label={`Stellarwiz on ${label}`}>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={path} /></svg>
+              </a>
+            ))}
           </p>
         </div>
         <div>
