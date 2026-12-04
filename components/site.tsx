@@ -408,29 +408,41 @@ export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: str
 
 /** Directors and key stakeholders */
 export function Team() {
+  const facts = [
+    ['60+', 'years of combined practice'],
+    ['4', 'professional bodies: ICAI, ICMAI, CIMA, CIPFA'],
+    ['2023–24', 'ICMAI President on our board'],
+  ]
   return (
-    <section id="team" className="wrap" style={{ paddingTop: 80, paddingBottom: 80 }}>
-      <p className="eyebrow">Leadership</p>
-      <h2 className="h2" style={{ maxWidth: 820 }}>Qualified accountants lead every engagement.</h2>
-      <p className="lead" style={{ maxWidth: 820, marginBottom: 36 }}>Chartered accountants and cost &amp; management accountants with UK, US and Indian qualifications, and decades of combined practice between them.</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 20 }}>
-        {TEAM.map((m) => (
-          <article key={m.name} className="lift" style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 22, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={m.photo} alt={`${m.name}, ${m.role}`} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 4', objectFit: 'cover', objectPosition: 'top', background: 'var(--teal-tint)' }} />
-            <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-              <div>
-                <h3 style={{ margin: 0, fontSize: 21 }}>{m.name}</h3>
-                <p style={{ margin: '4px 0 0', color: 'var(--teal-text)', fontWeight: 700 }}>{m.role}</p>
+    <section id="team" className="dark leaders" aria-labelledby="team-title">
+      <Stars />
+      <div className="wrap section" style={{ position: 'relative' }}>
+        <div className="row" style={{ gap: 32, alignItems: 'flex-end', justifyContent: 'space-between' }}>
+          <div style={{ flex: '1 1 520px', minWidth: 0 }}>
+            <p className="eyebrow">Leadership</p>
+            <h2 id="team-title" className="h2" style={{ marginBottom: 0 }}>The people who sign off <span style={{ color: 'var(--cyan)' }}>on your work.</span></h2>
+          </div>
+          <dl className="leader-facts">
+            {facts.map(([n, l]) => <div key={n}><dt>{n}</dt><dd>{l}</dd></div>)}
+          </dl>
+        </div>
+        <ul className="leader-grid">
+          {TEAM.map((m) => (
+            <li key={m.name} className="leader" tabIndex={0}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={m.photo} alt="" loading="lazy" />
+              <div className="leader-body">
+                <p className="leader-role">{m.role}</p>
+                <h3>{m.name}</h3>
+                <ul className="leader-creds">{m.credentials.slice(0, 3).map((c) => <li key={c}>{c}</li>)}</ul>
+                <div className="leader-more">
+                  <p>{m.summary}</p>
+                  <p className="leader-focus">{m.focus}</p>
+                </div>
               </div>
-              <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6, fontSize: 15 }}>{m.summary}</p>
-              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {m.credentials.map((c) => <li key={c} style={{ background: 'var(--tint)', borderRadius: 99, padding: '5px 10px', fontSize: 12, fontWeight: 600 }}>{c}</li>)}
-              </ul>
-              <p style={{ margin: 'auto 0 0', fontSize: 13, color: 'var(--muted)' }}><b>Focus:</b> {m.focus}</p>
-            </div>
-          </article>
-        ))}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
