@@ -232,7 +232,7 @@ tr:last-child td { border-bottom: 0; }
 .leader-creds li { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); }
 .leader-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease, opacity 0.35s; opacity: 0; }
 .leader-more > * { overflow: hidden; min-height: 0; }
-.leader-more p { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--mist); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.leader-more p { margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--mist); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .leader-more .leader-focus { -webkit-line-clamp: 2; }
 .leader-creds { transition: opacity 0.3s; }
 @media (hover: hover) { .leader:hover .leader-creds, .leader:focus .leader-creds { display: none; } }

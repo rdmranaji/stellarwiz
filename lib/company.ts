@@ -16,7 +16,7 @@ export const TEAM: Person[] = [
     role: 'Founder & Director',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Malhar-Dalwadi.jpg',
     credentials: ['ACMA, CGMA (CIMA, UK)', 'Affiliate, CIPFA (UK)', 'FCMA (ICMAI)', 'MBA Finance', 'SAP FI-CO'],
-    summary: 'More than ten years in practice and the third generation of his family in cost and management accounting. He was the youngest Chairman of the ICMAI Ahmedabad Chapter (2021–23) and has served on ICMAI’s Western India Regional Council professional development committee.',
+    summary: 'Third-generation cost and management accountant with 10+ years in practice. Youngest-ever Chairman of the ICMAI Ahmedabad Chapter (2021–23).',
     focus: 'Cost accounting, MIS, budgeting, audit, GST advisory',
   },
   {
@@ -24,7 +24,7 @@ export const TEAM: Person[] = [
     role: 'Co-Founder',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Suraj-Jain.jpg',
     credentials: ['FCA (ICAI)', 'DISA (ICAI)', 'Forensic Accounting & Fraud Detection (ICAI)', 'Qualified Independent Director'],
-    summary: 'More than eight years in tax, audit and advisory for individuals, partnerships, companies and public bodies, with clients in the UK, US and India.',
+    summary: '8+ years in tax, audit and advisory for businesses and public bodies, with clients in the UK, US and India.',
     focus: 'Tax, audit, advisory',
   },
   {
@@ -40,7 +40,7 @@ export const TEAM: Person[] = [
     role: 'Strategic Advisor',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Ashwinbhai-1.jpg',
     credentials: ['FCMA (ICMAI)', 'B.Sc.', 'President, ICMAI 2023–24'],
-    summary: 'More than three decades in cost accountancy and general management. President of the Institute of Cost Accountants of India for 2023–24, a former member of its Central Council, and chair of its first Cost Accounting Standards Board.',
+    summary: '30+ years in cost accountancy and general management. ICMAI President 2023–24 and first chair of its Cost Accounting Standards Board.',
     focus: 'Management consultancy, cost and management systems, process outsourcing',
   },
 ]
