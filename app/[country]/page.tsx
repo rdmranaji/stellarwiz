@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PriceBuilder } from '@/components/client'
 import {
-  FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, TrustMarquee, WhoWeServe,
+  EngagementModels, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe,
 } from '@/components/site'
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries'
 import { HUBS, MAIN_FAQS, PAGES, RATES } from '@/lib/pages'
@@ -52,12 +52,15 @@ export default async function CountryHub({ params }: Props) {
           <p style={{ marginTop: 24, color: 'var(--body)' }}>Weighing it up? {guides.map((g) => <a key={g.slug} href={p(cc, g.slug)} style={{ fontWeight: 700 }}>{g.h1}</a>)}</p>
         )}
       </section>
+      <ServiceCatalogue country={c} />
       <Problems />
       <Pod />
+      <Team />
       <Security country={c} />
       <section className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
         <PriceBuilder country={cc} quoteHref={p(cc, 'contact') + '?trial=1'} />
       </section>
+      <EngagementModels country={c} />
       <WhoWeServe country={c} />
       <HowItWorks />
       <Proof />

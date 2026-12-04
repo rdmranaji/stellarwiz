@@ -4,6 +4,7 @@ import {
 } from '@/lib/countries'
 import { CLIENT_TYPES, INDUSTRIES, PAGES, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
+import { ENGAGEMENT_MODELS, SERVICE_GROUPS, SOFTWARE, TEAM } from '@/lib/company'
 import { CountryPicker, HeroMap, RotatingWord } from './client'
 
 const STAR = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'
@@ -86,6 +87,7 @@ export function Hero({ country }: { country?: Country }) {
           </div>
           <div className="hero-facts">
             {fromPrice}
+            <span><b>Up to 50%</b> lower operating costs</span>
             <span><b>ISO 27001</b> data security</span>
             <span><b>QuickBooks, Xero, Sage, Zoho</b></span>
           </div>
@@ -114,7 +116,7 @@ export function Wave({ fill = '#fff' }: { fill?: string }) {
   )
 }
 
-const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London 2024 & 2025', 'GDPR-first handling', 'QuickBooks', 'Xero', 'Sage', 'Zoho Books']
+const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London 2024 & 2025', 'Led by CA & CMA directors', 'GDPR-first handling', 'Xero', 'QuickBooks', 'Sage', 'IRIS', 'CCH', 'TaxCalc', 'BrightPay', 'FreeAgent', 'Zoho Books']
 
 export function TrustMarquee() {
   const row = TRUST_ITEMS.flatMap((t, i) => [<span key={t}>{t}</span>, <span key={i + 's'} aria-hidden="true">★</span>])
@@ -255,7 +257,7 @@ export function HowItWorks() {
   const steps = [
     ['Quick call', 'Tell us what’s piling up, what software you use and how you review work.'],
     ['10 days, free', 'Send us real files. Judge the work before you spend anything.'],
-    ['Secure setup', 'NDA signed, access set up the way your IT team wants it.'],
+    ['Secure handover', 'NDA signed, access set up your way. We collect records from your outgoing bookkeeper and migrate your files.'],
     ['Grow at your pace', 'Add people before busy season. Scale back after.'],
   ]
   return (
@@ -400,6 +402,72 @@ export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: str
         {children}
       </div>
       <Wave />
+    </section>
+  )
+}
+
+/** Directors and key stakeholders */
+export function Team() {
+  return (
+    <section id="team" className="wrap" style={{ paddingTop: 80, paddingBottom: 80 }}>
+      <p className="eyebrow">Leadership</p>
+      <h2 className="h2" style={{ maxWidth: 820 }}>Qualified accountants lead every engagement.</h2>
+      <p className="lead" style={{ maxWidth: 820, marginBottom: 36 }}>Chartered accountants and cost &amp; management accountants with UK, US and Indian qualifications, and decades of combined practice between them.</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 20 }}>
+        {TEAM.map((m) => (
+          <article key={m.name} className="lift" style={{ background: '#fff', border: '1px solid var(--line)', borderRadius: 22, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={m.photo} alt={`${m.name}, ${m.role}`} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 4', objectFit: 'cover', objectPosition: 'top', background: 'var(--teal-tint)' }} />
+            <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: 21 }}>{m.name}</h3>
+                <p style={{ margin: '4px 0 0', color: 'var(--teal-text)', fontWeight: 700 }}>{m.role}</p>
+              </div>
+              <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6, fontSize: 15 }}>{m.summary}</p>
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {m.credentials.map((c) => <li key={c} style={{ background: 'var(--tint)', borderRadius: 99, padding: '5px 10px', fontSize: 12, fontWeight: 600 }}>{c}</li>)}
+              </ul>
+              <p style={{ margin: 'auto 0 0', fontSize: 13, color: 'var(--muted)' }}><b>Focus:</b> {m.focus}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Every service Stellarwiz offers (from stellarwiz.com) */
+export function ServiceCatalogue({ country }: { country?: Country }) {
+  return (
+    <section className="tint">
+      <div className="wrap section">
+        <p className="eyebrow">Everything we do</p>
+        <h2 className="h2">Sixteen services, one team.</h2>
+        <div className="row" style={{ gap: 24, marginTop: 24 }}>
+          {SERVICE_GROUPS.map((g) => (
+            <div key={g.title} className="grow" style={{ background: '#fff', borderRadius: 20, padding: 28 }}>
+              <h3 style={{ margin: '0 0 16px', fontSize: 21 }}>{g.title}</h3>
+              <ul className="ticks" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p style={{ marginTop: 20, color: 'var(--body)' }}>Work across {SOFTWARE.join(', ')}. {country && <a href={p(country.code, 'contact')} style={{ fontWeight: 700 }}>Ask about any service →</a>}</p>
+      </div>
+    </section>
+  )
+}
+
+export function EngagementModels({ country }: { country?: Country }) {
+  return (
+    <section className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
+      <p className="eyebrow">Ways to work with us</p>
+      <h2 className="h2">Four engagement models. Switch any time.</h2>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18, marginTop: 24 }}>
+        {ENGAGEMENT_MODELS.map(([t, d]) => (
+          <div key={t} className="card lift"><h3 style={{ margin: '0 0 8px', fontSize: 20 }}>{t}</h3><p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6 }}>{d}</p></div>
+        ))}
+      </div>
+      {country && <p style={{ marginTop: 18 }}><a href={p(country.code, 'pricing')} style={{ fontWeight: 700 }}>See {country.currency} pricing →</a></p>}
     </section>
   )
 }

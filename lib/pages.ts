@@ -27,7 +27,7 @@ export type SitePage = {
 
 const SECURITY_FAQ: Faq = {
   q: 'How do you keep client data secure?',
-  a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Access is set up the way your IT team wants it, and an NDA is signed before any work starts.',
+  a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Staff work behind firewalls and VPN, USB drives and printers are disabled, all activity is logged, the office has 24/7 CCTV, and an NDA is signed before any work starts.',
 }
 const TRIAL_FAQ: Faq = {
   q: 'Can we try you before committing?',
@@ -46,7 +46,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       intent: 'Comparing',
       answer: 'Stellarwiz gives UK accountancy practices a dedicated offshore team for bookkeeping, VAT, year-end accounts, Self Assessment and payroll. Your team works in your software and follows your checklists, and a senior reviewer checks every file before it comes back. We are ISO 27001 certified and GDPR compliant, and the first 10 days are free.',
       includes: ['Bookkeeping and bank reconciliations', 'VAT returns under Making Tax Digital', 'Limited company year-end accounts', 'Self Assessment tax returns', 'Payroll and RTI submissions', 'Management accounts'],
-      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in Xero, QuickBooks, Sage and Zoho Books. [Confirm other UK tools such as IRIS, CCH, TaxCalc with Stellarwiz.]' }, TRIAL_FAQ],
+      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team uses Xero, QuickBooks, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent and Zoho for accounts and tax, and BrightPay, Moneysoft and Capium for payroll.' }, TRIAL_FAQ],
     },
     {
       key: 'year-end', slug: 'year-end-accounts-outsourcing', kind: 'service',
@@ -130,7 +130,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       intent: 'Deciding',
       answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $11 an hour and the first 10 days are free.',
       includes: ['Bookkeeping and month-end close', '1040, 1120, 1120-S and 1065 preparation', 'Payroll processing', 'Multi-state sales tax', 'Financial statements'],
-      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in QuickBooks, Xero, Sage and Zoho Books. [Confirm tax software such as UltraTax, Lacerte, Drake, ProConnect with Stellarwiz.]' }, TRIAL_FAQ],
+      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in QuickBooks Online and Desktop, Xero, Sage and Zoho Books. [Confirm US tax software such as UltraTax, Lacerte, Drake, ProConnect with Stellarwiz.]' }, TRIAL_FAQ],
     },
     {
       key: 'bookkeeping', slug: 'outsourced-bookkeeping-services', kind: 'service',
@@ -439,8 +439,9 @@ export const CLIENT_TYPES = [
 
 export const MAIN_FAQS: Faq[] = [
   { q: 'What accounting and finance services do you offer?', a: 'Bookkeeping, accounts payable and receivable, bank reconciliations, payroll, VAT and sales tax, year-end accounts, tax return preparation, management reporting and month-end close. Tell us what’s piling up and we’ll match the right people to it.' },
-  { q: 'How do you keep our data secure and compliant?', a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Access is set up the way your IT team wants it, and an NDA is signed before any work starts.' },
-  { q: 'What qualifications and software experience does your team have?', a: '[Team qualifications to confirm with Stellarwiz.] We work daily in QuickBooks, Xero, Sage and Zoho Books, and we are an ACCA Approved Employer (Gold) for trainee development.' },
+  { q: 'How do you keep our data secure and compliant?', a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Staff work behind firewalls and VPN, USB drives and printers are disabled, all activity is logged, the office has 24/7 CCTV, and an NDA is signed before any work starts.' },
+  { q: 'What qualifications and software experience does your team have?', a: 'Stellarwiz is led by chartered accountants (ICAI) and cost and management accountants (ICMAI, CIMA/CGMA, CIPFA affiliate), with directors bringing 8 to 30+ years of practice. Our team works daily in Xero, QuickBooks Online and Desktop, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent, Zoho, BrightPay, Moneysoft, Capium and KashFlow. We are also an ACCA Approved Employer (Gold) for trainee development.' },
   { q: 'How do you make sure the work is accurate and on time?', a: 'Every file goes through a preparer, then a senior reviewer, before it reaches you. Your engagement manager tracks deadlines and sends a weekly update.' },
-  { q: 'How does pricing work, and how do we get started?', a: 'Choose dedicated full-time, part-time, hourly, or a fixed price per job. Start with a 10-day free trial on real work, then onboard in about two weeks.' },
+  { q: 'How does pricing work, and how do we get started?', a: 'Choose a dedicated resource, fixed hours each month, per hour, or a fixed price per job, and switch between them any time. Start with a free trial on real work. We then handle the handover from your outgoing bookkeeper and onboard you in about two weeks.' },
+  { q: 'Who leads Stellarwiz?', a: 'Founder and Director CMA Malhar Dalwadi, Co-Founder CA Suraj Jain, Director CA Shuchi Dalwadi and Strategic Advisor CMA Ashwin Dalwadi, President of ICMAI for 2023–24.' },
 ]
