@@ -25,9 +25,8 @@ export function Stars() {
 function Logo({ href }: { href: string }) {
   return (
     <Link href={href} className="logo" aria-label="Stellarwiz home">
-      <span className="logo-word">Stellar<span>wiz</span>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{ marginLeft: 2, marginTop: -6 }}><path d={STAR} fill="none" stroke="#5BD0E0" strokeWidth="2" strokeLinejoin="round" /></svg>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={174} height={50} style={{ height: 50, width: 'auto', display: 'block' }} />
       <span className="logo-tag">Global connections, Excellent solutions!</span>
     </Link>
   )
@@ -346,7 +345,8 @@ export function Footer({ country }: { country?: Country }) {
     <footer className="footer">
       <div className="wrap footer-cols">
         <div className="brand">
-          <p style={{ margin: 0, fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: 24, color: '#fff' }}>Stellar<span style={{ color: 'var(--cyan)' }}>wiz</span></p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={160} height={46} style={{ height: 46, width: 'auto' }} loading="lazy" />
           <p style={{ margin: 0, lineHeight: 1.6, maxWidth: 340 }}>Stellarwiz Global Solutions Pvt. Ltd. helps businesses worldwide with expert finance and accounting support, so they can focus on growth.</p>
           <address>UK-registered accounting outsourcing firm<br />Delivery centre: 11, Ashirwad Complex, B/h. Sardar Patel Seva Samaj, Nr. Mithakhali Six Roads, Ahmedabad 380006, India</address>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
