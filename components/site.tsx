@@ -1,0 +1,405 @@
+import Link from 'next/link'
+import {
+  COUNTRIES, EMAIL, INDIA_PHONE, UK_PHONE, UK_WHATSAPP, phoneFor, telHref, waHref, type Country,
+} from '@/lib/countries'
+import { CLIENT_TYPES, INDUSTRIES, PAGES, type Faq } from '@/lib/pages'
+import { p } from '@/lib/seo'
+import { CountryPicker, HeroMap, RotatingWord } from './client'
+
+const STAR = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'
+
+export function JsonLd({ data }: { data: object | object[] }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+}
+
+export function Stars() {
+  const pts = [[6, 22], [14, 68], [38, 12], [47, 84], [92, 18], [96, 76], [58, 40]]
+  return (
+    <svg aria-hidden="true" className="stars" width="100%" height="100%" preserveAspectRatio="none">
+      {pts.map(([x, y], i) => <circle key={i} className="swt" cx={`${x}%`} cy={`${y}%`} r={i % 2 ? 1.2 : 1.6} fill="#fff" style={{ animationDelay: `${(i * 0.7) % 2.5}s` }} />)}
+    </svg>
+  )
+}
+
+function Logo({ href }: { href: string }) {
+  return (
+    <Link href={href} className="logo" aria-label="Stellarwiz home">
+      <span className="logo-word">Stellar<span>wiz</span>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{ marginLeft: 2, marginTop: -6 }}><path d={STAR} fill="none" stroke="#5BD0E0" strokeWidth="2" strokeLinejoin="round" /></svg>
+      </span>
+      <span className="logo-tag">Global connections, Excellent solutions!</span>
+    </Link>
+  )
+}
+
+/** Top bar + navigation. Inside a country, every link stays in that country's folder. */
+export function Header({ country }: { country?: Country }) {
+  const cc = country?.code
+  const links = cc
+    ? [
+        ['Services', p(cc) + '#services'], ['Pricing', p(cc, 'pricing')], ['Industries', p(cc, 'industries')],
+        ['About', p(cc, 'about')], ['Blog', p(cc, 'blog')], ['Contact', p(cc, 'contact')],
+      ]
+    : [['Markets', '#markets'], ['Security', '#security'], ['Industries', '#industries'], ['How it works', '#how-it-works'], ['FAQ', '#faq']]
+  const phone = country ? phoneFor(country) : UK_PHONE
+  const trial = cc ? p(cc, 'contact') + '?trial=1' : '#markets'
+  return (
+    <>
+      <div className="topbar">
+        <div className="wrap">
+          <span>ISO 9001 &amp; ISO 27001 certified · ACCA Approved Employer (Gold){country ? ` · ${country.name}` : ' · UK, US, Canada, Australia, NZ, Europe'}</span>
+          <span className="links">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={telHref(phone)}>{phone}</a>
+            <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} style={{ color: 'var(--cyan-soft)', fontWeight: 700 }}>WhatsApp</a>
+          </span>
+        </div>
+      </div>
+      <header className="navyband" style={{ overflow: 'visible' }}>
+        <nav aria-label="Main" className="wrap nav">
+          <Logo href={cc ? p(cc) : '/'} />
+          <div className="menu">{links.map(([l, h]) => <a key={l} href={h}>{l}</a>)}</div>
+          <div className="nav-cta">
+            <CountryPicker current={cc} />
+            <a className="btn btn-cyan" href={trial} style={{ fontSize: 15, padding: '13px 22px' }}>Try free for 10 days</a>
+          </div>
+        </nav>
+      </header>
+    </>
+  )
+}
+
+export function Hero({ country }: { country?: Country }) {
+  const cc = country?.code
+  const fromPrice = cc === 'us' ? <span><b>From $11</b> an hour</span> : <span><b>10 days</b> free trial</span>
+  return (
+    <section className="navyband" aria-label="Introduction" style={{ marginTop: -1 }}>
+      <Stars />
+      <div className="wrap hero">
+        <div className="swr" style={{ flex: '1 1 520px', minWidth: 0 }}>
+          <p className="pill"><span className="dot" />{country ? `Outsourced accounting for ${country.name === 'Europe' ? 'European' : country.name} firms` : 'Finance & accounting outsourcing partner since 2023'}</p>
+          <h1>More hands for <RotatingWord />.<br />Without another hire.</h1>
+          <p className="hero-sub">Accounting firms, CPA and CA practices, and growing businesses use our qualified accountants to work in their software, follow their checklists and send back work that’s already been reviewed. You stay in charge. We just take the pile off your desk.</p>
+          <div className="hero-ctas">
+            <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start your 10-day free trial</a>
+            <a className="btn btn-ghost" href={cc ? p(cc, 'pricing') : '#markets'}>See what it costs</a>
+          </div>
+          <div className="hero-facts">
+            {fromPrice}
+            <span><b>ISO 27001</b> data security</span>
+            <span><b>QuickBooks, Xero, Sage, Zoho</b></span>
+          </div>
+        </div>
+        <div style={{ flex: '1 1 480px', minWidth: 0, position: 'relative' }}>
+          <HeroMap />
+          <div className="float-card" style={{ left: 0, bottom: 6, display: 'flex', gap: 10, alignItems: 'center' }}>
+            <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 8, background: '#DCFCE7', color: '#15803D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>✓</span>
+            <span><b style={{ display: 'block', color: 'var(--ink)' }}>Bank reconciliation</b>Reviewed and back in your inbox</span>
+          </div>
+          <div className="float-card" style={{ right: 0, top: 4, animationDelay: '2s' }}>
+            <b style={{ display: 'block' }}>Payroll run</b><span>Checked by a senior reviewer</span>
+          </div>
+        </div>
+      </div>
+      <Wave />
+    </section>
+  )
+}
+
+export function Wave({ fill = '#fff' }: { fill?: string }) {
+  return (
+    <svg aria-hidden="true" className="wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path d="M0,90 L0,40 C320,95 620,0 960,30 C1180,50 1320,70 1440,40 L1440,90 Z" fill={fill} />
+    </svg>
+  )
+}
+
+const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London 2024 & 2025', 'GDPR-first handling', 'QuickBooks', 'Xero', 'Sage', 'Zoho Books']
+
+export function TrustMarquee() {
+  const row = TRUST_ITEMS.flatMap((t, i) => [<span key={t}>{t}</span>, <span key={i + 's'} aria-hidden="true">★</span>])
+  return (
+    <section aria-label="Certifications and software" className="marquee">
+      <div className="marquee-track">{row}<span aria-hidden="true" style={{ display: 'contents' }}>{row}</span></div>
+    </section>
+  )
+}
+
+export function Problems() {
+  const items = [
+    ['“It’s February and I’m still interviewing for a senior.”', 'Good accountants are hard to find and slow to hire. Ours are ready in days, not months.'],
+    ['“My best people spend Fridays doing bank recs.”', 'Hand the routine work to us and give your team their time back for clients and advisory.'],
+    ['“We turned away two new clients last month.”', 'Say yes to growth. Add capacity when you need it and scale back when you don’t.'],
+  ]
+  return (
+    <section className="wrap" style={{ paddingTop: 56, paddingBottom: 80 }}>
+      <p className="eyebrow">Sound familiar?</p>
+      <h2 className="h2" style={{ maxWidth: 760, marginBottom: 36 }}>Busy season isn’t the problem. Being short-staffed during it is.</h2>
+      <div className="row">
+        {items.map(([q, a]) => (
+          <div key={q} className="card lift grow">
+            <p style={{ margin: 0, fontFamily: 'var(--font-head)', fontSize: 21, fontWeight: 700, lineHeight: 1.4 }}>{q}</p>
+            <p style={{ margin: '14px 0 0', color: 'var(--muted)', lineHeight: 1.6 }}>{a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+export function Pod() {
+  const steps = [
+    ['1', 'Preparer', 'Does the work in your software, to your checklist', 'var(--navy)'],
+    ['2', 'Senior reviewer', 'Checks it, fixes it, signs it off', 'var(--teal)'],
+    ['3', 'Engagement manager', 'One person to talk to. Weekly updates.', 'var(--night)'],
+  ]
+  return (
+    <section className="tint">
+      <div className="wrap section row" style={{ gap: 56, alignItems: 'center' }}>
+        <div style={{ flex: '1 1 440px', minWidth: 0 }}>
+          <p className="eyebrow">The Stellarwiz pod</p>
+          <h2 className="h2">Every file gets checked twice before it reaches you.</h2>
+          <p className="lead">You don’t just get one person. You get a small team around your work: someone who prepares it, a senior who reviews it, and a manager you can call when something’s unclear. That’s how we keep quality steady when volumes spike, and why we hold ISO 9001 certification.</p>
+        </div>
+        <ol className="pod" style={{ flex: '1 1 440px', minWidth: 0 }}>
+          {steps.map(([n, t, d, bg], i) => (
+            <li key={n} style={{ display: 'contents' }}>
+              {i > 0 && <span aria-hidden="true" className="link" style={{ display: 'block', height: 28, marginLeft: 47, borderLeft: '2px dashed #9fd9e3' }} />}
+              <div className="step lift" style={{ background: '#fff', borderRadius: 18, padding: '22px 24px', display: 'flex', gap: 18, alignItems: 'center', boxShadow: '0 8px 24px rgba(28,66,129,.07)' }}>
+                <span className="num" style={{ background: bg }}>{n}</span>
+                <div><b style={{ fontSize: 18 }}>{t}</b><div style={{ color: 'var(--muted)', fontSize: 15, marginTop: 2 }}>{d}</div></div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+export function Security({ country }: { country?: Country }) {
+  return (
+    <section id="security" className="dark" aria-label="Certifications and data security">
+      <div className="wrap section row" style={{ gap: 48, alignItems: 'center' }}>
+        <div style={{ flex: '1 1 420px', minWidth: 0 }}>
+          <p className="eyebrow">Why firms trust us with their ledgers</p>
+          <h2 className="h2">Your clients’ data stays locked down. Audited, not just promised.</h2>
+          <p className="lead">We run on certified processes for quality and information security, and we follow GDPR to the letter. That’s also why you won’t find client logos on this site: we don’t name the firms we work for. Ask us and we’ll walk you through our controls on a call.</p>
+          {country && <a href={p(country.code, 'data-security')} style={{ display: 'inline-block', marginTop: 24, fontWeight: 700, color: 'var(--cyan-soft)', textDecoration: 'none' }}>Read our data security &amp; GDPR approach →</a>}
+        </div>
+        <div className="trust-grid" style={{ flex: '1 1 480px', minWidth: 0 }}>
+          <div className="trust"><b>ISO 27001</b><span>Certified information security management</span></div>
+          <div className="trust"><b>ISO 9001</b><span>Certified quality management, so every file follows the same process</span></div>
+          <div className="trust"><b>ACCA Gold</b><span>Approved Employer, Trainee Development</span></div>
+          <div className="trust"><b>Accountex</b><span>Exhibited at ExCeL London in 2024 and 2025</span></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Six country cards, UK first. On the global home these route to each country hub. */
+export function Markets({ current }: { current?: Country }) {
+  return (
+    <section id="markets" className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
+      <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 32 }}>
+        <div><p className="eyebrow">Where we work</p><h2 className="h2" style={{ marginBottom: 0 }}>Six markets. Local rules. One team.</h2></div>
+        <p style={{ margin: 0, color: 'var(--body)', maxWidth: 420, lineHeight: 1.6 }}>We open the page for your country automatically, with local services, deadlines and pricing in your currency.</p>
+      </div>
+      <div className="markets">
+        {COUNTRIES.map((c, i) => {
+          const main = PAGES[c.code][0]
+          return (
+            <a key={c.code} href={p(c.code)} className={`market lift${(current ? c.code === current.code : i === 0) ? ' featured' : ''}`}>
+              <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="code">{c.code.toUpperCase()}</span>
+                <span className="tag">{c.code === 'us' ? 'From $11/hr' : `Pricing in ${c.currency}`}</span>
+              </span>
+              <span style={{ fontSize: 20, fontWeight: 700 }}>{c.name}</span>
+              <span className="focus">{c.focus}</span>
+              <span className="sr-only">{main.h1}</span>
+            </a>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+export function WhoWeServe({ country }: { country?: Country }) {
+  return (
+    <section id="industries" className="tint" aria-label="Who we serve and industries">
+      <div className="wrap section row" style={{ gap: 56 }}>
+        <div style={{ flex: '1 1 340px', minWidth: 0 }}>
+          <p className="eyebrow">Who we work with</p>
+          <h2 className="h2" style={{ fontSize: 38 }}>Built for firms. Ready for businesses too.</h2>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
+            {CLIENT_TYPES.map((t) => <li key={t} style={{ display: 'flex', gap: 10, alignItems: 'center', fontSize: 16, fontWeight: 600 }}><span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--teal)', flex: 'none' }} />{t}</li>)}
+          </ul>
+        </div>
+        <div style={{ flex: '2 1 560px', minWidth: 0 }}>
+          <p className="eyebrow">Industries we know</p>
+          <h2 className="h2" style={{ fontSize: 38 }}>Your clients’ sector, already familiar to us.</h2>
+          <div className="chips">
+            {INDUSTRIES.map((ind) => country
+              ? <a key={ind.slug} className="chip" href={p(country.code, 'industries', ind.slug)}>{ind.name}</a>
+              : <span key={ind.slug} className="chip">{ind.name}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function HowItWorks() {
+  const steps = [
+    ['Quick call', 'Tell us what’s piling up, what software you use and how you review work.'],
+    ['10 days, free', 'Send us real files. Judge the work before you spend anything.'],
+    ['Secure setup', 'NDA signed, access set up the way your IT team wants it.'],
+    ['Grow at your pace', 'Add people before busy season. Scale back after.'],
+  ]
+  return (
+    <section id="how-it-works" className="tint">
+      <div className="wrap section">
+        <p className="eyebrow center">How it works</p>
+        <h2 className="h2 center" style={{ maxWidth: 720, margin: '10px auto 48px' }}>From first call to a working team in about two weeks.</h2>
+        <ol className="steps">
+          {steps.map(([t, d], i) => <li key={t}><span className={`circle${i === 1 ? ' on' : ''}`}>{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/** Reviews: GDPR means no client names, so we use first-name Google reviews. */
+export function Proof() {
+  return (
+    <section className="wrap row" style={{ paddingTop: 96, paddingBottom: 48, gap: 24 }}>
+      <figure className="lift" style={{ flex: '2 1 560px', margin: 0, background: 'var(--teal-tint)', borderRadius: 24, padding: 44 }}>
+        <blockquote style={{ margin: 0, fontFamily: 'var(--font-head)', fontSize: 26, lineHeight: 1.45, fontWeight: 600 }}>
+          <span className="placeholder">[Google review quote, in the reviewer’s own words]</span>
+        </blockquote>
+        <figcaption style={{ marginTop: 22, color: 'var(--body)' }}><b className="placeholder">[First name]</b>, <span className="placeholder">[type of firm, country]</span> · <span style={{ color: 'var(--teal-text)', fontWeight: 700 }}>Google review</span></figcaption>
+      </figure>
+      <div className="lift" style={{ flex: '1 1 300px', background: 'var(--navy)', color: '#fff', borderRadius: 24, padding: 36, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
+        <p className="eyebrow" style={{ color: 'var(--cyan-soft)' }}>Why no client logos?</p>
+        <p style={{ margin: 0, color: 'var(--mist)', lineHeight: 1.6 }}>Under GDPR we don’t publish the names of the firms we work for. Our Google reviews come from real clients, in their own words.</p>
+        <a href="https://share.google/v2dGnRlKA4KoRt90H" style={{ color: '#fff', fontWeight: 700 }} rel="noopener">Read our Google reviews →</a>
+      </div>
+    </section>
+  )
+}
+
+export function FaqList({ faqs, title = 'What firms ask us first', contactHref }: { faqs: Faq[]; title?: string; contactHref?: string }) {
+  return (
+    <section id="faq" className="wrap row" style={{ paddingTop: 48, paddingBottom: 96, gap: 48 }}>
+      <div style={{ flex: '1 1 340px' }}>
+        <p className="eyebrow">Good questions</p>
+        <h2 className="h2">{title}</h2>
+        {contactHref && <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6 }}>Can’t see yours? <a href={contactHref}>Ask us directly</a>. A real person replies.</p>}
+      </div>
+      <div className="faq" style={{ flex: '2 1 560px' }}>
+        {faqs.map((f, i) => <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+  )
+}
+
+export function FinalCta({ country }: { country?: Country }) {
+  const cc = country?.code
+  return (
+    <section className="navyband">
+      <Stars />
+      <div className="wrap center" style={{ maxWidth: 960, paddingTop: 96, paddingBottom: 104, position: 'relative' }}>
+        <h2 style={{ margin: 0, fontSize: 'clamp(32px,4.4vw,48px)', letterSpacing: '-1.5px', lineHeight: 1.1 }}>Send us next week’s pile.<br /><span style={{ color: 'var(--cyan)' }}>We’ll show you what we can do.</span></h2>
+        <p style={{ margin: '20px auto 0', color: 'var(--mist)', fontSize: 18, maxWidth: 560, lineHeight: 1.6 }}>Ten days, real work, no cost. If it’s not a fit, you’ve lost nothing.</p>
+        <div className="hero-ctas" style={{ justifyContent: 'center' }}>
+          <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start my free trial</a>
+          <a className="btn btn-ghost" href={cc ? p(cc, 'contact') + '?call=1' : '#markets'}>Book a consultation</a>
+          <a className="btn btn-ghost" href={waHref(country?.whatsapp ?? UK_WHATSAPP)}>Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Floaters({ country }: { country?: Country }) {
+  return (
+    <div className="floaters">
+      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z" /></svg>
+      </a>
+      {/* Live chat: connect the chosen chat widget (e.g. Tawk.to, Crisp, HubSpot) here */}
+      <a href={country ? p(country.code, 'contact') : '#markets'} aria-label="Send us a message" style={{ background: 'var(--navy)' }}>
+        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
+      </a>
+    </div>
+  )
+}
+
+export function Footer({ country }: { country?: Country }) {
+  const cc = country?.code ?? 'uk'
+  const phone = country ? phoneFor(country) : UK_PHONE
+  return (
+    <footer className="footer">
+      <div className="wrap footer-cols">
+        <div className="brand">
+          <p style={{ margin: 0, fontFamily: 'var(--font-head)', fontWeight: 800, fontSize: 24, color: '#fff' }}>Stellar<span style={{ color: 'var(--cyan)' }}>wiz</span></p>
+          <p style={{ margin: 0, lineHeight: 1.6, maxWidth: 340 }}>Stellarwiz Global Solutions Pvt. Ltd. helps businesses worldwide with expert finance and accounting support, so they can focus on growth.</p>
+          <address>UK-registered accounting outsourcing firm<br />Delivery centre: 11, Ashirwad Complex, B/h. Sardar Patel Seva Samaj, Nr. Mithakhali Six Roads, Ahmedabad 380006, India</address>
+          <p style={{ margin: 0, lineHeight: 1.7 }}>
+            <a href={telHref(phone)}>{phone}</a> · <a href={telHref(INDIA_PHONE)}>IN {INDIA_PHONE}</a><br />
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · Monday to Friday
+          </p>
+          <p className="social" style={{ margin: 0 }}>
+            <a href="https://www.linkedin.com/company/stellarwiz-global-solutions-ltd/" rel="noopener">LinkedIn</a>
+            <a href="https://x.com/stellarwiz" rel="noopener">X</a>
+            <a href="https://www.facebook.com/profile.php?id=61558147169222" rel="noopener">Facebook</a>
+            <a href="https://www.instagram.com/stellarwiz/" rel="noopener">Instagram</a>
+          </p>
+        </div>
+        <div>
+          <h2>Markets</h2>
+          {COUNTRIES.map((c) => <a key={c.code} href={p(c.code)}>{c.name}</a>)}
+        </div>
+        <div>
+          <h2>Services{country ? ` (${country.shortName})` : ''}</h2>
+          {PAGES[cc].filter((pg) => pg.kind !== 'guide').map((pg) => <a key={pg.slug} href={p(cc, pg.slug)}>{pg.kind === 'pricing' ? 'Pricing' : pg.h1.replace(/ for .*$/, '')}</a>)}
+        </div>
+        <div>
+          <h2>Company</h2>
+          <a href={p(cc, 'about')}>About</a>
+          <a href={p(cc, 'industries')}>Industries</a>
+          <a href={p(cc, 'data-security')}>Data security &amp; GDPR</a>
+          <a href={p(cc, 'faq')}>FAQ</a>
+          <a href={p(cc, 'blog')}>Blog</a>
+          <a href={p(cc, 'contact')}>Contact</a>
+        </div>
+      </div>
+      <div className="footer-base">
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span>
+          <span className="credit">Website designed &amp; powered by <a href="https://globalwebguru.com" rel="noopener">Global Web Guru</a></span>
+        </div>
+      </div>
+    </footer>
+  )
+}
+
+/** Dark header band for inner pages: breadcrumb, H1 and the 40–60 word direct answer */
+export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: string; href: string }[]; h1: string; answer?: string; children?: React.ReactNode }) {
+  return (
+    <section className="navyband" style={{ marginTop: -1 }}>
+      <Stars />
+      <div className="wrap page-hero">
+        <nav aria-label="Breadcrumb">
+          <ol className="crumbs">{crumbs.map((c, i) => <li key={c.href}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}</ol>
+        </nav>
+        <h1>{h1}</h1>
+        {answer && <p className="answer">{answer}</p>}
+        {children}
+      </div>
+      <Wave />
+    </section>
+  )
+}

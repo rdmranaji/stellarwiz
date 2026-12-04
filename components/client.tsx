@@ -1,0 +1,216 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { COUNTRIES, getCountry, type CountryCode } from '@/lib/countries'
+import { RATES } from '@/lib/pages'
+
+const YEAR = 60 * 60 * 24 * 365
+
+function setCountryCookie(code: CountryCode) {
+  document.cookie = `sw_country=${code}; path=/; max-age=${YEAR}; samesite=lax`
+}
+
+function readCookie(name: string) {
+  return document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.split('=')[1]
+}
+
+/** Country switcher. Picking a country is remembered so the visitor is never redirected back. */
+export function CountryPicker({ current }: { current?: CountryCode }) {
+  const c = current ? getCountry(current) : undefined
+  return (
+    <details className="picker">
+      <summary aria-label="Choose your country">{c ? `${c.shortName} · ${c.currency}` : 'Country'} ▾</summary>
+      <ul>
+        {COUNTRIES.map((k) => (
+          <li key={k.code}>
+            <a href={`/${k.code}/`} aria-current={k.code === current} onClick={() => setCountryCookie(k.code)}>
+              {k.name} · {k.currency}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+/** Shown when someone opens a country page that doesn't match where they are (e.g. a UK visitor on /us). */
+export function GeoBanner({ current }: { current: CountryCode }) {
+  const [geo, setGeo] = useState<CountryCode | null>(null)
+  useEffect(() => {
+    const g = readCookie('sw_geo') as CountryCode | undefined
+    const picked = readCookie('sw_country')
+    const dismissed = sessionStorage.getItem('sw_geo_dismissed')
+    if (g && g !== current && picked !== current && !dismissed && getCountry(g)) setGeo(g)
+  }, [current])
+  if (!geo) return null
+  const target = getCountry(geo)!
+  return (
+    <div className="geo-banner" role="region" aria-label="Country suggestion">
+      <div className="wrap">
+        <span>Looks like you’re in {target.name}. See local services and {target.currency} pricing.</span>
+        <a href={`/${geo}/`} onClick={() => setCountryCookie(geo)} style={{ fontWeight: 800 }}>Go to Stellarwiz {target.shortName} →</a>
+        <button onClick={() => { setCountryCookie(current); try { sessionStorage.setItem('sw_geo_dismissed', '1') } catch {} ; setGeo(null) }}>Stay here</button>
+      </div>
+    </div>
+  )
+}
+
+const WORDS = ['bookkeeping', 'tax season', 'payroll', 'year-end', 'month-end close']
+const CITIES: { name: string; tz: string; x: number; y: number; lx?: number; ly?: number; anchor?: 'start' | 'middle' }[] = [
+  { name: 'London', tz: 'Europe/London', x: 300, y: 48 },
+  { name: 'New York', tz: 'America/New_York', x: 62, y: 235 },
+  { name: 'Toronto', tz: 'America/Toronto', x: 110, y: 85 },
+  { name: 'Frankfurt', tz: 'Europe/Berlin', x: 470, y: 110 },
+  { name: 'Sydney', tz: 'Australia/Sydney', x: 488, y: 318 },
+  { name: 'Auckland', tz: 'Pacific/Auckland', x: 372, y: 420 },
+]
+
+/** Rotating word in the hero headline */
+export function RotatingWord() {
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI((v) => (v + 1) % WORDS.length), 2600)
+    return () => clearInterval(t)
+  }, [])
+  return <span className="word" aria-live="off">{WORDS[i]}</span>
+}
+
+/** Animated constellation: six markets connected to one delivery desk, with live local times */
+export function HeroMap() {
+  const [now, setNow] = useState<number | null>(null)
+  useEffect(() => {
+    setNow(Date.now())
+    const t = setInterval(() => setNow(Date.now()), 30000)
+    return () => clearInterval(t)
+  }, [])
+  const tm = (tz: string) => (now ? new Date(now).toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }) : '')
+  return (
+    <svg role="img" aria-label="Stellarwiz connects accounting firms in six markets to one reviewed delivery team" viewBox="0 0 560 470" style={{ width: '100%', height: 'auto', display: 'block' }}>
+      <circle cx="275" cy="245" r="150" fill="none" stroke="rgba(255,255,255,.08)" strokeDasharray="3 7" />
+      <circle cx="275" cy="245" r="215" fill="none" stroke="rgba(255,255,255,.05)" />
+      {CITIES.map((c, i) => (
+        <g key={c.name}>
+          <line x1="275" y1="245" x2={c.x} y2={c.y} stroke="rgba(127,216,229,.28)" strokeWidth="1.4" />
+          <line className="swp" x1={c.x} y1={c.y} x2="275" y2="245" stroke="#7FD8E5" strokeWidth="3" strokeLinecap="round" style={{ animationDelay: `${i * 0.6}s` }} />
+        </g>
+      ))}
+      <circle cx="275" cy="245" r="54" fill="#1C4281" stroke="#5BD0E0" strokeWidth="2" />
+      <path d="M275 214l8.7 19.8 21.3 1.8-16.2 14.1 4.8 21L275 260l-18.6 10.7 4.8-21-16.2-14.1 21.3-1.8z" fill="#5BD0E0" />
+      <text x="275" y="322" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700">Stellarwiz delivery desk</text>
+      <text x="275" y="340" textAnchor="middle" fill="#AFC0DE" fontSize="12">Preparer · Reviewer · Manager</text>
+      {CITIES.map((c, i) => (
+        <g key={c.name + 't'}>
+          <circle className="swt" cx={c.x} cy={c.y} r="7" fill="#fff" style={{ animationDelay: `${i * 0.5}s` }} />
+          <text x={c.x} y={c.y - 25} textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{c.name}</text>
+          <text x={c.x} y={c.y + 27} textAnchor="middle" fill="#7FD8E5" fontSize="12">{tm(c.tz)}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+const MODELS = [
+  { id: 'hourly', label: 'Hourly', unit: '/hr', note: 'Pay only for the hours you use.' },
+  { id: 'partTime', label: 'Part-time', unit: '/mo', note: 'About 80 hours a month, same person every month.' },
+  { id: 'fullTime', label: 'Full-time', unit: '/mo', note: 'About 160 hours a month, working only for your firm.' },
+] as const
+
+/** "See your price in ten seconds" builder. Shows "Ask for a quote" where local rates aren't set yet. */
+export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quoteHref: string }) {
+  const roles = RATES[country]
+  const c = getCountry(country)!
+  const [role, setRole] = useState(roles[0].id)
+  const [model, setModel] = useState<(typeof MODELS)[number]['id']>('fullTime')
+  const r = roles.find((x) => x.id === role)!
+  const m = MODELS.find((x) => x.id === model)!
+  const value = r[model]
+  return (
+    <div className="calc">
+      <div style={{ flex: '1 1 440px', minWidth: 0, position: 'relative' }}>
+        <p className="eyebrow" style={{ color: 'var(--cyan-soft)' }}>Build your team</p>
+        <h2 className="h2" style={{ fontSize: 38 }}>See your price in ten seconds.</h2>
+        <p style={{ margin: '0 0 26px', color: 'var(--mist)', lineHeight: 1.6 }}>Pick a role and how you’d like to work.</p>
+        <p className="label">ROLE</p>
+        <div className="row" style={{ gap: 10, marginBottom: 22 }}>
+          {roles.map((x) => (
+            <button key={x.id} className="toggle" aria-pressed={x.id === role} onClick={() => setRole(x.id)}>{x.name}</button>
+          ))}
+        </div>
+        <p className="label">HOW YOU WORK</p>
+        <div className="row" style={{ gap: 10 }}>
+          {MODELS.map((x) => (
+            <button key={x.id} className="toggle" aria-pressed={x.id === model} onClick={() => setModel(x.id)}>{x.label}</button>
+          ))}
+        </div>
+      </div>
+      <div className="quote" aria-live="polite">
+        <p style={{ margin: 0, fontSize: 14, color: 'var(--muted)', fontWeight: 600 }}>{r.name} · {m.label}</p>
+        {value ? (
+          <p className="price">{c.currencySymbol}{value.toLocaleString('en-US')}<small>{m.unit}</small></p>
+        ) : (
+          <p className="price" style={{ fontSize: 34 }}>Ask for a quote</p>
+        )}
+        <p style={{ margin: '0 0 14px', color: 'var(--body)' }}>{m.note}</p>
+        <ul style={{ margin: '0 0 18px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15, color: 'var(--body)' }}>
+          <li>✓ Senior review on every file</li>
+          <li>✓ ISO 27001 secured access</li>
+          <li>✓ First 10 days free</li>
+        </ul>
+        <a className="btn btn-navy" href={quoteHref}>Start with this team</a>
+        <p style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--muted)' }}>
+          {value ? `Starting rates in ${c.currency}. Your final rate depends on experience and scope.` : `${c.currency} rates are on request.`} Prefer a fixed price? Ask for a per-job quote.
+        </p>
+      </div>
+    </div>
+  )
+}
+
+/** Enquiry / consultation form. Posts to /api/enquiry, which forwards to the CRM. */
+export function EnquiryForm({ country }: { country: CountryCode }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setState('sending')
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+    try {
+      const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, country, page: location.pathname }) })
+      setState(res.ok ? 'sent' : 'error')
+    } catch {
+      setState('error')
+    }
+  }
+  if (state === 'sent') {
+    return <p role="status" style={{ fontSize: 18, fontWeight: 700 }}>Thanks. A member of our business development team will reply within one working day.</p>
+  }
+  return (
+    <form className="form" onSubmit={onSubmit}>
+      <label className="field">Your name<input name="name" required autoComplete="name" /></label>
+      <label className="field">Work email<input name="email" type="email" required autoComplete="email" /></label>
+      <label className="field">Firm or company<input name="company" autoComplete="organization" /></label>
+      <label className="field">Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
+      <label className="field">What do you need help with?
+        <select name="service" defaultValue="">
+          <option value="" disabled>Choose one</option>
+          <option>Bookkeeping</option><option>Tax preparation</option><option>Year-end accounts</option>
+          <option>Payroll</option><option>VAT / sales tax / GST</option><option>Dedicated team</option><option>Something else</option>
+        </select>
+      </label>
+      <label className="field">How would you like to work?
+        <select name="model" defaultValue="">
+          <option value="" disabled>Choose one</option>
+          <option>Full-time (about 160 hrs/month)</option><option>Part-time (about 80 hrs/month)</option><option>Hourly</option><option>Fixed price per job</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label className="field full">Tell us a little about the work<textarea name="message" /></label>
+      <label className="field full" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, fontWeight: 400 }}>
+        <input type="checkbox" name="consultation" value="yes" style={{ width: 20, height: 20 }} /> I’d like to book a consultation call
+      </label>
+      <div className="full" style={{ gridColumn: '1 / -1' }}>
+        <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
+      </div>
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
+      <p className="form-note">We use your details only to reply to this enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
+    </form>
+  )
+}
