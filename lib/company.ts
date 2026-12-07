@@ -3,6 +3,12 @@
 import { hasVat, type CountryCode } from './countries'
 
 export type Person = {
+  slug: string
+  linkedin: string
+  /** Full story for the profile page, in short paragraphs */
+  story: string[]
+  expertise: string[]
+  milestones: string[]
   name: string
   role: string
   /** Photo on the current WordPress site. Copy these into /public/team before stellarwiz.com moves to the new site. */
@@ -14,6 +20,16 @@ export type Person = {
 
 export const TEAM: Person[] = [
   {
+    slug: 'malhar-dalwadi',
+    linkedin: 'https://www.linkedin.com/in/cma-malhar-dalwadi-51b6a2127',
+    story: [
+      'Malhar founded Stellarwiz to give accounting firms the kind of reliable, reviewed support he would want for his own clients. He is the third generation of his family in cost and management accounting, and has more than ten years in practice.',
+      'He is an associate member of CIMA (UK) with the CGMA designation, an affiliate of CIPFA (UK) and a Fellow of the Institute of Cost Accountants of India. He also holds an MBA in Finance and certifications in SAP FI-CO, GST, information systems security audit (DISSA) and forensic audit (DFA).',
+      'His work spans cost accounting, books of accounts, MIS, audit, budgeting, cost accounting system implementation and GST advisory, including liaison with India’s National Pharmaceutical Pricing Authority. He is comfortable across modern accounting software and cloud platforms.',
+      'Within ICMAI he has served since 2012, became the youngest Chairman of its Ahmedabad Chapter (2021–23), chaired two of the chapter’s committees, and served on a Western India Regional Council committee for 2023–24.',
+    ],
+    expertise: ['Cost and management accounting', 'MIS and budgeting', 'Audit', 'Cost accounting system implementation', 'GST advisory', 'Accounting software and cloud platforms'],
+    milestones: ['Member of ICMAI since 2012', 'Youngest Chairman, ICMAI Ahmedabad Chapter (2021–23)', 'WIRC committee member (2023–24)', 'Founder, Stellarwiz (2023)'],
     name: 'CMA Malhar Dalwadi',
     role: 'Founder & Director',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Malhar-Dalwadi.jpg',
@@ -22,6 +38,15 @@ export const TEAM: Person[] = [
     focus: 'Cost accounting, MIS, budgeting, audit, GST advisory',
   },
   {
+    slug: 'shuchi-dalwadi',
+    linkedin: 'https://www.linkedin.com/in/ca-shuchi-dalwadi-36aa43298/',
+    story: [
+      'Shuchi leads audit and assurance at Stellarwiz. She is a Chartered Accountant and an Executive of the Company Secretary programme, with 13 years of professional experience.',
+      'Her speciality is outsourced audit and assurance, particularly for UK firms. She has delivered audit work for clients around the world across many industries.',
+      'She focuses on financial audit, financial reporting, risk management and compliance, with a sharp eye for internal control weaknesses and a firm commitment to ethical standards. That discipline shapes how every Stellarwiz file is reviewed.',
+    ],
+    expertise: ['Financial audit', 'Financial reporting', 'Risk management', 'Compliance', 'Internal control assessment'],
+    milestones: ['Chartered Accountant (ICAI)', 'Company Secretary (Executive)', '13 years in practice', 'Outsourced audit for UK firms'],
     name: 'CA Shuchi Dalwadi',
     role: 'Director',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Suchi-Dalwadi.jpg',
@@ -30,6 +55,16 @@ export const TEAM: Person[] = [
     focus: 'Audit and assurance, financial reporting, risk, compliance, internal controls',
   },
   {
+    slug: 'ashwin-dalwadi',
+    linkedin: 'https://www.linkedin.com/in/ashwin-dalwadi-9574b712',
+    story: [
+      'Ashwin brings more than three decades of global experience in cost accountancy and general management to Stellarwiz as its Strategic Advisor.',
+      'A science graduate and Fellow of the Institute of Cost Accountants of India, he has been associated with ICMAI since 1990. He is the Institute’s President for 2023–24, served on its Central Council (2007–11), and chaired its first Cost Accounting Standards Board.',
+      'His work has focused on outsourced consulting, accounting and process outsourcing, MIS and management consultancy. He has led global task forces and guided the implementation of cost and management systems for many organisations.',
+      'He also works with industry bodies including IDMA Gujarat, GSIF and the CII Gujarat chapter.',
+    ],
+    expertise: ['Accounting and process outsourcing', 'Management consultancy', 'Cost and management systems', 'MIS', 'Global task force leadership'],
+    milestones: ['Associated with ICMAI since 1990', 'ICMAI Central Council (2007–11)', 'First Chair, ICMAI Cost Accounting Standards Board', 'President, ICMAI (2023–24)'],
     name: 'CMA Ashwin Dalwadi',
     role: 'Strategic Advisor',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Ashwinbhai-1.jpg',

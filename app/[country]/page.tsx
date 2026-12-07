@@ -57,7 +57,7 @@ export default async function CountryHub({ params }: Props) {
       <TechExpertise />
       <Problems />
       <Pod />
-      <Team />
+      <Team country={c} />
       <Security country={c} />
       <section className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
         <PriceBuilder country={cc} quoteHref={p(cc, 'contact') + '?trial=1'} />

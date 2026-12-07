@@ -24,7 +24,7 @@ export default async function About({ params }: { params: Promise<{ country: str
           <p style={{ margin: '12px 0 0', lineHeight: 1.7, color: 'var(--body)' }}>To support businesses globally with expert financial guidance and services, optimising efficiency, compliance and strategic decision-making for their success.</p>
         </div>
       </section>
-      <Team />
+      <Team country={c} />
       <section className="wrap" style={{ paddingBottom: 48 }}>
         <div className="row" style={{ gap: 20 }}>
           <div className="card grow"><p className="eyebrow">Registered</p><p style={{ margin: '10px 0 0', lineHeight: 1.7, color: 'var(--body)' }}>UK-registered company. Delivery centre: Stellarwiz Global Solutions Pvt. Ltd., Ahmedabad, India (est. 2023, Udyam UDYAM-GJ-01-0322381).</p></div>
