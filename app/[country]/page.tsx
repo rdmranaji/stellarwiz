@@ -10,7 +10,7 @@ import { buildMetadata, faqLd, p, serviceLd, sharedAlternates } from '@/lib/seo'
 
 type Props = { params: Promise<{ country: string }> }
 
-const ADJ: Record<CountryCode, string> = { uk: 'UK', us: 'US', ca: 'Canadian', au: 'Australian', nz: 'New Zealand', eu: 'European' }
+const ADJ: Record<CountryCode, string> = { uk: 'UK', us: 'US', ca: 'Canadian', au: 'Australian', nz: 'New Zealand', eu: 'European', hk: 'Hong Kong', ae: 'UAE' }
 
 export function generateStaticParams() {
   return COUNTRY_CODES.map((country) => ({ country }))

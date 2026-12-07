@@ -195,12 +195,12 @@ export function Security({ country }: { country?: Country }) {
   )
 }
 
-/** Six country cards, UK first. On the global home these route to each country hub. */
+/** Country cards, UK first. On the global home these route to each country hub. */
 export function Markets({ current }: { current?: Country }) {
   return (
     <section id="markets" className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
       <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 32 }}>
-        <div><p className="eyebrow">Where we work</p><h2 className="h2" style={{ marginBottom: 0 }}>Six markets. Local rules. One team.</h2></div>
+        <div><p className="eyebrow">Where we work</p><h2 className="h2" style={{ marginBottom: 0 }}>Eight markets. Local rules. One team.</h2></div>
         <p style={{ margin: 0, color: 'var(--body)', maxWidth: 420, lineHeight: 1.6 }}>We open the page for your country automatically, with local services, deadlines and pricing in your currency.</p>
       </div>
       <div className="markets">

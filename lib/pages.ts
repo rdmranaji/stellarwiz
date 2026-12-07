@@ -35,6 +35,150 @@ const TRIAL_FAQ: Faq = {
 }
 
 export const PAGES: Record<CountryCode, SitePage[]> = {
+  hk: [
+    {
+      key: 'accounting', slug: 'outsourced-accounting-services', kind: 'service',
+      title: 'Outsourced Accounting Services in Hong Kong',
+      description: 'Offshore accounting team for Hong Kong firms: bookkeeping, profits tax, audit support and MPF payroll, reviewed before it reaches you.',
+      h1: 'Outsourced accounting for Hong Kong firms',
+      keyword: 'outsourced accounting services Hong Kong',
+      query: 'offshore accounting support for a Hong Kong accounting firm',
+      intent: 'Deciding',
+      answer: 'Stellarwiz gives Hong Kong accounting firms and businesses a dedicated offshore team for bookkeeping, profits tax workings, audit-ready schedules and MPF payroll. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 hours are free.',
+      includes: ['Bookkeeping and reconciliations', 'Profits tax return workings', 'Audit-ready financial statements and schedules', 'Payroll and MPF reconciliations', 'Management accounts'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'bookkeeping', slug: 'bookkeeping-services', kind: 'service',
+      title: 'Bookkeeping Services Hong Kong (Outsourced)',
+      description: 'Outsourced bookkeeping for Hong Kong companies and accounting firms, kept audit-ready and checked by a senior reviewer.',
+      h1: 'Bookkeeping that is ready for your annual audit',
+      keyword: 'bookkeeping services Hong Kong',
+      query: 'outsource bookkeeping for a Hong Kong limited company',
+      intent: 'Deciding',
+      answer: 'Hong Kong limited companies need proper books for their annual statutory audit. Stellarwiz keeps them current in Xero, QuickBooks or your own system, reconciles every bank and card account, and prepares the supporting schedules your auditor asks for, reviewed before they reach you.',
+      includes: ['Monthly bookkeeping and bank reconciliations', 'Multi-currency accounts (HKD, USD, RMB)', 'Audit schedules and ledgers', 'Catch-up bookkeeping'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'personal-tax', slug: 'profits-tax-return-outsourcing', kind: 'service',
+      title: 'Profits Tax Return Preparation Outsourcing (Hong Kong)',
+      description: 'Profits tax computations and return workings for Hong Kong companies, prepared from audited accounts and reviewed before filing.',
+      h1: 'Profits tax returns, prepared for your review',
+      keyword: 'profits tax return preparation Hong Kong',
+      query: 'who can prepare profits tax computations for my clients',
+      intent: 'Deciding',
+      answer: 'Stellarwiz prepares profits tax computations and return workings (BIR51 and BIR52) for Hong Kong firms and their clients, from the audited accounts. A senior reviewer checks each one before it goes to you for review and filing. We also prepare employer’s returns (IR56B).',
+      includes: ['Profits tax computations (BIR51 / BIR52)', 'Employer’s returns (BIR56A / IR56B)', 'Supporting schedules', 'Tax-ready financial statements'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'audit', slug: 'audit-support-outsourcing', kind: 'service',
+      title: 'Audit Support Outsourcing for Hong Kong Firms',
+      description: 'Audit-ready workpapers and support for Hong Kong CPA firms, led by a chartered accountant. Scale up for audit season.',
+      h1: 'Audit support for Hong Kong CPA firms',
+      keyword: 'audit support outsourcing Hong Kong',
+      query: 'extra audit staff for busy season in Hong Kong',
+      intent: 'Deciding',
+      answer: 'Every Hong Kong limited company needs an annual audit, so CPA firms feel the squeeze every season. Stellarwiz prepares audit-ready workpapers, lead schedules and documentation to your methodology, led by a chartered accountant, so your partners can focus on review and sign-off.',
+      includes: ['Lead schedules and workpapers', 'Bank and confirmation reconciliations', 'Draft financial statements', 'Documentation to your audit methodology'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'payroll', slug: 'payroll-mpf-outsourcing', kind: 'service',
+      title: 'Payroll & MPF Outsourcing in Hong Kong',
+      description: 'Payroll processing and MPF contribution reconciliations for Hong Kong companies, checked twice every run.',
+      h1: 'Payroll and MPF, checked twice every run',
+      keyword: 'payroll outsourcing Hong Kong MPF',
+      query: 'outsource payroll and MPF calculations',
+      intent: 'Deciding',
+      answer: 'Stellarwiz runs payroll for Hong Kong companies and accounting firms’ clients: monthly pay runs, payslips, MPF contribution calculations and reconciliations, and year-end employer’s returns. A second person checks every run before it goes to you for approval.',
+      includes: ['Monthly pay runs and payslips', 'MPF contribution calculations and reconciliations', 'Employer’s returns (IR56B)', 'Payroll journals'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'pricing', slug: 'pricing', kind: 'pricing',
+      title: 'Outsourced Accounting Costs in Hong Kong (HKD)',
+      description: 'What outsourced accounting costs in Hong Kong: dedicated, fixed hours, per hour or job-based. Get a tailored HKD quote.',
+      h1: 'What outsourced accounting costs in Hong Kong',
+      keyword: 'outsourced accounting cost Hong Kong',
+      query: 'how much does outsourced bookkeeping cost in Hong Kong',
+      intent: 'Comparing',
+      answer: 'Hong Kong firms can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Answer a few quick questions below for a tailored HKD quote. Every option includes senior review and a 10-hour free trial.',
+    },
+  ],
+  ae: [
+    {
+      key: 'accounting', slug: 'outsourced-accounting-services', kind: 'service',
+      title: 'Outsourced Accounting Services in Dubai & UAE',
+      description: 'Offshore accounting team for UAE firms and businesses: bookkeeping, VAT, corporate tax and WPS payroll, reviewed before it reaches you.',
+      h1: 'Outsourced accounting for Dubai and UAE firms',
+      keyword: 'outsourced accounting services Dubai',
+      query: 'accounting outsourcing company for UAE businesses',
+      intent: 'Deciding',
+      answer: 'Stellarwiz gives accounting firms and businesses in Dubai and across the UAE a dedicated offshore team for bookkeeping, VAT returns, corporate tax workings and WPS payroll. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 hours are free.',
+      includes: ['Bookkeeping and reconciliations', 'VAT return preparation', 'Corporate tax workings and returns', 'WPS payroll', 'Management accounts'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'indirect-tax', slug: 'vat-return-outsourcing', kind: 'service',
+      title: 'VAT Return Services in the UAE (Outsourced)',
+      description: 'UAE VAT return preparation and the bookkeeping behind it, reviewed before you file with the FTA.',
+      h1: 'UAE VAT returns, prepared and reviewed',
+      keyword: 'VAT return services UAE',
+      query: 'who can prepare VAT returns for my clients in Dubai',
+      intent: 'Deciding',
+      answer: 'Stellarwiz prepares UAE VAT returns for firms and businesses from reconciled books, checks input and output VAT against invoices, and hands each return to you for review before you file with the Federal Tax Authority (FTA).',
+      includes: ['VAT return preparation', 'Input and output VAT reconciliations', 'VAT-ready bookkeeping', 'Records kept for FTA review'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'corporate-tax', slug: 'corporate-tax-outsourcing', kind: 'service',
+      title: 'UAE Corporate Tax Return Preparation (Outsourced)',
+      description: 'UAE corporate tax computations and return workings, prepared from your financial statements and reviewed before filing.',
+      h1: 'UAE corporate tax, prepared for your review',
+      keyword: 'UAE corporate tax return preparation',
+      query: 'help preparing UAE corporate tax returns for clients',
+      intent: 'Deciding',
+      answer: 'Stellarwiz prepares UAE corporate tax computations, return workings and tax-ready financial statements for accounting firms and businesses. A senior reviewer checks each file before it goes to you or your tax agent for filing.',
+      includes: ['Corporate tax computations', 'Tax-ready financial statements', 'Return workings and schedules', 'Supporting documentation'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'bookkeeping', slug: 'bookkeeping-services', kind: 'service',
+      title: 'Bookkeeping Services in Dubai (Outsourced)',
+      description: 'Outsourced bookkeeping for Dubai and UAE companies, VAT-ready and checked by a senior reviewer.',
+      h1: 'Bookkeeping for Dubai businesses, VAT-ready every month',
+      keyword: 'bookkeeping services Dubai',
+      query: 'outsource bookkeeping for a Dubai company',
+      intent: 'Deciding',
+      answer: 'Stellarwiz keeps UAE companies’ books current in Xero, QuickBooks, Zoho or your own system, reconciles every bank account, and keeps records VAT- and corporate-tax-ready. A senior reviewer checks the work before it reaches you.',
+      includes: ['Monthly bookkeeping and reconciliations', 'Multi-currency accounts (AED, USD)', 'Accounts payable and receivable', 'Catch-up bookkeeping'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'payroll', slug: 'payroll-wps-outsourcing', kind: 'service',
+      title: 'Payroll & WPS Outsourcing in the UAE',
+      description: 'Monthly payroll and WPS salary files for UAE companies, with end-of-service gratuity calculations, checked twice every run.',
+      h1: 'Payroll and WPS files, checked twice every run',
+      keyword: 'payroll outsourcing UAE WPS',
+      query: 'outsource payroll and WPS for a UAE company',
+      intent: 'Deciding',
+      answer: 'Stellarwiz runs payroll for UAE companies and accounting firms’ clients: monthly pay runs, WPS salary files, leave and end-of-service gratuity calculations, and payroll journals. A second person checks every run before it goes to you for approval.',
+      includes: ['Monthly pay runs and payslips', 'WPS salary information files', 'Gratuity and leave calculations', 'Payroll journals'],
+      faqs: [SECURITY_FAQ, TRIAL_FAQ],
+    },
+    {
+      key: 'pricing', slug: 'pricing', kind: 'pricing',
+      title: 'Outsourced Accounting Costs in the UAE (AED)',
+      description: 'What outsourced accounting costs in Dubai and the UAE: dedicated, fixed hours, per hour or job-based. Get a tailored AED quote.',
+      h1: 'What outsourced accounting costs in the UAE',
+      keyword: 'outsourced accounting cost Dubai',
+      query: 'how much does outsourced accounting cost in Dubai',
+      intent: 'Comparing',
+      answer: 'UAE firms and businesses can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Answer a few quick questions below for a tailored AED quote. Every option includes senior review and a 10-hour free trial.',
+    },
+  ],
   uk: [
     {
       key: 'accounting', slug: 'outsourced-accounting-services', kind: 'service',
@@ -398,6 +542,8 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
 
 /** Hub (country home) SEO targets from the keyword map */
 export const HUBS: Record<CountryCode, { title: string; description: string; keyword: string; query: string }> = {
+  hk: { title: 'Outsourced Accounting Services Hong Kong | Stellarwiz', description: 'Offshore accounting for Hong Kong firms: bookkeeping, profits tax, audit support, MPF payroll. ISO 27001 certified, GDPR compliant. 10 hours free.', keyword: 'outsourced accounting services Hong Kong', query: 'offshore accounting support for a Hong Kong accounting firm' },
+  ae: { title: 'Outsourced Accounting Services Dubai & UAE | Stellarwiz', description: 'Offshore accounting for UAE firms: bookkeeping, VAT, corporate tax, WPS payroll. ISO 27001 certified, GDPR compliant. 10 hours free.', keyword: 'outsourced accounting services Dubai', query: 'accounting outsourcing company for UAE businesses' },
   uk: { title: 'Outsourced Accounting Services UK | Stellarwiz', description: 'Offshore accounting team for UK accountancy practices: year-end, VAT & MTD, Self Assessment, payroll. ISO 27001. Try 10 hours free.', keyword: 'outsourced accounting services UK', query: 'who can take overflow work from my accountancy practice' },
   us: { title: 'Outsourced Accounting for CPA Firms | Stellarwiz US', description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll, sales tax. From $11/hr, reviewed work, 10 hours free.', keyword: 'outsourced accounting for CPA firms', query: 'who can handle overflow work for my CPA firm' },
   ca: { title: 'Outsourced Accounting Services Canada | Stellarwiz', description: 'Offshore accounting help for Canadian CPA practices: bookkeeping, GST/HST, T1 & T2, year-end. 10 hours free.', keyword: 'outsourced accounting services Canada', query: 'offshore help for a Canadian CPA practice' },
@@ -420,13 +566,13 @@ const US_ROLES: Role[] = [
   { id: 'mg', name: 'Manager / CPA Reviewer', hourly: 20, partTime: 1500, fullTime: 2800 },
 ]
 /** UK and Europe know ACCA; elsewhere buyers look for CPA */
-const reviewerTitle = (c: CountryCode) => (c === 'uk' || c === 'eu' ? 'Manager / CA / ACCA Reviewer' : 'Manager / CA / CPA Reviewer')
+const reviewerTitle = (c: CountryCode) => (['uk', 'eu', 'hk', 'ae'].includes(c) ? 'Manager / CA / ACCA Reviewer' : 'Manager / CA / CPA Reviewer')
 const withReviewer = (c: CountryCode, roles: Role[]) => roles.map((r) => (r.id === 'mg' ? { ...r, name: reviewerTitle(c) } : r))
 const blank = (c: CountryCode): Role[] => withReviewer(c, US_ROLES.map((r) => ({ ...r, hourly: null, partTime: null, fullTime: null })))
 
 /** null = rate not supplied yet for this currency (shown as "Ask for a quote") */
 export const RATES: Record<CountryCode, Role[]> = {
-  us: withReviewer('us', US_ROLES), uk: blank('uk'), ca: blank('ca'), au: blank('au'), nz: blank('nz'), eu: blank('eu'),
+  us: withReviewer('us', US_ROLES), uk: blank('uk'), ca: blank('ca'), au: blank('au'), nz: blank('nz'), eu: blank('eu'), hk: blank('hk'), ae: blank('ae'),
 }
 
 // ---- Shared content from the client brief ----

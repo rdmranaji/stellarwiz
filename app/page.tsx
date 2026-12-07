@@ -5,7 +5,7 @@ import {
 import { MAIN_FAQS } from '@/lib/pages'
 import { buildMetadata, faqLd, sharedAlternates } from '@/lib/seo'
 
-// Global home (x-default). Visitors from our six markets are redirected to their country by proxy.ts;
+// Global home (x-default). Visitors from our markets are redirected to their country by proxy.ts;
 // search engines and visitors from elsewhere see this page.
 export const metadata: Metadata = buildMetadata({
   title: 'Stellarwiz | Finance & Accounting Outsourcing for Firms Worldwide',

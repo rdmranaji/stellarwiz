@@ -12,12 +12,16 @@ const TAX_WORK: Record<CountryCode, string[]> = {
   au: ['Individual and company tax returns', 'BAS and IAS', 'Trust and partnership returns', 'FBT returns', 'R&D tax incentive support'],
   nz: ['IR3 and IR4 returns', 'GST returns', 'Provisional tax workings', 'FBT returns'],
   eu: ['VAT returns', 'Corporate tax workings for your local adviser', 'Intrastat and EC sales lists', 'Payroll tax reports'],
+  hk: ['Profits tax computations (BIR51 / BIR52)', 'Employer’s returns (IR56B)', 'Salaries and property tax workings', 'Tax-ready audited accounts schedules'],
+  ae: ['VAT returns (FTA)', 'Corporate tax computations and returns', 'Tax-ready financial statements', 'Excise tax support'],
 }
-const REVIEWER: Record<CountryCode, string> = { uk: 'ACCA / CA reviewer', eu: 'ACCA / CA reviewer', us: 'CPA / CA reviewer', ca: 'CPA / CA reviewer', au: 'CA reviewer', nz: 'CA reviewer' }
+const REVIEWER: Record<CountryCode, string> = { uk: 'ACCA / CA reviewer', eu: 'ACCA / CA reviewer', hk: 'ACCA / CA reviewer', ae: 'ACCA / CA reviewer', us: 'CPA / CA reviewer', ca: 'CPA / CA reviewer', au: 'CA reviewer', nz: 'CA reviewer' }
 const SPECIAL: Record<CountryCode, string[]> = {
   uk: [], us: [], ca: [], eu: [],
   au: ['SMSF financial statements and returns', 'Superannuation reconciliations'],
   nz: ['KiwiSaver and payroll reconciliations'],
+  hk: ['MPF contribution reconciliations'],
+  ae: ['WPS payroll files and gratuity calculations'],
 }
 
 export function categories(c: CountryCode): Category[] {
@@ -34,14 +38,14 @@ export function categories(c: CountryCode): Category[] {
       intro: 'Returns prepared in your tax software, to your local rules, and checked twice.',
       roles: ['Tax preparer', 'Senior tax accountant', REVIEWER[c]],
       work: TAX_WORK[c],
-      links: ['personal-tax', 'indirect-tax', 'sales-tax', 'smsf'],
+      links: ['personal-tax', 'indirect-tax', 'corporate-tax', 'sales-tax', 'smsf'],
     },
     {
       no: '03', title: 'Audit & Assurance support',
       intro: 'Audit-ready workpapers and support from a team led by a chartered accountant.',
       roles: ['Audit associate', 'Audit senior', 'Audit manager'],
       work: ['Audit support and documentation', 'Audit-ready workpapers', 'Internal audit and controls testing', 'Compilation and review support'],
-      links: [],
+      links: ['audit'],
     },
     {
       no: '04', title: 'Business growth & specialised',

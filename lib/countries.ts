@@ -1,7 +1,7 @@
 // Country sections of the site. Every visitor is routed to one of these folders.
 // Order = market priority (UK first).
 
-export type CountryCode = 'uk' | 'us' | 'ca' | 'au' | 'nz' | 'eu'
+export type CountryCode = 'uk' | 'us' | 'ca' | 'au' | 'nz' | 'eu' | 'hk' | 'ae'
 
 export type Country = {
   code: CountryCode
@@ -59,6 +59,16 @@ export const COUNTRIES: Country[] = [
     code: 'eu', name: 'Europe', shortName: 'Europe', hreflang: 'en', currency: 'EUR', currencySymbol: '€',
     phone: null, whatsapp: UK_WHATSAPP, ipCountries: EU_COUNTRIES,
     focus: 'VAT compliance · GDPR-first bookkeeping · Reporting',
+  },
+  {
+    code: 'hk', name: 'Hong Kong', shortName: 'Hong Kong', hreflang: 'en-HK', currency: 'HKD', currencySymbol: 'HK$',
+    phone: null, whatsapp: UK_WHATSAPP, ipCountries: ['HK', 'MO'],
+    focus: 'Bookkeeping · Profits tax · Audit support · MPF payroll',
+  },
+  {
+    code: 'ae', name: 'United Arab Emirates', shortName: 'UAE', hreflang: 'en-AE', currency: 'AED', currencySymbol: 'AED ',
+    phone: null, whatsapp: UK_WHATSAPP, ipCountries: ['AE'],
+    focus: 'VAT · Corporate tax · Bookkeeping · WPS payroll',
   },
 ]
 

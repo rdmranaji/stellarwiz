@@ -78,7 +78,7 @@ export function RotatingWord() {
   return <span className="word" aria-live="off">{WORDS[i]}</span>
 }
 
-/** Animated constellation: six markets connected to one delivery desk, with live local times */
+/** Animated constellation: our markets connected to one delivery desk, with live local times */
 export function HeroMap() {
   const [now, setNow] = useState<number | null>(null)
   useEffect(() => {
@@ -88,7 +88,7 @@ export function HeroMap() {
   }, [])
   const tm = (tz: string) => (now ? new Date(now).toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' }) : '')
   return (
-    <svg role="img" aria-label="Stellarwiz connects accounting firms in six markets to one reviewed delivery team" viewBox="0 0 560 470" style={{ width: '100%', height: 'auto', display: 'block' }}>
+    <svg role="img" aria-label="Stellarwiz connects accounting firms in eight markets to one reviewed delivery team" viewBox="0 0 560 530" style={{ width: '100%', height: 'auto', display: 'block' }}>
       <circle cx="275" cy="245" r="150" fill="none" stroke="rgba(255,255,255,.08)" strokeDasharray="3 7" />
       <circle cx="275" cy="245" r="215" fill="none" stroke="rgba(255,255,255,.05)" />
       {CITIES.map((c, i) => (
@@ -98,9 +98,8 @@ export function HeroMap() {
         </g>
       ))}
       <circle cx="275" cy="245" r="54" fill="#1C4281" stroke="#5BD0E0" strokeWidth="2" />
-      <path d="M275 214l8.7 19.8 21.3 1.8-16.2 14.1 4.8 21L275 260l-18.6 10.7 4.8-21-16.2-14.1 21.3-1.8z" fill="#5BD0E0" />
-      <text x="275" y="322" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700">Stellarwiz delivery desk</text>
-      <text x="275" y="340" textAnchor="middle" fill="#AFC0DE" fontSize="12">Preparer · Reviewer · Manager</text>
+      <image href="/brand/stellarwiz-star-white.png" x="241" y="211" width="68" height="68" />
+
       {CITIES.map((c, i) => (
         <g key={c.name + 't'}>
           <circle className="swt" cx={c.x} cy={c.y} r="7" fill="#fff" style={{ animationDelay: `${i * 0.5}s` }} />
@@ -108,6 +107,11 @@ export function HeroMap() {
           <text x={c.x} y={c.y + 27} textAnchor="middle" fill="#7FD8E5" fontSize="12">{tm(c.tz)}</text>
         </g>
       ))}
+      <g>
+        <rect x="160" y="478" width="230" height="46" rx="23" fill="rgba(255,255,255,.06)" stroke="rgba(127,216,229,.3)" />
+        <text x="275" y="497" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700">Stellarwiz delivery desk</text>
+        <text x="275" y="514" textAnchor="middle" fill="#AFC0DE" fontSize="12">Preparer · Reviewer · Manager</text>
+      </g>
     </svg>
   )
 }
@@ -232,6 +236,8 @@ const TASKS_LOCAL: Record<CountryCode, Task[]> = {
   au: [['BAS', 'Ready to lodge'], ['SMSF statements', 'Audit-ready file']],
   nz: [['GST return', 'Ready for your review'], ['Xero file', 'Reconciled and closed']],
   eu: [['VAT return', 'Prepared for your adviser'], ['Month-end close', 'Done in your ERP']],
+  hk: [['Profits tax', 'Computation ready'], ['MPF', 'Reconciled']],
+  ae: [['VAT return', 'Ready for FTA filing'], ['WPS file', 'Checked and ready']],
 }
 
 /** Two floating cards on the hero map that cycle through real work, local to the country */
@@ -266,6 +272,7 @@ export function HeroTasks({ country }: { country?: CountryCode }) {
 const ZONES: Record<CountryCode, [string, string]> = {
   uk: ['London', 'Europe/London'], us: ['New York', 'America/New_York'], ca: ['Toronto', 'America/Toronto'],
   au: ['Sydney', 'Australia/Sydney'], nz: ['Auckland', 'Pacific/Auckland'], eu: ['Frankfurt', 'Europe/Berlin'],
+  hk: ['Hong Kong', 'Asia/Hong_Kong'], ae: ['Dubai', 'Asia/Dubai'],
 }
 
 /** Live local time + our desk time, shown on every country sub-page */

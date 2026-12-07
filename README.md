@@ -19,8 +19,8 @@ Deploy on Vercel (recommended) or behind Cloudflare: country routing reads the v
 
 | Path | What it is |
 | --- | --- |
-| `/` | Global home (x-default). Visitors from outside the six markets and search engines see this. |
-| `/uk/` `/us/` `/ca/` `/au/` `/nz/` `/eu/` | Country hubs (UK first in priority) |
+| `/` | Global home (x-default). Visitors from outside our markets and search engines see this. |
+| `/uk/` `/us/` `/ca/` `/au/` `/nz/` `/eu/` `/hk/` `/ae/` | Country hubs (UK first in priority) |
 | `/{country}/{local-keyword-slug}/` | Service, pricing and guide pages, one main local keyword each |
 | `/{country}/about` `contact` `faq` `industries` `industries/{sector}` `data-security` `blog` | Shared pages, repeated in every country so links never leave the country folder |
 | `/privacy/` `/cookies/` | Global legal pages |
@@ -29,7 +29,7 @@ Deploy on Vercel (recommended) or behind Cloudflare: country routing reads the v
 
 ## Country routing (`proxy.ts`)
 
-- `/` and any path without a country folder redirect (302) to the visitor's country: GB → `/uk`, US → `/us`, CA → `/ca`, AU → `/au`, NZ → `/nz`, EU/EEA/CH → `/eu`. Other countries stay on `/`.
+- `/` and any path without a country folder redirect (302) to the visitor's country: GB → `/uk`, US → `/us`, CA → `/ca`, AU → `/au`, NZ → `/nz`, EU/EEA/CH → `/eu`, HK → `/hk`, AE → `/ae`. Other countries stay on `/`.
 - A country picked in the menu is saved in the `sw_country` cookie and always wins over IP.
 - **Search engines and AI crawlers are never redirected.** Googlebot crawls mostly from the US; redirecting it would stop `/uk`, `/au` etc. from being indexed.
 - URLs that already contain a country folder are never redirected, so a Google result for `/uk/...` always opens `/uk/...`. If the visitor's IP is in another market, a banner offers to switch.
