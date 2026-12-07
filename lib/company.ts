@@ -39,7 +39,7 @@ export const TEAM: Person[] = [
   },
   {
     slug: 'shuchi-dalwadi',
-    linkedin: 'https://www.linkedin.com/in/ca-shuchi-dalwadi-36aa43298/',
+    linkedin: 'https://www.linkedin.com/in/shuchi-dalwadi-ca-36aa43298/',
     story: [
       'Shuchi leads audit and assurance at Stellarwiz. She is a Chartered Accountant and an Executive of the Company Secretary programme, with 13 years of professional experience.',
       'Her speciality is outsourced audit and assurance, particularly for UK firms. She has delivered audit work for clients around the world across many industries.',
