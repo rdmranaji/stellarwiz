@@ -4,7 +4,7 @@ import {
 } from '@/lib/countries'
 import { CLIENT_TYPES, INDUSTRIES, PAGES, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
-import { ENGAGEMENT_MODELS, SERVICE_GROUPS, SOFTWARE, TEAM } from '@/lib/company'
+import { ENGAGEMENT_MODELS, SERVICE_GROUPS, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
 import { CountryPicker, HeroMap, LocalClock, RotatingWord } from './client'
 import type { CountryCode } from '@/lib/countries'
 
@@ -467,7 +467,7 @@ export function ServiceCatalogue({ country }: { country?: Country }) {
             </div>
           ))}
         </div>
-        <p style={{ marginTop: 20, color: 'var(--body)' }}>Work across {SOFTWARE.join(', ')}. {country && <a href={p(country.code, 'contact')} style={{ fontWeight: 700 }}>Ask about any service →</a>}</p>
+        {country && <p style={{ marginTop: 20 }}><a href={p(country.code, 'services')} style={{ fontWeight: 700 }}>See the roles you can hire →</a></p>}
       </div>
     </section>
   )
@@ -484,6 +484,26 @@ export function EngagementModels({ country }: { country?: Country }) {
         ))}
       </div>
       {country && <p style={{ marginTop: 18 }}><a href={p(country.code, 'pricing')} style={{ fontWeight: 700 }}>See {country.currency} pricing →</a></p>}
+    </section>
+  )
+}
+
+/** "Our technical expertise": the software our team works in every day */
+export function TechExpertise() {
+  return (
+    <section id="software" className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
+      <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 28 }}>
+        <div><p className="eyebrow">Our technical expertise</p><h2 className="h2" style={{ marginBottom: 0 }}>We work in your software, not ours.</h2></div>
+        <p style={{ margin: 0, color: 'var(--body)', maxWidth: 420, lineHeight: 1.6 }}>No migrations, no new logins for your clients. Our team is trained on the tools UK, US and Australian practices use every day.</p>
+      </div>
+      <div className="sw-groups">
+        {SOFTWARE_GROUPS.map((g) => (
+          <div key={g.title} className="sw-group">
+            <p className="sw-title">{g.title}</p>
+            <ul>{g.items.map((i) => <li key={i} className="sw-tile">{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

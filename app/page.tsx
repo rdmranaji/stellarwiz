@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import {
-  EngagementModels, FaqList, FinalCta, Floaters, Footer, Header, Hero, HowItWorks, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe, JsonLd,
+  EngagementModels, TechExpertise, FaqList, FinalCta, Floaters, Footer, Header, Hero, HowItWorks, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe, JsonLd,
 } from '@/components/site'
 import { MAIN_FAQS } from '@/lib/pages'
 import { buildMetadata, faqLd, sharedAlternates } from '@/lib/seo'
@@ -26,6 +26,7 @@ export default function Home() {
         <Team />
         <Markets />
         <ServiceCatalogue />
+        <TechExpertise />
         <EngagementModels />
         <Security />
         <WhoWeServe />

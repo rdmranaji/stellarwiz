@@ -1,4 +1,4 @@
-import { EngagementModels, FinalCta, PageHero, Pod, Security, ServiceCatalogue, Team, WhoWeServe } from '@/components/site'
+import { EngagementModels, TechExpertise, FinalCta, PageHero, Pod, Security, ServiceCatalogue, Team, WhoWeServe } from '@/components/site'
 import { countryParams, sharedMeta } from '@/lib/meta'
 import { countryOr404 } from '@/lib/route'
 import { p } from '@/lib/seo'
@@ -33,6 +33,7 @@ export default async function About({ params }: { params: Promise<{ country: str
         </div>
       </section>
       <ServiceCatalogue country={c} />
+      <TechExpertise />
       <EngagementModels country={c} />
       <Pod />
       <Security country={c} />

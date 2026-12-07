@@ -31,12 +31,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const { c, x } = await load(params)
   const idx = POSTS.findIndex((q) => q.slug === x.slug)
-  const more = [POSTS[idx + 1], POSTS[idx + 2], POSTS[idx - 1]].filter(Boolean).slice(0, 3)
+  const same = POSTS.filter((q) => q.topic === x.topic && q.slug !== x.slug)
+  const more = (same.length >= 3 ? same : [...same, ...POSTS.filter((q, i) => i !== idx && !same.includes(q))]).slice(0, 3)
   const crumbs = [{ name: c.name, href: p(c.code) }, { name: 'Blog', href: p(c.code, 'blog') }, { name: x.title, href: p(c.code, 'blog', x.slug) }]
   return (
     <main>
-      <PageHero country={c.code} crumbs={crumbs} h1={x.title} answer={`${fmtDate(x.date)} · Stellarwiz team`} />
-      <article className="wrap prose" style={{ paddingTop: 40, paddingBottom: 64 }} dangerouslySetInnerHTML={{ __html: x.html }} />
+      <PageHero country={c.code} crumbs={crumbs} h1={x.title}>
+        <p className="post-byline"><span className="post-topic">{x.topic}</span>{fmtDate(x.date)} · {x.minutes} min read · Stellarwiz team</p>
+      </PageHero>
+      <div className="wrap post-layout">
+        <article className="prose" dangerouslySetInnerHTML={{ __html: x.html }} />
+        <aside className="post-side">
+          {x.toc.length > 2 && (
+            <nav aria-label="In this article" className="toc">
+              <p className="eyebrow">In this article</p>
+              <ol>{x.toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div className="side-cta">
+            <p className="side-cta-title">Too much on your desk?</p>
+            <p>Our qualified team handles bookkeeping, VAT, payroll and year-end for firms like yours. Try us with 10 free hours of real work.</p>
+            <a className="btn btn-cyan" href={p(c.code, 'contact') + '?trial=1'}>Start your free trial</a>
+            <a className="side-wa" href={p(c.code, 'contact') + '#book'}>or book a consultation →</a>
+          </div>
+        </aside>
+      </div>
       <section className="tint">
         <div className="wrap section">
           <p className="eyebrow">Keep reading</p>
@@ -45,7 +64,7 @@ export default async function PostPage({ params }: Props) {
               <a key={m.slug} href={p(c.code, 'blog', m.slug)} className="post-card lift">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {m.image && <img src={m.image} alt="" loading="lazy" />}
-                <span className="post-meta">{fmtDate(m.date)}</span>
+                <span className="post-meta"><span className="post-topic">{m.topic}</span>{fmtDate(m.date)} · {m.minutes} min read</span>
                 <span className="post-title">{m.title}</span>
               </a>
             ))}

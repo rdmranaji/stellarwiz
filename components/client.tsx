@@ -211,7 +211,7 @@ export function EnquiryForm({ country }: { country: CountryCode }) {
       <div className="full" style={{ gridColumn: '1 / -1' }}>
         <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send enquiry'}</button>
       </div>
-      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email sales@stellarwiz.com or message us on WhatsApp.</p>}
       <p className="form-note">We use your details only to reply to this enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
     </form>
   )
@@ -320,7 +320,7 @@ export function ConsultationForm({ country }: { country: CountryCode }) {
       <div style={{ gridColumn: '1 / -1' }}>
         <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request this time'}</button>
       </div>
-      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email sales@stellarwiz.com or message us on WhatsApp.</p>}
     </form>
   )
 }
@@ -389,7 +389,38 @@ export function QuoteBuilder({ country }: { country: CountryCode }) {
         </div>
       </fieldset>
       <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Get my quote code'}</button>
-      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email sales@stellarwiz.com or message us on WhatsApp.</p>}
     </form>
+  )
+}
+
+type PostCard = { slug: string; title: string; excerpt: string; image: string | null; date: string; topic: string; minutes: number; href: string }
+
+/** Blog index with topic filters */
+export function BlogList({ posts, topics }: { posts: PostCard[]; topics: readonly string[] }) {
+  const [topic, setTopic] = useState<string>('All')
+  const shown = topic === 'All' ? posts : posts.filter((x) => x.topic === topic)
+  const count = (t: string) => posts.filter((x) => x.topic === t).length
+  return (
+    <>
+      <div className="blog-filters" role="group" aria-label="Filter articles by topic">
+        {['All', ...topics].map((t) => (
+          <button key={t} className="toggle-light" aria-pressed={t === topic} onClick={() => setTopic(t)}>
+            {t} <span>{t === 'All' ? posts.length : count(t)}</span>
+          </button>
+        ))}
+      </div>
+      <div className="posts">
+        {shown.map((post, i) => (
+          <a key={post.slug} href={post.href} className={`post-card lift${i === 0 && topic === 'All' ? ' first' : ''}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {post.image && <img src={post.image} alt="" loading={i < 3 ? 'eager' : 'lazy'} />}
+            <span className="post-meta"><span className="post-topic">{post.topic}</span>{post.date} · {post.minutes} min read</span>
+            <span className="post-title">{post.title}</span>
+            <span className="post-ex">{post.excerpt}</span>
+          </a>
+        ))}
+      </div>
+    </>
   )
 }

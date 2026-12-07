@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PriceBuilder } from '@/components/client'
 import {
-  EngagementModels, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe,
+  EngagementModels, TechExpertise, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe,
 } from '@/components/site'
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries'
 import { HUBS, MAIN_FAQS, PAGES, RATES } from '@/lib/pages'
@@ -54,6 +54,7 @@ export default async function CountryHub({ params }: Props) {
         )}
       </section>
       <ServiceCatalogue country={c} />
+      <TechExpertise />
       <Problems />
       <Pod />
       <Team />

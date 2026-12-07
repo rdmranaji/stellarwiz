@@ -19,10 +19,10 @@ export type Country = {
   focus: string
 }
 
-export const UK_PHONE = '+44 20 3985 1972'
+export const UK_PHONE = '+44 7822 030667'
 export const UK_WHATSAPP = '+44 7822 030667'
 export const INDIA_PHONE = '+91 91572 48585'
-export const EMAIL = 'info@stellarwiz.com'
+export const EMAIL = 'sales@stellarwiz.com'
 
 const EU_COUNTRIES = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT',
