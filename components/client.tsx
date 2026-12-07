@@ -431,3 +431,32 @@ export function BlogList({ posts, topics }: { posts: PostCard[]; topics: readonl
     </>
   )
 }
+
+/** UK: when does MTD for Income Tax apply? Based on GOV.UK thresholds (£50k → Apr 2026, £30k → Apr 2027, £20k → Apr 2028). */
+export function MtdChecker() {
+  const [v, setV] = useState({ y2425: '', y2526: '', y2627: '' })
+  const n = (s: string) => Number(s.replace(/[^\d.]/g, '')) || 0
+  const steps: [keyof typeof v, string, number, string][] = [
+    ['y2425', '2024 to 2025', 50000, '6 April 2026'],
+    ['y2526', '2025 to 2026', 30000, '6 April 2027'],
+    ['y2627', '2026 to 2027', 20000, '6 April 2028'],
+  ]
+  const filled = Object.values(v).some(Boolean)
+  const hit = steps.find(([k, , t]) => n(v[k]) > t)
+  return (
+    <div className="mtd">
+      <p style={{ margin: 0, color: 'var(--body)' }}>Enter gross qualifying income (self-employment turnover plus property income, before expenses) for each tax year you know.</p>
+      {steps.map(([k, label, t]) => (
+        <label key={k} className="field">{label} tax year <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(threshold £{t.toLocaleString('en-GB')})</span>
+          <span className="money">£<input inputMode="numeric" value={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.value })} placeholder="e.g. 42,000" /></span>
+        </label>
+      ))}
+      <div className="mtd-result" aria-live="polite">
+        {!filled ? 'Enter at least one year to see the result.'
+          : hit ? <>MTD for Income Tax applies from <b>{hit[3]}</b> (income over £{hit[2].toLocaleString('en-GB')} in {hit[1]}). Digital records and quarterly updates start then.</>
+          : <>Based on these figures, MTD for Income Tax does not apply yet. Check again each year.</>}
+        <p style={{ margin: '10px 0 0', fontSize: 13, color: 'var(--mist)' }}>A guide only. Some people are exempt, and HMRC writes to confirm start dates. Use HMRC’s official checker for a final answer.</p>
+      </div>
+    </div>
+  )
+}

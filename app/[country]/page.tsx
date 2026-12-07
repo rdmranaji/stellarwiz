@@ -48,7 +48,7 @@ export default async function CountryHub({ params }: Props) {
             <span className="more">See prices →</span>
           </a>
         </div>
-        <p style={{ marginTop: 24 }}><a href={p(cc, 'services')} className="btn btn-navy">See all services and roles you can hire</a></p>
+        <p style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 12 }}><a href={p(cc, 'services')} className="btn btn-navy">See all services</a><a href={p(cc, 'hire')} className="btn" style={{ border: '1px solid var(--navy)', color: 'var(--navy)' }}>Hire offshore staff</a><a href={p(cc, 'offshoring-compliance')} className="btn" style={{ border: '1px solid var(--line)', color: 'var(--ink)' }}>Is offshoring compliant? Read the guide</a></p>
         {guides.length > 0 && (
           <p style={{ marginTop: 24, color: 'var(--body)' }}>Weighing it up? {guides.map((g) => <a key={g.slug} href={p(cc, g.slug)} style={{ fontWeight: 700 }}>{g.h1}</a>)}</p>
         )}

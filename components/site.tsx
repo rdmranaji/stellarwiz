@@ -380,6 +380,14 @@ export function Footer({ country }: { country?: Country }) {
           <a href={p(cc, 'blog')}>Blog</a>
           <a href={p(cc, 'contact')}>Contact</a>
         </div>
+        <div>
+          <h2>Resources</h2>
+          <a href={p(cc, 'hire')}>Hire offshore staff</a>
+          <a href={p(cc, 'offshoring-compliance')}>Offshoring compliance guide</a>
+          <a href={p(cc, 'choose-an-outsourcing-partner')}>12 checks for choosing a partner</a>
+          {(cc === 'uk' || cc === 'us') && <a href={p(cc, 'tax-deadlines')}>{cc === 'uk' ? 'UK' : 'US'} tax deadlines</a>}
+          {cc === 'uk' && <a href={p(cc, 'mtd-income-tax-checker')}>MTD for Income Tax checker</a>}
+        </div>
       </div>
       <div className="footer-base">
         <div className="wrap">
@@ -505,5 +513,26 @@ export function TechExpertise() {
         ))}
       </div>
     </section>
+  )
+}
+
+/** Who stands behind our content (E-E-A-T): leadership credentials, linked to About */
+export function AuthorBox({ country }: { country: Country }) {
+  return (
+    <aside className="author-box" aria-label="About the authors">
+      <div className="author-faces" aria-hidden="true">
+        {TEAM.slice(0, 3).map((m) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={m.name} src={m.photo} alt="" loading="lazy" />
+        ))}
+      </div>
+      <div>
+        <p style={{ margin: 0, fontWeight: 800 }}>Written by the Stellarwiz team</p>
+        <p style={{ margin: '4px 0 0', color: 'var(--body)', fontSize: 15, lineHeight: 1.6 }}>
+          Our work is led by {TEAM.map((m) => `${m.name} (${m.role})`).join(', ')}. ISO 9001 and ISO 27001 certified, GDPR compliant. <a href={p(country.code, 'about')}>About our leadership →</a>
+        </p>
+        <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--muted)' }}>General guidance only, not legal or tax advice for your specific situation.</p>
+      </div>
+    </aside>
   )
 }

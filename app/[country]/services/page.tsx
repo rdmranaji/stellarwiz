@@ -4,6 +4,7 @@ import { countryParams, sharedMeta } from '@/lib/meta'
 import { PAGES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
 import { categories } from '@/lib/services'
+import { ROLES } from '@/lib/hire'
 import { breadcrumbLd, p } from '@/lib/seo'
 
 export const generateStaticParams = countryParams
@@ -37,7 +38,10 @@ export default async function Services({ params }: { params: Promise<{ country: 
               <div className="cat-body">
                 <div>
                   <h3>Roles you can hire</h3>
-                  <ul className="chips" style={{ listStyle: 'none', padding: 0, margin: 0 }}>{k.roles.map((r) => <li key={r} className="chip">{r}</li>)}</ul>
+                  <ul className="chips" style={{ listStyle: 'none', padding: 0, margin: 0 }}>{k.roles.map((r) => {
+                    const m = ROLES.find((x) => r.toLowerCase().startsWith(x.title(cc).split(' ')[0]) || (x.key === 'tax' && /tax/i.test(r)) || (x.key === 'audit' && /audit/i.test(r)) || (x.key === 'va' && /virtual/i.test(r)))
+                    return <li key={r}>{m ? <a className="chip" href={p(cc, 'hire', m.slug(cc))}>{r}</a> : <span className="chip">{r}</span>}</li>
+                  })}</ul>
                 </div>
                 <div>
                   <h3>Work this team handles</h3>

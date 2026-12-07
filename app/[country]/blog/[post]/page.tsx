@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { FinalCta, JsonLd, PageHero } from '@/components/site'
+import { AuthorBox, FinalCta, JsonLd, PageHero } from '@/components/site'
 import { fmtDate, getPost, POSTS } from '@/lib/blog'
 import { COUNTRY_CODES } from '@/lib/countries'
 import { countryOr404 } from '@/lib/route'
@@ -40,7 +40,7 @@ export default async function PostPage({ params }: Props) {
         <p className="post-byline"><span className="post-topic">{x.topic}</span>{fmtDate(x.date)} · {x.minutes} min read · Stellarwiz team</p>
       </PageHero>
       <div className="wrap post-layout">
-        <article className="prose" dangerouslySetInnerHTML={{ __html: x.html }} />
+        <div><article className="prose" dangerouslySetInnerHTML={{ __html: x.html }} /><div style={{ marginTop: 40 }}><AuthorBox country={c} /></div></div>
         <aside className="post-side">
           {x.toc.length > 2 && (
             <nav aria-label="In this article" className="toc">
