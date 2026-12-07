@@ -5,7 +5,8 @@ import {
 import { CLIENT_TYPES, INDUSTRIES, PAGES, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
 import { ENGAGEMENT_MODELS, SERVICE_GROUPS, SOFTWARE, TEAM } from '@/lib/company'
-import { CountryPicker, HeroMap, RotatingWord } from './client'
+import { CountryPicker, HeroMap, LocalClock, RotatingWord } from './client'
+import type { CountryCode } from '@/lib/countries'
 
 const STAR = 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z'
 
@@ -26,8 +27,7 @@ function Logo({ href }: { href: string }) {
   return (
     <Link href={href} className="logo" aria-label="Stellarwiz home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={174} height={50} style={{ height: 50, width: 'auto', display: 'block', alignSelf: 'flex-start', objectFit: 'contain' }} />
-      <span className="logo-tag">Global connections, Excellent solutions!</span>
+      <img src="/brand/stellarwiz-logo-tagline-white.png" alt="Stellarwiz — Global connections, Excellent solutions!" width={180} height={65} style={{ height: 62, width: 'auto', display: 'block', objectFit: 'contain' }} />
     </Link>
   )
 }
@@ -37,7 +37,7 @@ export function Header({ country }: { country?: Country }) {
   const cc = country?.code
   const links = cc
     ? [
-        ['Services', p(cc) + '#services'], ['Pricing', p(cc, 'pricing')], ['Industries', p(cc, 'industries')],
+        ['Services', p(cc, 'services')], ['Pricing', p(cc, 'pricing')], ['Industries', p(cc, 'industries')],
         ['About', p(cc, 'about')], ['Blog', p(cc, 'blog')], ['Contact', p(cc, 'contact')],
       ]
     : [['Markets', '#markets'], ['Security', '#security'], ['Industries', '#industries'], ['How it works', '#how-it-works'], ['FAQ', '#faq']]
@@ -47,7 +47,7 @@ export function Header({ country }: { country?: Country }) {
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>ISO 9001 &amp; ISO 27001 certified · ACCA Approved Employer (Gold){country ? ` · ${country.name}` : ' · UK, US, Canada, Australia, NZ, Europe'}</span>
+          <span>ISO 9001 &amp; ISO 27001 certified · GDPR compliant · ACCA Approved Employer (Gold)</span>
           <span className="links">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={telHref(phone)}>{phone}</a>
@@ -61,7 +61,7 @@ export function Header({ country }: { country?: Country }) {
           <div className="menu">{links.map(([l, h]) => <a key={l} href={h}>{l}</a>)}</div>
           <div className="nav-cta">
             <CountryPicker current={cc} />
-            <a className="btn btn-cyan" href={trial} style={{ fontSize: 15, padding: '13px 22px' }}>Try free for 10 days</a>
+            <a className="btn btn-cyan" href={trial} style={{ fontSize: 15, padding: '13px 22px' }}>Try 10 hours free</a>
           </div>
         </nav>
       </header>
@@ -71,7 +71,7 @@ export function Header({ country }: { country?: Country }) {
 
 export function Hero({ country }: { country?: Country }) {
   const cc = country?.code
-  const fromPrice = cc === 'us' ? <span><b>From $11</b> an hour</span> : <span><b>10 days</b> free trial</span>
+  const fromPrice = cc === 'us' ? <span><b>From $11</b> an hour</span> : <span><b>10 hours</b> free trial</span>
   return (
     <section className="navyband" aria-label="Introduction" style={{ marginTop: -1 }}>
       <Stars />
@@ -81,25 +81,19 @@ export function Hero({ country }: { country?: Country }) {
           <h1>More hands for <RotatingWord />.<br />Without another hire.</h1>
           <p className="hero-sub">Accounting firms, CPA and CA practices, and growing businesses use our qualified accountants to work in their software, follow their checklists and send back work that’s already been reviewed. You stay in charge. We just take the pile off your desk.</p>
           <div className="hero-ctas">
-            <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start your 10-day free trial</a>
+            <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start your 10-hour free trial</a>
             <a className="btn btn-ghost" href={cc ? p(cc, 'pricing') : '#markets'}>See what it costs</a>
           </div>
           <div className="hero-facts">
             {fromPrice}
             <span><b>Up to 50%</b> lower operating costs</span>
             <span><b>ISO 27001</b> data security</span>
+            <span><b>GDPR</b> compliant</span>
             <span><b>QuickBooks, Xero, Sage, Zoho</b></span>
           </div>
         </div>
         <div style={{ flex: '1 1 480px', minWidth: 0, position: 'relative' }}>
           <HeroMap />
-          <div className="float-card" style={{ left: 0, bottom: 6, display: 'flex', gap: 10, alignItems: 'center' }}>
-            <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 8, background: '#DCFCE7', color: '#15803D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>✓</span>
-            <span><b style={{ display: 'block', color: 'var(--ink)' }}>Bank reconciliation</b>Reviewed and back in your inbox</span>
-          </div>
-          <div className="float-card" style={{ right: 0, top: 4, animationDelay: '2s' }}>
-            <b style={{ display: 'block' }}>Payroll run</b><span>Checked by a senior reviewer</span>
-          </div>
         </div>
       </div>
       <Wave />
@@ -115,7 +109,7 @@ export function Wave({ fill = '#fff' }: { fill?: string }) {
   )
 }
 
-const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London 2024 & 2025', 'Led by CA & CMA directors', 'GDPR-first handling', 'Xero', 'QuickBooks', 'Sage', 'IRIS', 'CCH', 'TaxCalc', 'BrightPay', 'FreeAgent', 'Zoho Books']
+const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London exhibitor', 'Led by CA & CMA directors', 'GDPR compliant', 'Xero', 'QuickBooks', 'Sage', 'IRIS', 'CCH', 'TaxCalc', 'BrightPay', 'FreeAgent', 'Zoho Books']
 
 export function TrustMarquee() {
   const row = TRUST_ITEMS.flatMap((t, i) => [<span key={t}>{t}</span>, <span key={i + 's'} aria-hidden="true">★</span>])
@@ -185,14 +179,16 @@ export function Security({ country }: { country?: Country }) {
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
           <p className="eyebrow">Why firms trust us with their ledgers</p>
           <h2 className="h2">Your clients’ data stays locked down. Audited, not just promised.</h2>
-          <p className="lead">We run on certified processes for quality and information security, and we follow GDPR to the letter. That’s also why you won’t find client logos on this site: we don’t name the firms we work for. Ask us and we’ll walk you through our controls on a call.</p>
+          <p className="lead">We run on certified processes for quality and information security, and Stellarwiz is a GDPR-compliant company: a data processing agreement with every client, access only on a need-to-know basis, GDPR-compliant file transfers and agreed retention and deletion. That’s also why you won’t find client logos on this site: we don’t name the firms we work for.</p>
           {country && <a href={p(country.code, 'data-security')} style={{ display: 'inline-block', marginTop: 24, fontWeight: 700, color: 'var(--cyan-soft)', textDecoration: 'none' }}>Read our data security &amp; GDPR approach →</a>}
         </div>
-        <div className="trust-grid" style={{ flex: '1 1 480px', minWidth: 0 }}>
+        <div className="trust-grid" style={{ flex: '1 1 520px', minWidth: 0 }}>
           <div className="trust"><b>ISO 27001</b><span>Certified information security management</span></div>
           <div className="trust"><b>ISO 9001</b><span>Certified quality management, so every file follows the same process</span></div>
+          <div className="trust"><b>GDPR</b><span>GDPR compliant: data processing agreements and need-to-know access</span></div>
+          <div className="trust"><b>NDA</b><span>Signed before any work starts, for every team member on your files</span></div>
           <div className="trust"><b>ACCA Gold</b><span>Approved Employer, Trainee Development</span></div>
-          <div className="trust"><b>Accountex</b><span>Exhibited at ExCeL London in 2024 and 2025</span></div>
+          <div className="trust"><b>Accountex</b><span>Regular exhibitor at Accountex London, ExCeL. Meet us at the next show.</span></div>
         </div>
       </div>
     </section>
@@ -255,7 +251,7 @@ export function WhoWeServe({ country }: { country?: Country }) {
 export function HowItWorks() {
   const steps = [
     ['Quick call', 'Tell us what’s piling up, what software you use and how you review work.'],
-    ['10 days, free', 'Send us real files. Judge the work before you spend anything.'],
+    ['10 hours, free', 'Send us real files. Judge the work before you spend anything.'],
     ['Secure handover', 'NDA signed, access set up your way. We collect records from your outgoing bookkeeper and migrate your files.'],
     ['Grow at your pace', 'Add people before busy season. Scale back after.'],
   ]
@@ -313,10 +309,10 @@ export function FinalCta({ country }: { country?: Country }) {
       <Stars />
       <div className="wrap center" style={{ maxWidth: 960, paddingTop: 96, paddingBottom: 104, position: 'relative' }}>
         <h2 style={{ margin: 0, fontSize: 'clamp(32px,4.4vw,48px)', letterSpacing: '-1.5px', lineHeight: 1.1 }}>Send us next week’s pile.<br /><span style={{ color: 'var(--cyan)' }}>We’ll show you what we can do.</span></h2>
-        <p style={{ margin: '20px auto 0', color: 'var(--mist)', fontSize: 18, maxWidth: 560, lineHeight: 1.6 }}>Ten days, real work, no cost. If it’s not a fit, you’ve lost nothing.</p>
+        <p style={{ margin: '20px auto 0', color: 'var(--mist)', fontSize: 18, maxWidth: 560, lineHeight: 1.6 }}>Ten hours of real work, no cost. If it’s not a fit, you’ve lost nothing.</p>
         <div className="hero-ctas" style={{ justifyContent: 'center' }}>
           <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start my free trial</a>
-          <a className="btn btn-ghost" href={cc ? p(cc, 'contact') + '?call=1' : '#markets'}>Book a consultation</a>
+          <a className="btn btn-ghost" href={cc ? p(cc, 'contact') + '#book' : '#markets'}>Book a consultation</a>
           <a className="btn btn-ghost" href={waHref(country?.whatsapp ?? UK_WHATSAPP)}>Chat on WhatsApp</a>
         </div>
       </div>
@@ -330,8 +326,7 @@ export function Floaters({ country }: { country?: Country }) {
       <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
         <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z" /></svg>
       </a>
-      {/* Live chat: connect the chosen chat widget (e.g. Tawk.to, Crisp, HubSpot) here */}
-      <a href={country ? p(country.code, 'contact') : '#markets'} aria-label="Send us a message" style={{ background: 'var(--navy)' }}>
+      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP) + '?text=' + encodeURIComponent(`Hi Stellarwiz, I'd like to chat about outsourcing${country ? ` (${country.name})` : ''}.`)} aria-label="Chat with us (opens WhatsApp)" style={{ background: 'var(--navy)' }}>
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
       </a>
     </div>
@@ -353,7 +348,7 @@ export function Footer({ country }: { country?: Country }) {
       <div className="wrap footer-cols">
         <div className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/stellarwiz-logo-white.png" alt="Stellarwiz" width={160} height={46} style={{ height: 46, width: 'auto', alignSelf: 'flex-start', objectFit: 'contain' }} loading="lazy" />
+          <img src="/brand/stellarwiz-logo-tagline-white.png" alt="Stellarwiz — Global connections, Excellent solutions!" width={170} height={61} style={{ height: 58, width: 'auto', alignSelf: 'flex-start', objectFit: 'contain' }} loading="lazy" />
           <p style={{ margin: 0, lineHeight: 1.6, maxWidth: 340 }}>Stellarwiz Global Solutions Pvt. Ltd. helps businesses worldwide with expert finance and accounting support, so they can focus on growth.</p>
           <address>UK-registered accounting outsourcing firm<br />Delivery centre: 11, Ashirwad Complex, B/h. Sardar Patel Seva Samaj, Nr. Mithakhali Six Roads, Ahmedabad 380006, India</address>
           <p style={{ margin: 0, lineHeight: 1.7 }}>
@@ -388,7 +383,7 @@ export function Footer({ country }: { country?: Country }) {
       </div>
       <div className="footer-base">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span>
+          <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 certified · GDPR compliant · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span>
           <span className="credit">Website designed &amp; powered by <a href="https://globalwebguru.com" rel="noopener">Global Web Guru</a></span>
         </div>
       </div>
@@ -397,7 +392,7 @@ export function Footer({ country }: { country?: Country }) {
 }
 
 /** Dark header band for inner pages: breadcrumb, H1 and the 40–60 word direct answer */
-export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: string; href: string }[]; h1: string; answer?: string; children?: React.ReactNode }) {
+export function PageHero({ crumbs, h1, answer, children, country }: { crumbs: { name: string; href: string }[]; h1: string; answer?: string; children?: React.ReactNode; country?: CountryCode }) {
   return (
     <section className="navyband" style={{ marginTop: -1 }}>
       <Stars />
@@ -405,6 +400,7 @@ export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: str
         <nav aria-label="Breadcrumb">
           <ol className="crumbs">{crumbs.map((c, i) => <li key={c.href}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}</ol>
         </nav>
+        {country && <LocalClock country={country} />}
         <h1>{h1}</h1>
         {answer && <p className="answer">{answer}</p>}
         {children}
@@ -417,7 +413,7 @@ export function PageHero({ crumbs, h1, answer, children }: { crumbs: { name: str
 /** Directors and key stakeholders */
 export function Team() {
   const facts = [
-    ['60+', 'years of combined practice'],
+    ['30+', 'years of combined practice'],
     ['4', 'professional bodies: ICAI, ICMAI, CIMA, CIPFA'],
     ['2023–24', 'ICMAI President on our board'],
   ]
@@ -481,7 +477,7 @@ export function EngagementModels({ country }: { country?: Country }) {
   return (
     <section className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
       <p className="eyebrow">Ways to work with us</p>
-      <h2 className="h2">Four engagement models. Switch any time.</h2>
+      <h2 className="h2">Five ways to work with us. Switch any time.</h2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 18, marginTop: 24 }}>
         {ENGAGEMENT_MODELS.map(([t, d]) => (
           <div key={t} className="card lift"><h3 style={{ margin: '0 0 8px', fontSize: 20 }}>{t}</h3><p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6 }}>{d}</p></div>

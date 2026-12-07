@@ -17,7 +17,10 @@ export async function POST(req: Request) {
   const enquiry = {
     name: clean(body.name), email: clean(body.email), company: clean(body.company), phone: clean(body.phone),
     service: clean(body.service), model: clean(body.model), message: clean(body.message),
-    consultation: body.consultation === 'yes', country: clean(body.country), page: clean(body.page),
+    consultation: body.consultation === 'yes', type: clean(body.type) || 'enquiry', date: clean(body.date), slot: clean(body.slot), timezone: clean(body.timezone),
+    quoteCode: clean(body.quoteCode), clientType: clean(body.clientType), volume: clean(body.volume), entities: clean(body.entities),
+    turnover: clean(body.turnover), age: clean(body.age),
+    country: clean(body.country), page: clean(body.page),
     receivedAt: new Date().toISOString(),
   }
   if (!enquiry.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(enquiry.email)) {

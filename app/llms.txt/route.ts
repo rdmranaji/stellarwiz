@@ -9,7 +9,7 @@ export function GET() {
   const lines: string[] = [
     '# Stellarwiz Global Solutions',
     '',
-    '> Finance and accounting outsourcing (KPO) for accounting firms, CPA and CA practices, bookkeeping firms and growing businesses in the UK, US, Canada, Australia, New Zealand and Europe. ISO 9001 and ISO 27001 certified. ACCA Approved Employer (Gold). Every file is prepared, then checked by a senior reviewer. 10-day free trial.',
+    '> Finance and accounting outsourcing (KPO) for accounting firms, CPA and CA practices, bookkeeping firms and growing businesses in the UK, US, Canada, Australia, New Zealand and Europe. ISO 9001 and ISO 27001 certified. ACCA Approved Employer (Gold). Every file is prepared, then checked by a senior reviewer. 10-hour free trial.',
     '',
     `Contact: info@stellarwiz.com · +44 20 3985 1972 · WhatsApp +44 7822 030667`,
     '',

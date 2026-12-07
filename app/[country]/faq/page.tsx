@@ -17,7 +17,7 @@ export default async function Faq({ params }: { params: Promise<{ country: strin
   const all = [...MAIN_FAQS, ...extra]
   return (
     <main>
-      <PageHero crumbs={[{ name: c.name, href: p(cc) }, { name: 'FAQ', href: p(cc, 'faq') }]} h1={`Questions firms in ${c.name} ask us`}
+      <PageHero country={c.code} crumbs={[{ name: c.name, href: p(cc) }, { name: 'FAQ', href: p(cc, 'faq') }]} h1={`Questions firms in ${c.name} ask us`}
         answer="The questions we hear most before firms start working with us, answered plainly. Can’t find yours? Ask us directly and a real person will reply." />
       <FaqList faqs={MAIN_FAQS} title="Before you start" contactHref={p(cc, 'contact')} />
       <FaqList faqs={extra} title={`Services in ${c.name}`} />

@@ -15,7 +15,7 @@ export function p(country: CountryCode, ...parts: string[]) {
 export const abs = (path: string) => SITE_URL + path
 
 /** Pages that exist in every country folder (same path suffix everywhere) */
-export const SHARED_SECTIONS = ['', 'about', 'contact', 'faq', 'industries', 'data-security', 'blog'] as const
+export const SHARED_SECTIONS = ['', 'services', 'about', 'contact', 'faq', 'industries', 'data-security', 'blog'] as const
 
 /** hreflang map for a path suffix that exists in every country */
 export function sharedAlternates(suffix: string) {
@@ -79,7 +79,7 @@ export function organizationLd() {
       postalCode: '380006',
       addressCountry: 'IN',
     },
-    founder: [{ '@type': 'Person', name: 'Malhar Dalwadi', jobTitle: 'Founder & Director' }, { '@type': 'Person', name: 'Suraj Jain', jobTitle: 'Co-Founder' }],
+    founder: [{ '@type': 'Person', name: 'Malhar Dalwadi', jobTitle: 'Founder & Director' }],
     employee: [{ '@type': 'Person', name: 'Shuchi Dalwadi', jobTitle: 'Director' }, { '@type': 'Person', name: 'Ashwin Dalwadi', jobTitle: 'Strategic Advisor' }],
     hasCredential: ['ISO 9001', 'ISO 27001', 'ACCA Approved Employer – Trainee Development (Gold)'],
     sameAs: [

@@ -13,7 +13,7 @@ export default async function DataSecurity({ params }: { params: Promise<{ count
   const c = await countryOr404(params)
   return (
     <main>
-      <PageHero crumbs={[{ name: c.name, href: p(c.code) }, { name: 'Data security & GDPR', href: p(c.code, 'data-security') }]} h1="How we protect your clients’ data"
+      <PageHero country={c.code} crumbs={[{ name: c.name, href: p(c.code) }, { name: 'Data security & GDPR', href: p(c.code, 'data-security') }]} h1="How we protect your clients’ data"
         answer="Stellarwiz is ISO 27001 certified for information security and ISO 9001 for quality. We handle personal data under GDPR, sign an NDA before any work starts, and work inside your systems through access your IT team controls." />
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 48 }}>
         <p className="eyebrow">Our controls</p>

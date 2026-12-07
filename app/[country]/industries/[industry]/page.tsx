@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { FinalCta, PageHero, Pod } from '@/components/site'
 import { COUNTRY_CODES } from '@/lib/countries'
 import { INDUSTRIES, PAGES } from '@/lib/pages'
+import { SECTOR_WORK } from '@/lib/services'
 import { countryOr404 } from '@/lib/route'
 import { buildMetadata, p, sharedAlternates } from '@/lib/seo'
 
@@ -36,13 +37,13 @@ export default async function IndustryPage({ params }: Props) {
   const services = PAGES[c.code].filter((pg) => pg.kind === 'service')
   return (
     <main>
-      <PageHero crumbs={[{ name: c.name, href: p(c.code) }, { name: 'Industries', href: p(c.code, 'industries') }, { name: ind.name, href: p(c.code, 'industries', ind.slug) }]}
+      <PageHero country={c.code} crumbs={[{ name: c.name, href: p(c.code) }, { name: 'Industries', href: p(c.code, 'industries') }, { name: ind.name, href: p(c.code, 'industries', ind.slug) }]}
         h1={`Accounting outsourcing for ${ind.name.toLowerCase()} clients in ${c.name}`}
         answer={`Stellarwiz prepares bookkeeping, tax and reporting for accounting firms and businesses in ${c.name} with ${ind.name.toLowerCase()} clients. Every file is prepared in your software and checked by a senior reviewer before it reaches you.`} />
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 48 }}>
         <p className="eyebrow">Sector know-how</p>
         <h2 className="h2">What we handle for {ind.name.toLowerCase()} businesses</h2>
-        <p className="lead placeholder">[Add 3–4 sector specifics from Stellarwiz, e.g. inventory and job costing for manufacturing, WIP and CIS for construction.]</p>
+        <ul className="ticks">{(SECTOR_WORK[ind.slug] ?? []).map((w) => <li key={w}>{w}</li>)}</ul>
         <p className="eyebrow" style={{ marginTop: 40 }}>Services in {c.name}</p>
         <ul style={{ paddingLeft: 18, lineHeight: 2 }}>{services.map((s) => <li key={s.slug}><a href={p(c.code, s.slug)}>{s.h1}</a></li>)}</ul>
       </section>

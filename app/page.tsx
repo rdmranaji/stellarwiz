@@ -9,7 +9,7 @@ import { buildMetadata, faqLd, sharedAlternates } from '@/lib/seo'
 // search engines and visitors from elsewhere see this page.
 export const metadata: Metadata = buildMetadata({
   title: 'Stellarwiz | Finance & Accounting Outsourcing for Firms Worldwide',
-  description: 'Offshore accounting team for accounting firms and growing businesses in the UK, US, Canada, Australia, NZ and Europe. ISO 27001 certified. 10 days free.',
+  description: 'Offshore accounting team for accounting firms and growing businesses in the UK, US, Canada, Australia, NZ and Europe. ISO 27001 certified. 10 hours free.',
   path: '/',
   languages: sharedAlternates(''),
 })

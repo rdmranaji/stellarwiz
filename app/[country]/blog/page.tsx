@@ -1,39 +1,36 @@
 import { FinalCta, PageHero } from '@/components/site'
 import { type CountryCode } from '@/lib/countries'
+import { fmtDate, POSTS } from '@/lib/blog'
 import { countryParams, sharedMeta } from '@/lib/meta'
-import { PAGES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
 import { p } from '@/lib/seo'
 
 export const generateStaticParams = countryParams
 export const generateMetadata = sharedMeta('blog',
   (n) => `Accounting Outsourcing Insights (${n}) | Stellarwiz Blog`,
-  (n) => `Guides and articles for accounting firms in ${n} on outsourcing, staffing, data security and busy season.`)
+  (n) => `Guides for accounting firms and businesses in ${n}: outsourcing, bookkeeping, payroll, VAT, year-end and tax deadlines.`)
 
-// Articles, knowledge pieces and videos will be published here per country.
-// Each "learning" question from the keyword map becomes a post that links to the page that owns the keyword.
 export default async function Blog({ params }: { params: Promise<{ country: string }> }) {
   const c = await countryOr404(params)
   const cc = c.code as CountryCode
-  const guides = PAGES[cc].filter((pg) => pg.kind === 'guide')
   return (
     <main>
-      <PageHero crumbs={[{ name: c.name, href: p(cc) }, { name: 'Blog', href: p(cc, 'blog') }]} h1={`Insights for firms in ${c.name}`}
-        answer="Practical guides on outsourcing, staffing and running a busier, calmer practice. New articles and videos are on the way." />
+      <PageHero country={cc} crumbs={[{ name: c.name, href: p(cc) }, { name: 'Blog', href: p(cc, 'blog') }]} h1="Insights for accounting firms"
+        answer={`${POSTS.length} practical guides on outsourcing, bookkeeping, payroll, VAT, year-end accounts and tax deadlines, written by the Stellarwiz team.`} />
       <section className="wrap" style={{ paddingTop: 48, paddingBottom: 96 }}>
-        {guides.length > 0 ? (
-          <div className="markets">
-            {guides.map((g) => (
-              <a key={g.slug} href={p(cc, g.slug)} className="market lift">
-                <span className="eyebrow">Guide</span>
-                <span style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-head)' }}>{g.h1}</span>
-                <span className="focus">{g.description}</span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <p className="lead">The first articles for {c.name} are being written. <a href={p(cc, 'faq')}>Browse our FAQ</a> in the meantime.</p>
-        )}
+        <div className="posts">
+          {POSTS.map((post, i) => (
+            <a key={post.slug} href={p(cc, 'blog', post.slug)} className={`post-card lift${i === 0 ? ' first' : ''}`}>
+              {post.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={post.image} alt="" loading={i < 3 ? 'eager' : 'lazy'} />
+              )}
+              <span className="post-meta">{fmtDate(post.date)}</span>
+              <span className="post-title">{post.title}</span>
+              <span className="post-ex">{post.excerpt}</span>
+            </a>
+          ))}
+        </div>
       </section>
       <FinalCta country={c} />
     </main>

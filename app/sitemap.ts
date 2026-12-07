@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { COUNTRIES } from '@/lib/countries'
 import { INDUSTRIES, PAGES } from '@/lib/pages'
+import { POSTS } from '@/lib/blog'
 import { abs, keyAlternates, p, SHARED_SECTIONS, sharedAlternates } from '@/lib/seo'
 
 // One sitemap with hreflang alternates for every country page.
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       out.push({ url: abs(p(c.code, 'industries', ind.slug)), lastModified: now, priority: 0.5, alternates: { languages: sharedAlternates(`industries/${ind.slug}`) } })
     }
   }
+  for (const post of POSTS) out.push({ url: abs(p('uk', 'blog', post.slug)), lastModified: new Date(post.modified), priority: 0.5 })
   out.push({ url: abs('/privacy/'), lastModified: now, priority: 0.2 }, { url: abs('/cookies/'), lastModified: now, priority: 0.2 })
   return out
 }

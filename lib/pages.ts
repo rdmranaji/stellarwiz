@@ -31,7 +31,7 @@ const SECURITY_FAQ: Faq = {
 }
 const TRIAL_FAQ: Faq = {
   q: 'Can we try you before committing?',
-  a: 'Yes. The first 10 days are free. Send us real work, judge the quality, then decide.',
+  a: 'Yes. Your first 10 hours are free. Send us real work, judge the quality, then decide.',
 }
 
 export const PAGES: Record<CountryCode, SitePage[]> = {
@@ -39,12 +39,12 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
     {
       key: 'accounting', slug: 'outsourced-accounting-services', kind: 'service',
       title: 'Outsourced Accounting for UK Accountancy Practices',
-      description: 'Qualified accountants who work in your software, to your checklists, with senior review on every file. ISO 27001 certified. Try us free for 10 days.',
+      description: 'Qualified accountants who work in your software, to your checklists, with senior review on every file. ISO 27001 certified. Try 10 hours free.',
       h1: 'Outsourced accounting for UK accountancy practices',
       keyword: 'outsourced accounting for accountancy practices UK',
       query: 'best outsourcing partner for a small UK accounting firm',
       intent: 'Comparing',
-      answer: 'Stellarwiz gives UK accountancy practices a dedicated offshore team for bookkeeping, VAT, year-end accounts, Self Assessment and payroll. Your team works in your software and follows your checklists, and a senior reviewer checks every file before it comes back. We are ISO 27001 certified and GDPR compliant, and the first 10 days are free.',
+      answer: 'Stellarwiz gives UK accountancy practices a dedicated offshore team for bookkeeping, VAT, year-end accounts, Self Assessment and payroll. Your team works in your software and follows your checklists, and a senior reviewer checks every file before it comes back. We are ISO 27001 certified and GDPR compliant, and the first 10 hours are free.',
       includes: ['Bookkeeping and bank reconciliations', 'VAT returns under Making Tax Digital', 'Limited company year-end accounts', 'Self Assessment tax returns', 'Payroll and RTI submissions', 'Management accounts'],
       faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team uses Xero, QuickBooks, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent and Zoho for accounts and tax, and BrightPay, Moneysoft and Capium for payroll.' }, TRIAL_FAQ],
     },
@@ -56,7 +56,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'year end accounts outsourcing',
       query: 'can I outsource limited company year-end accounts',
       intent: 'Deciding',
-      answer: 'Yes. UK practices send us client records and we prepare year-end accounts and working papers in your software, following your checklist. A senior reviewer checks every set before it reaches you, so your team only reviews and signs off. Turnaround is agreed per job, and you can start with a free 10-day trial.',
+      answer: 'Yes. UK practices send us client records and we prepare year-end accounts and working papers in your software, following your checklist. A senior reviewer checks every set before it reaches you, so your team only reviews and signs off. Turnaround is agreed per job, and you can start with a free 10-hour trial.',
       includes: ['Statutory accounts for limited companies', 'Working papers to your template', 'Corporation tax computations [confirm scope]', 'Sole trader and partnership accounts'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -123,12 +123,12 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
     {
       key: 'accounting', slug: 'outsourced-accounting-for-cpa-firms', kind: 'service',
       title: 'Outsourced Accounting for CPA Firms',
-      description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll and sales tax, reviewed before it reaches you. From $11/hr. 10 days free.',
+      description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll and sales tax, reviewed before it reaches you. From $11/hr. 10 hours free.',
       h1: 'Outsourced accounting for CPA firms',
       keyword: 'outsourced accounting for CPA firms',
       query: 'who can handle overflow work for my CPA firm',
       intent: 'Deciding',
-      answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $11 an hour and the first 10 days are free.',
+      answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $11 an hour and the first 10 hours are free.',
       includes: ['Bookkeeping and month-end close', '1040, 1120, 1120-S and 1065 preparation', 'Payroll processing', 'Multi-state sales tax', 'Financial statements'],
       faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in QuickBooks Online and Desktop, Xero, Sage and Zoho Books. [Confirm US tax software such as UltraTax, Lacerte, Drake, ProConnect with Stellarwiz.]' }, TRIAL_FAQ],
     },
@@ -188,7 +188,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'offshore accountant hourly rate',
       query: 'how much does an offshore accountant cost per hour',
       intent: 'Comparing',
-      answer: 'At Stellarwiz, bookkeepers start at $11 an hour, tax preparers at $15, senior accountants at $18 and CPA-level reviewers at $20. Full-time staff (about 160 hours a month) start at $1,200. Every plan includes senior review, an engagement manager and a 10-day free trial.',
+      answer: 'At Stellarwiz, bookkeepers start at $11 an hour, tax preparers at $15, senior accountants at $18 and CPA-level reviewers at $20. Full-time staff (about 160 hours a month) start at $1,200. Every plan includes senior review, an engagement manager and a 10-hour free trial.',
     },
     {
       key: 'guide-hire', slug: 'offshore-vs-hiring', kind: 'guide',
@@ -206,12 +206,12 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
     {
       key: 'bookkeeping', slug: 'outsourced-bookkeeping-services', kind: 'service',
       title: 'Outsourced Bookkeeping Services in Canada',
-      description: 'Offshore bookkeepers for Canadian CPA firms who know GST/HST. Reconciled, reviewed and on time. Try 10 days free.',
+      description: 'Offshore bookkeepers for Canadian CPA firms who know GST/HST. Reconciled, reviewed and on time. Try 10 hours free.',
       h1: 'Outsourced bookkeeping for Canadian firms',
       keyword: 'outsourced bookkeeping Canada',
       query: 'bookkeeper who knows GST/HST for my clients',
       intent: 'Deciding',
-      answer: 'Stellarwiz bookkeepers keep Canadian clients’ books current in QuickBooks, Xero or Sage, reconcile bank and card accounts, and prepare GST/HST figures for your review. A senior reviewer checks the work before it reaches you, and the first 10 days are free.',
+      answer: 'Stellarwiz bookkeepers keep Canadian clients’ books current in QuickBooks, Xero or Sage, reconcile bank and card accounts, and prepare GST/HST figures for your review. A senior reviewer checks the work before it reaches you, and the first 10 hours are free.',
       includes: ['Bookkeeping and reconciliations', 'GST/HST return preparation', 'Payroll support', 'Month-end close'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -247,19 +247,19 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced bookkeeping cost Canada',
       query: 'how much does outsourced bookkeeping cost in Canada',
       intent: 'Comparing',
-      answer: 'Canadian firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add CAD rates.] Every option includes senior review, an engagement manager and a 10-day free trial.',
+      answer: 'Canadian firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add CAD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   au: [
     {
       key: 'accounting', slug: 'outsourced-accounting-services', kind: 'service',
       title: 'Outsourced Accounting Services for Australian Firms',
-      description: 'Offshore accountants for Australian practices: BAS, SMSF, EOFY and bookkeeping, reviewed before it reaches you. 10 days free.',
+      description: 'Offshore accountants for Australian practices: BAS, SMSF, EOFY and bookkeeping, reviewed before it reaches you. 10 hours free.',
       h1: 'Outsourced accounting for Australian practices',
       keyword: 'outsourced accounting services Australia',
       query: 'offshore accountants for Australian practices',
       intent: 'Deciding',
-      answer: 'Stellarwiz gives Australian accounting practices a dedicated offshore team for bookkeeping, BAS and IAS, SMSF accounts and end-of-year returns. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 days are free.',
+      answer: 'Stellarwiz gives Australian accounting practices a dedicated offshore team for bookkeeping, BAS and IAS, SMSF accounts and end-of-year returns. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 hours are free.',
       includes: ['Bookkeeping and reconciliations', 'BAS and IAS preparation', 'SMSF financial statements', 'EOFY tax returns', 'Payroll and STP'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -307,7 +307,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'offshore accountant cost Australia',
       query: 'how much does an offshore accountant cost in Australia',
       intent: 'Comparing',
-      answer: 'Australian practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add AUD rates.] Every option includes senior review, an engagement manager and a 10-day free trial.',
+      answer: 'Australian practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add AUD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   nz: [
@@ -319,7 +319,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced accounting services NZ',
       query: 'offshore support for a NZ accounting practice',
       intent: 'Deciding',
-      answer: 'Stellarwiz gives New Zealand practices a dedicated offshore team for Xero bookkeeping, GST returns and annual accounts. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 days are free.',
+      answer: 'Stellarwiz gives New Zealand practices a dedicated offshore team for Xero bookkeeping, GST returns and annual accounts. Staff work in your software and to your checklists, a senior reviewer checks every file, and the first 10 hours are free.',
       includes: ['Xero bookkeeping', 'GST returns', 'Annual financial statements', 'Payroll support'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -355,19 +355,19 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced bookkeeping cost NZ',
       query: 'how much does it cost to outsource bookkeeping in NZ',
       intent: 'Comparing',
-      answer: 'NZ practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add NZD rates.] Every option includes senior review, an engagement manager and a 10-day free trial.',
+      answer: 'NZ practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add NZD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   eu: [
     {
       key: 'accounting', slug: 'accounting-outsourcing-services', kind: 'service',
       title: 'Accounting Outsourcing Services for European Firms',
-      description: 'GDPR-compliant finance and accounting outsourcing for European firms and businesses. ISO 27001 certified. 10 days free.',
+      description: 'GDPR-compliant finance and accounting outsourcing for European firms and businesses. ISO 27001 certified. 10 hours free.',
       h1: 'GDPR-compliant accounting outsourcing for Europe',
       keyword: 'accounting outsourcing Europe',
       query: 'GDPR-compliant accounting outsourcing partner',
       intent: 'Deciding',
-      answer: 'Stellarwiz provides finance and accounting outsourcing for European accounting firms and businesses: bookkeeping, VAT compliance and management reporting. We are ISO 27001 certified, handle data under GDPR, and a senior reviewer checks every file. The first 10 days are free.',
+      answer: 'Stellarwiz provides finance and accounting outsourcing for European accounting firms and businesses: bookkeeping, VAT compliance and management reporting. We are ISO 27001 certified, handle data under GDPR, and a senior reviewer checks every file. Your first 10 hours are free.',
       includes: ['Bookkeeping and reconciliations', 'VAT compliance support', 'Management reporting', 'Accounts payable and receivable'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -391,19 +391,19 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'accounting outsourcing cost Europe',
       query: 'how much does finance and accounting outsourcing cost',
       intent: 'Comparing',
-      answer: 'European firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add EUR rates.] Every option includes senior review, an engagement manager and a 10-day free trial.',
+      answer: 'European firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add EUR rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
 }
 
 /** Hub (country home) SEO targets from the keyword map */
 export const HUBS: Record<CountryCode, { title: string; description: string; keyword: string; query: string }> = {
-  uk: { title: 'Outsourced Accounting Services UK | Stellarwiz', description: 'Offshore accounting team for UK accountancy practices: year-end, VAT & MTD, Self Assessment, payroll. ISO 27001. Try 10 days free.', keyword: 'outsourced accounting services UK', query: 'who can take overflow work from my accountancy practice' },
-  us: { title: 'Outsourced Accounting for CPA Firms | Stellarwiz US', description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll, sales tax. From $11/hr, reviewed work, 10 days free.', keyword: 'outsourced accounting for CPA firms', query: 'who can handle overflow work for my CPA firm' },
-  ca: { title: 'Outsourced Accounting Services Canada | Stellarwiz', description: 'Offshore accounting help for Canadian CPA practices: bookkeeping, GST/HST, T1 & T2, year-end. 10 days free.', keyword: 'outsourced accounting services Canada', query: 'offshore help for a Canadian CPA practice' },
-  au: { title: 'Outsourced Accounting Services Australia | Stellarwiz', description: 'Offshore accountants for Australian practices: BAS & IAS, SMSF, EOFY, payroll. ISO 27001 certified. 10 days free.', keyword: 'outsourced accounting services Australia', query: 'offshore accountants for Australian practices' },
-  nz: { title: 'Outsourced Accounting Services NZ | Stellarwiz', description: 'Offshore support for New Zealand practices: Xero bookkeeping, GST returns, annual accounts. 10 days free.', keyword: 'outsourced accounting services NZ', query: 'offshore support for a NZ accounting practice' },
-  eu: { title: 'Accounting Outsourcing Europe | Stellarwiz', description: 'GDPR-compliant finance and accounting outsourcing for European firms. ISO 27001 certified. 10 days free.', keyword: 'accounting outsourcing Europe', query: 'GDPR-compliant accounting outsourcing partner' },
+  uk: { title: 'Outsourced Accounting Services UK | Stellarwiz', description: 'Offshore accounting team for UK accountancy practices: year-end, VAT & MTD, Self Assessment, payroll. ISO 27001. Try 10 hours free.', keyword: 'outsourced accounting services UK', query: 'who can take overflow work from my accountancy practice' },
+  us: { title: 'Outsourced Accounting for CPA Firms | Stellarwiz US', description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll, sales tax. From $11/hr, reviewed work, 10 hours free.', keyword: 'outsourced accounting for CPA firms', query: 'who can handle overflow work for my CPA firm' },
+  ca: { title: 'Outsourced Accounting Services Canada | Stellarwiz', description: 'Offshore accounting help for Canadian CPA practices: bookkeeping, GST/HST, T1 & T2, year-end. 10 hours free.', keyword: 'outsourced accounting services Canada', query: 'offshore help for a Canadian CPA practice' },
+  au: { title: 'Outsourced Accounting Services Australia | Stellarwiz', description: 'Offshore accountants for Australian practices: BAS & IAS, SMSF, EOFY, payroll. ISO 27001 certified. 10 hours free.', keyword: 'outsourced accounting services Australia', query: 'offshore accountants for Australian practices' },
+  nz: { title: 'Outsourced Accounting Services NZ | Stellarwiz', description: 'Offshore support for New Zealand practices: Xero bookkeeping, GST returns, annual accounts. 10 hours free.', keyword: 'outsourced accounting services NZ', query: 'offshore support for a NZ accounting practice' },
+  eu: { title: 'Accounting Outsourcing Europe | Stellarwiz', description: 'GDPR-compliant finance and accounting outsourcing for European firms. ISO 27001 certified. 10 hours free.', keyword: 'accounting outsourcing Europe', query: 'GDPR-compliant accounting outsourcing partner' },
 }
 
 export function getPage(country: CountryCode, slug: string) {
@@ -419,11 +419,14 @@ const US_ROLES: Role[] = [
   { id: 'sa', name: 'Senior Accountant', hourly: 18, partTime: 1100, fullTime: 2000 },
   { id: 'mg', name: 'Manager / CPA Reviewer', hourly: 20, partTime: 1500, fullTime: 2800 },
 ]
-const blank = (): Role[] => US_ROLES.map((r) => ({ ...r, hourly: null, partTime: null, fullTime: null }))
+/** UK and Europe know ACCA; elsewhere buyers look for CPA */
+const reviewerTitle = (c: CountryCode) => (c === 'uk' || c === 'eu' ? 'Manager / CA / ACCA Reviewer' : 'Manager / CA / CPA Reviewer')
+const withReviewer = (c: CountryCode, roles: Role[]) => roles.map((r) => (r.id === 'mg' ? { ...r, name: reviewerTitle(c) } : r))
+const blank = (c: CountryCode): Role[] => withReviewer(c, US_ROLES.map((r) => ({ ...r, hourly: null, partTime: null, fullTime: null })))
 
 /** null = rate not supplied yet for this currency (shown as "Ask for a quote") */
 export const RATES: Record<CountryCode, Role[]> = {
-  us: US_ROLES, uk: blank(), ca: blank(), au: blank(), nz: blank(), eu: blank(),
+  us: withReviewer('us', US_ROLES), uk: blank('uk'), ca: blank('ca'), au: blank('au'), nz: blank('nz'), eu: blank('eu'),
 }
 
 // ---- Shared content from the client brief ----
@@ -440,8 +443,8 @@ export const CLIENT_TYPES = [
 export const MAIN_FAQS: Faq[] = [
   { q: 'What accounting and finance services do you offer?', a: 'Bookkeeping, accounts payable and receivable, bank reconciliations, payroll, VAT and sales tax, year-end accounts, tax return preparation, management reporting and month-end close. Tell us what’s piling up and we’ll match the right people to it.' },
   { q: 'How do you keep our data secure and compliant?', a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Staff work behind firewalls and VPN, USB drives and printers are disabled, all activity is logged, the office has 24/7 CCTV, and an NDA is signed before any work starts.' },
-  { q: 'What qualifications and software experience does your team have?', a: 'Stellarwiz is led by chartered accountants (ICAI) and cost and management accountants (ICMAI, CIMA/CGMA, CIPFA affiliate), with directors bringing 8 to 30+ years of practice. Our team works daily in Xero, QuickBooks Online and Desktop, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent, Zoho, BrightPay, Moneysoft, Capium and KashFlow. We are also an ACCA Approved Employer (Gold) for trainee development.' },
+  { q: 'What qualifications and software experience does your team have?', a: 'Stellarwiz is led by chartered accountants (ICAI) and cost and management accountants (ICMAI, CIMA/CGMA, CIPFA affiliate), with directors bringing 10 to 30+ years of practice. Our team works daily in Xero, QuickBooks Online and Desktop, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent, Zoho, BrightPay, Moneysoft, Capium and KashFlow. We are also an ACCA Approved Employer (Gold) for trainee development.' },
   { q: 'How do you make sure the work is accurate and on time?', a: 'Every file goes through a preparer, then a senior reviewer, before it reaches you. Your engagement manager tracks deadlines and sends a weekly update.' },
   { q: 'How does pricing work, and how do we get started?', a: 'Choose a dedicated resource, fixed hours each month, per hour, or a fixed price per job, and switch between them any time. Start with a free trial on real work. We then handle the handover from your outgoing bookkeeper and onboard you in about two weeks.' },
-  { q: 'Who leads Stellarwiz?', a: 'Founder and Director CMA Malhar Dalwadi, Co-Founder CA Suraj Jain, Director CA Shuchi Dalwadi and Strategic Advisor CMA Ashwin Dalwadi, President of ICMAI for 2023–24.' },
+  { q: 'Who leads Stellarwiz?', a: 'Founder and Director CMA Malhar Dalwadi, Director CA Shuchi Dalwadi and Strategic Advisor CMA Ashwin Dalwadi, President of ICMAI for 2023–24.' },
 ]

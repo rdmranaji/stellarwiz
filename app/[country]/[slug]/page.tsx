@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { EnquiryForm } from '@/components/client'
+import { EnquiryForm, QuoteBuilder } from '@/components/client'
 import { FaqList, FinalCta, HowItWorks, JsonLd, PageHero, Pod, Security } from '@/components/site'
 import { COUNTRIES, type CountryCode } from '@/lib/countries'
 import { getPage, PAGES, RATES } from '@/lib/pages'
@@ -59,9 +59,9 @@ export default async function CountryPage({ params }: Props) {
   const faqs = page.faqs ?? []
   return (
     <main>
-      <PageHero crumbs={crumbs} h1={page.h1} answer={page.answer}>
+      <PageHero country={c.code} crumbs={crumbs} h1={page.h1} answer={page.answer}>
         <div className="hero-ctas">
-          <a className="btn btn-cyan" href={p(cc, 'contact') + '?trial=1'}>Start your 10-day free trial</a>
+          <a className="btn btn-cyan" href={p(cc, 'contact') + '?trial=1'}>Start your 10-hour free trial</a>
           {page.kind !== 'pricing' && <a className="btn btn-ghost" href={p(cc, 'pricing')}>See {c.currency} pricing</a>}
         </div>
       </PageHero>
@@ -71,7 +71,21 @@ export default async function CountryPage({ params }: Props) {
           <p className="eyebrow">Starting rates</p>
           <h2 className="h2">Four ways to work with us</h2>
           <PricingTable cc={cc} />
-          <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>Every option includes senior review, an engagement manager, ISO 27001 secured access and a 10-day free trial.</p>
+          <p style={{ marginTop: 18 }}><a className="btn btn-navy" href="#quote">Get a tailored quote</a></p>
+          <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>Every option includes senior review, an engagement manager, ISO 27001 secured access and a 10-hour free trial.</p>
+        </section>
+      )}
+
+      {page.kind === 'pricing' && (
+        <section id="quote" className="tint" style={{ scrollMarginTop: 20 }}>
+          <div className="wrap section row" style={{ gap: 48, alignItems: 'flex-start' }}>
+            <div style={{ flex: '1 1 300px' }}>
+              <p className="eyebrow">Get your quote</p>
+              <h2 className="h2">Answer 8 quick questions. Get a quote code.</h2>
+              <p className="lead">Tell us your volume, size and what you need. You’ll get a quote code straight away, and our team emails your tailored {c.currency} quote within one working day.</p>
+            </div>
+            <div style={{ flex: '2 1 560px', background: '#fff', borderRadius: 24, padding: 32 }}><QuoteBuilder country={cc} /></div>
+          </div>
         </section>
       )}
 
@@ -93,7 +107,7 @@ export default async function CountryPage({ params }: Props) {
           <div style={{ flex: '1 1 320px' }}>
             <p className="eyebrow">Get started</p>
             <h2 className="h2">Tell us what’s piling up</h2>
-            <p className="lead">Our business development team replies within one working day. Prefer to talk? <a href={p(cc, 'contact') + '?call=1'}>Book a consultation</a>.</p>
+            <p className="lead">Our business development team replies within one working day. Prefer to talk? <a href={p(cc, 'contact') + '#book'}>Book a consultation</a>.</p>
             {related.length > 0 && (
               <>
                 <p className="eyebrow" style={{ marginTop: 36 }}>Related services</p>

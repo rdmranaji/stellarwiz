@@ -39,15 +39,16 @@ export default async function CountryHub({ params }: Props) {
             <a key={s.slug} href={p(cc, s.slug)} className="market lift">
               <span style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-head)' }}>{s.h1}</span>
               <span className="focus" style={{ lineHeight: 1.6 }}>{s.description}</span>
-              <span style={{ fontWeight: 700, color: 'var(--navy)', marginTop: 'auto' }}>Learn more →</span>
+              <span className="more">Learn more →</span>
             </a>
           ))}
           <a href={p(cc, 'pricing')} className="market featured lift">
             <span style={{ fontSize: 21, fontWeight: 800, fontFamily: 'var(--font-head)' }}>Pricing in {c.currency}</span>
             <span className="focus" style={{ lineHeight: 1.6 }}>Full-time, part-time, hourly or a fixed price per job. Every option includes senior review.</span>
-            <span style={{ fontWeight: 700, color: 'var(--cyan)', marginTop: 'auto' }}>See prices →</span>
+            <span className="more">See prices →</span>
           </a>
         </div>
+        <p style={{ marginTop: 24 }}><a href={p(cc, 'services')} className="btn btn-navy">See all services and roles you can hire</a></p>
         {guides.length > 0 && (
           <p style={{ marginTop: 24, color: 'var(--body)' }}>Weighing it up? {guides.map((g) => <a key={g.slug} href={p(cc, g.slug)} style={{ fontWeight: 700 }}>{g.h1}</a>)}</p>
         )}

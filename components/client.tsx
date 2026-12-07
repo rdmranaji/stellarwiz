@@ -63,6 +63,8 @@ const CITIES: { name: string; tz: string; x: number; y: number; lx?: number; ly?
   { name: 'Frankfurt', tz: 'Europe/Berlin', x: 470, y: 110 },
   { name: 'Sydney', tz: 'Australia/Sydney', x: 488, y: 318 },
   { name: 'Auckland', tz: 'Pacific/Auckland', x: 372, y: 420 },
+  { name: 'Dubai', tz: 'Asia/Dubai', x: 528, y: 215 },
+  { name: 'Hong Kong', tz: 'Asia/Hong_Kong', x: 150, y: 392 },
 ]
 
 /** Rotating word in the hero headline */
@@ -155,9 +157,9 @@ export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quo
         <ul style={{ margin: '0 0 18px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15, color: 'var(--body)' }}>
           <li>✓ Senior review on every file</li>
           <li>✓ ISO 27001 secured access</li>
-          <li>✓ First 10 days free</li>
+          <li>✓ First 10 hours free</li>
         </ul>
-        <a className="btn btn-navy" href={quoteHref}>Start with this team</a>
+        <a className="btn btn-navy" href={value ? quoteHref : `/${country}/pricing/#quote`}>{value ? 'Start with this team' : 'Get my quote'}</a>
         <p style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--muted)' }}>
           {value ? `Starting rates in ${c.currency}. Your final rate depends on experience and scope.` : `${c.currency} rates are on request.`} Prefer a fixed price? Ask for a per-job quote.
         </p>
@@ -211,6 +213,183 @@ export function EnquiryForm({ country }: { country: CountryCode }) {
       </div>
       {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
       <p className="form-note">We use your details only to reply to this enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
+    </form>
+  )
+}
+
+type Task = [string, string]
+const TASKS_COMMON: Task[] = [
+  ['Bank reconciliation', 'Reviewed and back in your inbox'],
+  ['Payroll run', 'Checked by a senior reviewer'],
+  ['Management accounts', 'Ready for your client meeting'],
+  ['Year-end accounts', 'Prepared to your checklist'],
+  ['Accounts payable', 'Ledger up to date by 9am'],
+]
+const TASKS_LOCAL: Record<CountryCode, Task[]> = {
+  uk: [['VAT return (MTD)', 'Ready for your review'], ['Self Assessment', 'Prepared well before 31 January'], ['CT600 workings', 'Reviewed and signed off']],
+  us: [['1040 return', 'Prepared in your tax software'], ['Sales tax filing', 'Reconciled across states'], ['1120-S return', 'Workpapers attached']],
+  ca: [['GST/HST return', 'Ready for your review'], ['T2 return', 'Prepared and reviewed']],
+  au: [['BAS', 'Ready to lodge'], ['SMSF statements', 'Audit-ready file']],
+  nz: [['GST return', 'Ready for your review'], ['Xero file', 'Reconciled and closed']],
+  eu: [['VAT return', 'Prepared for your adviser'], ['Month-end close', 'Done in your ERP']],
+}
+
+/** Two floating cards on the hero map that cycle through real work, local to the country */
+export function HeroTasks({ country }: { country?: CountryCode }) {
+  const list = country ? [...TASKS_LOCAL[country], ...TASKS_COMMON] : TASKS_COMMON
+  const [i, setI] = useState(0)
+  const [show, setShow] = useState(true)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => {
+      setShow(false)
+      setTimeout(() => { setI((v) => (v + 2) % list.length); setShow(true) }, 350)
+    }, 3600)
+    return () => clearInterval(t)
+  }, [list.length])
+  const a = list[i % list.length]
+  const b = list[(i + 1) % list.length]
+  const fade = { opacity: show ? 1 : 0, transition: 'opacity .35s' }
+  return (
+    <>
+      <div className="float-card" style={{ left: 0, bottom: 6, display: 'flex', gap: 10, alignItems: 'center', ...fade }} aria-hidden="true">
+        <span style={{ width: 30, height: 30, borderRadius: 8, background: '#DCFCE7', color: '#15803D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>✓</span>
+        <span><b style={{ display: 'block', color: 'var(--ink)' }}>{a[0]}</b>{a[1]}</span>
+      </div>
+      <div className="float-card" style={{ right: 0, top: 4, animationDelay: '2s', ...fade }} aria-hidden="true">
+        <b style={{ display: 'block' }}>{b[0]}</b><span>{b[1]}</span>
+      </div>
+    </>
+  )
+}
+
+const ZONES: Record<CountryCode, [string, string]> = {
+  uk: ['London', 'Europe/London'], us: ['New York', 'America/New_York'], ca: ['Toronto', 'America/Toronto'],
+  au: ['Sydney', 'Australia/Sydney'], nz: ['Auckland', 'Pacific/Auckland'], eu: ['Frankfurt', 'Europe/Berlin'],
+}
+
+/** Live local time + our desk time, shown on every country sub-page */
+export function LocalClock({ country }: { country: CountryCode }) {
+  const [now, setNow] = useState<number | null>(null)
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(t) }, [])
+  const [city, tz] = ZONES[country]
+  const fmt = (z: string) => (now ? new Date(now).toLocaleTimeString('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit' }) : '--:--')
+  return (
+    <div className="clock" aria-label={`Local time in ${city} and at our delivery desk`}>
+      <span className="clock-item"><span className="dot" aria-hidden="true" />{city} <b>{fmt(tz)}</b></span>
+      <span className="clock-sep" aria-hidden="true">·</span>
+      <span className="clock-item">Stellarwiz desk <b>{fmt('Asia/Kolkata')}</b></span>
+      <span className="clock-note">Work lands back on your desk overnight.</span>
+    </div>
+  )
+}
+
+/** Book a consultation: visitor picks a day and a time window in their own time zone. */
+export function ConsultationForm({ country }: { country: CountryCode }) {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [tz, setTz] = useState('')
+  const [min, setMin] = useState('')
+  useEffect(() => {
+    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone)
+    const d = new Date(); d.setDate(d.getDate() + 1); setMin(d.toISOString().slice(0, 10))
+  }, [])
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setState('sending')
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+    try {
+      const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'consultation', consultation: 'yes', timezone: tz, country, page: location.pathname }) })
+      setState(res.ok ? 'sent' : 'error')
+    } catch { setState('error') }
+  }
+  if (state === 'sent') return <p role="status" style={{ fontSize: 18, fontWeight: 700 }}>Request received. We’ll confirm your consultation time by email within one working day.</p>
+  return (
+    <form className="form" onSubmit={onSubmit}>
+      <label className="field">Your name<input name="name" required autoComplete="name" /></label>
+      <label className="field">Work email<input name="email" type="email" required autoComplete="email" /></label>
+      <label className="field">Firm or company<input name="company" autoComplete="organization" /></label>
+      <label className="field">Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
+      <label className="field">Preferred day<input name="date" type="date" required min={min} /></label>
+      <label className="field">Preferred time
+        <select name="slot" required defaultValue="">
+          <option value="" disabled>Choose a time</option>
+          <option>Morning (9:00–12:00)</option><option>Midday (12:00–14:00)</option><option>Afternoon (14:00–17:00)</option>
+        </select>
+      </label>
+      <label className="field full">What would you like to discuss?<textarea name="message" placeholder="e.g. we need help with year-end accounts for 40 clients" /></label>
+      <p className="form-note">Times are in your time zone{tz ? ` (${tz})` : ''}. Calls run 30 minutes on Teams, Zoom or phone.</p>
+      <div style={{ gridColumn: '1 / -1' }}>
+        <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Request this time'}</button>
+      </div>
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
+    </form>
+  )
+}
+
+const QUOTE_SERVICES = ['Bookkeeping', 'VAT / GST / sales tax', 'Payroll', 'Year-end accounts', 'Tax returns', 'Management accounts', 'Audit support', 'Other']
+
+function quoteCode(cc: CountryCode) {
+  const d = new Date()
+  const ymd = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  const rnd = Array.from({ length: 4 }, () => abc[Math.floor(Math.random() * abc.length)]).join('')
+  return `SW-${cc.toUpperCase()}-${ymd}-${rnd}`
+}
+
+/** B2B quote checklist: a few questions about volume, turnover and age → a quote code, sent to the team. */
+export function QuoteBuilder({ country }: { country: CountryCode }) {
+  const c = getCountry(country)!
+  const s = c.currencySymbol
+  const [code, setCode] = useState<string | null>(null)
+  const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setState('sending')
+    const fd = new FormData(e.currentTarget)
+    const services = fd.getAll('services').join(', ')
+    const answers = Object.fromEntries([...fd.entries()].filter(([k]) => k !== 'services'))
+    const qc = quoteCode(country)
+    try {
+      const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...answers, service: services, type: 'quote', quoteCode: qc, country, page: location.pathname }) })
+      if (!res.ok) throw new Error()
+      setCode(qc); setState('idle')
+    } catch { setState('error') }
+  }
+  if (code) {
+    return (
+      <div className="quote-done" role="status">
+        <p className="eyebrow">Your quote code</p>
+        <p className="quote-code">{code}</p>
+        <p className="lead">We’ve received your details. Our team will email your tailored quote within one working day. Quote this code on WhatsApp or a call and we’ll pull up your answers straight away.</p>
+      </div>
+    )
+  }
+  const Radio = ({ name, opts }: { name: string; opts: string[] }) => (
+    <div className="opts">{opts.map((o, i) => <label key={o} className="opt"><input type="radio" name={name} value={o} required={i === 0} /><span>{o}</span></label>)}</div>
+  )
+  return (
+    <form className="quote-form" onSubmit={onSubmit}>
+      <fieldset><legend>1. Who is the work for?</legend><Radio name="clientType" opts={['Accounting / CPA firm', 'Bookkeeping firm', 'Our own business']} /></fieldset>
+      <fieldset><legend>2. Monthly volume</legend>
+        <p className="hint">Roughly how many transactions do you need processed each month?</p>
+        <Radio name="volume" opts={['Under 500', '500 – 2,000', '2,000 – 10,000', '10,000+']} />
+      </fieldset>
+      <fieldset><legend>3. Clients or entities</legend><Radio name="entities" opts={['1 – 10', '11 – 50', '51 – 200', '200+']} /></fieldset>
+      <fieldset><legend>4. Annual turnover of your firm or business</legend><Radio name="turnover" opts={[`Under ${s}1M`, `${s}1M – ${s}5M`, `${s}5M – ${s}20M`, `Over ${s}20M`]} /></fieldset>
+      <fieldset><legend>5. Years in business</legend><Radio name="age" opts={['Under 2 years', '2 – 5 years', '5 – 10 years', '10+ years']} /></fieldset>
+      <fieldset><legend>6. Services you need</legend>
+        <div className="opts">{QUOTE_SERVICES.map((o) => <label key={o} className="opt"><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}</div>
+      </fieldset>
+      <fieldset><legend>7. How would you like to work?</legend><Radio name="model" opts={['Dedicated resource', 'Fixed hours', 'Per hour', 'Job-based', 'Not sure yet']} /></fieldset>
+      <fieldset><legend>8. Where should we send your quote?</legend>
+        <div className="form">
+          <label className="field">Your name<input name="name" required autoComplete="name" /></label>
+          <label className="field">Work email<input name="email" type="email" required autoComplete="email" /></label>
+          <label className="field">Firm or company<input name="company" autoComplete="organization" /></label>
+          <label className="field">Phone or WhatsApp<input name="phone" type="tel" autoComplete="tel" /></label>
+        </div>
+      </fieldset>
+      <button className="btn btn-navy" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Get my quote code'}</button>
+      {state === 'error' && <p className="form-note" role="alert" style={{ color: '#b42318' }}>Sorry, that didn’t send. Please email info@stellarwiz.com or message us on WhatsApp.</p>}
     </form>
   )
 }

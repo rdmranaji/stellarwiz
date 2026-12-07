@@ -20,14 +20,6 @@ export const TEAM: Person[] = [
     focus: 'Cost accounting, MIS, budgeting, audit, GST advisory',
   },
   {
-    name: 'CA Suraj Jain',
-    role: 'Co-Founder',
-    photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Suraj-Jain.jpg',
-    credentials: ['FCA (ICAI)', 'DISA (ICAI)', 'Forensic Accounting & Fraud Detection (ICAI)', 'Qualified Independent Director'],
-    summary: '8+ years in tax, audit and advisory for businesses and public bodies, with clients in the UK, US and India.',
-    focus: 'Tax, audit, advisory',
-  },
-  {
     name: 'CA Shuchi Dalwadi',
     role: 'Director',
     photo: 'https://stellarwiz.com/wp-content/uploads/2023/11/Suchi-Dalwadi.jpg',
@@ -47,16 +39,16 @@ export const TEAM: Person[] = [
 
 export const SERVICE_GROUPS: { title: string; items: string[] }[] = [
   {
-    title: 'Accounting services',
+    title: 'Finance and accounting services',
     items: [
       'Bookkeeping', 'VAT returns', 'Payroll', 'Year-end accounts & corporate tax', 'Accounts payable & receivable',
-      'Management accounts', 'Self Assessment returns', 'Audit support', 'Company secretarial',
+      'Management accounts', 'Self Assessment returns', 'Audit support', 'Company secretarial', 'R&D tax credit claims',
     ],
   },
   {
     title: 'Business growth services',
     items: [
-      'Cost management accounting & advisory', 'R&D tax credit claims', 'Power BI consulting', 'Inventory management',
+      'Cost management accounting & advisory', 'Power BI consulting', 'Inventory management',
       'Accounting system integration', 'Virtual assistance', 'Fund management',
     ],
   },
@@ -86,5 +78,6 @@ export const ENGAGEMENT_MODELS = [
   ['Dedicated resource', 'A full-time accountant working only for your firm, about 160 hours a month.'],
   ['Fixed hours', 'An agreed block of hours each month (part-time is about 80), with regular timesheets.'],
   ['Per hour', 'Pay only for the hours you use, ideal for overflow and busy season.'],
-  ['Per job', 'Send the job, get a quick estimate and a fixed quote after we review the scope.'],
+  ['Job-based', 'Send a single job, such as a set of year-end accounts or a catch-up, and get a fixed quote after we review the scope.'],
+  ['Direct for businesses', 'Owner-managed businesses, SMEs and start-ups can hand us their bookkeeping, payroll and VAT directly, on a fixed monthly package.'],
 ] as const
