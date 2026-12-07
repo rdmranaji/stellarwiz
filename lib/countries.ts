@@ -84,6 +84,11 @@ export function countryFromIp(iso: string | null | undefined): CountryCode | nul
   return COUNTRIES.find((c) => c.ipCountries.includes(up))?.code ?? null
 }
 
+/** VAT is the right word only in the UK and UAE; elsewhere we say tax returns */
+export function hasVat(code?: CountryCode) {
+  return code === 'uk' || code === 'ae'
+}
+
 export function phoneFor(c: Country) {
   return c.phone ?? UK_PHONE
 }

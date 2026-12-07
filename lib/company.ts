@@ -1,5 +1,7 @@
 // Company facts from stellarwiz.com (live site, Dec 2026) and Malhar Dalwadi's website brief.
 
+import { hasVat, type CountryCode } from './countries'
+
 export type Person = {
   name: string
   role: string
@@ -41,7 +43,7 @@ export const SERVICE_GROUPS: { title: string; items: string[] }[] = [
   {
     title: 'Finance and accounting services',
     items: [
-      'Bookkeeping', 'VAT returns', 'Payroll', 'Year-end accounts & corporate tax', 'Accounts payable & receivable',
+      'Bookkeeping', 'VAT_OR_TAX', 'Payroll', 'Year-end accounts & corporate tax', 'Accounts payable & receivable',
       'Management accounts', 'Self Assessment returns', 'Audit support', 'Company secretarial', 'R&D tax credit claims',
     ],
   },
@@ -87,5 +89,10 @@ export const ENGAGEMENT_MODELS = [
   ['Fixed hours', 'An agreed block of hours each month (part-time is about 80), with regular timesheets.'],
   ['Per hour', 'Pay only for the hours you use, ideal for overflow and busy season.'],
   ['Job-based', 'Send a single job, such as a set of year-end accounts or a catch-up, and get a fixed quote after we review the scope.'],
-  ['Direct for businesses', 'Owner-managed businesses, SMEs and start-ups can hand us their bookkeeping, payroll and VAT directly, on a fixed monthly package.'],
+  ['Direct for businesses', 'Owner-managed businesses, SMEs and start-ups can hand us their bookkeeping, payroll and VAT_OR_TAX_LC directly, on a fixed monthly package.'],
 ] as const
+
+/** Swap the VAT placeholder for local wording: "VAT returns" in the UK and UAE, "Tax returns" elsewhere */
+export function localise(text: string, code?: CountryCode) {
+  return text.replace('VAT_OR_TAX_LC', hasVat(code) ? 'VAT returns' : 'tax returns').replace('VAT_OR_TAX', hasVat(code) ? 'VAT returns' : 'Tax returns')
+}

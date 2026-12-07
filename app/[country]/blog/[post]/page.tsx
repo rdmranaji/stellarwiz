@@ -50,7 +50,7 @@ export default async function PostPage({ params }: Props) {
           )}
           <div className="side-cta">
             <p className="side-cta-title">Too much on your desk?</p>
-            <p>Our qualified team handles bookkeeping, VAT, payroll and year-end for firms like yours. Try us with 10 free hours of real work.</p>
+            <p>Our qualified team handles bookkeeping, {c.code === 'uk' || c.code === 'ae' ? 'VAT' : 'tax returns'}, payroll and year-end for firms like yours. Try us with 10 free hours of real work.</p>
             <a className="btn btn-cyan" href={p(c.code, 'contact') + '?trial=1'}>Start your free trial</a>
             <a className="side-wa" href={p(c.code, 'contact') + '#book'}>or book a consultation →</a>
           </div>
