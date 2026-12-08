@@ -2,10 +2,12 @@ import Link from 'next/link'
 import {
   COUNTRIES, EMAIL, INDIA_PHONE, UK_PHONE, UK_WHATSAPP, phoneFor, telHref, waHref, type Country,
 } from '@/lib/countries'
-import { CLIENT_TYPES, INDUSTRIES, PAGES, type Faq } from '@/lib/pages'
+import { CLIENT_TYPES, INDUSTRIES, PAGES, startPrice, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
 import { ENGAGEMENT_MODELS, localise, SERVICE_GROUPS, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
 import { CountryPicker, HeroMap, LocalClock, RotatingWord } from './client'
+import { CASE_STUDIES, GOOGLE_RATING, PRICING_DISCLAIMER, REVIEWS, STATS } from '@/lib/proof'
+import { GROWTH, REGIONS, REGULATORY_NOTE } from '@/lib/regions'
 import type { CountryCode } from '@/lib/countries'
 
 const LI_PATH = 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.11 1.36-2.11 2.75V21h-4z'
@@ -75,7 +77,7 @@ export function Header({ country }: { country?: Country }) {
 
 export function Hero({ country }: { country?: Country }) {
   const cc = country?.code
-  const fromPrice = cc === 'us' ? <span><b>From $11</b> an hour</span> : <span><b>10 hours</b> free trial</span>
+  const fromPrice = country ? <span><b>From {startPrice(country.code, country.currencySymbol)}</b> an hour</span> : <span><b>10 hours</b> free trial</span>
   return (
     <section className="navyband" aria-label="Introduction" style={{ marginTop: -1 }}>
       <Stars />
@@ -158,7 +160,7 @@ export function Pod() {
         <div style={{ flex: '1 1 440px', minWidth: 0 }}>
           <p className="eyebrow">The Stellarwiz pod</p>
           <h2 className="h2">Every file gets checked twice before it reaches you.</h2>
-          <p className="lead">You don’t just get one person. You get a small team around your work: someone who prepares it, a senior who reviews it, and a manager you can call when something’s unclear. That’s how we keep quality steady when volumes spike, and why we hold ISO 9001 certification.</p>
+          <p className="lead">You don’t just get one person. You get a small team around your work: someone who prepares it, a senior who reviews it, and a manager you can call when something’s unclear. Depending on the engagement, every file goes through a two-tier or three-tier review. That’s how we keep quality steady when volumes spike, and why we hold ISO 9001 certification.</p>
         </div>
         <ol className="pod" style={{ flex: '1 1 440px', minWidth: 0 }}>
           {steps.map(([n, t, d, bg], i) => (
@@ -214,7 +216,7 @@ export function Markets({ current }: { current?: Country }) {
             <a key={c.code} href={p(c.code)} className={`market lift${(current ? c.code === current.code : i === 0) ? ' featured' : ''}`}>
               <span style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span className="code">{c.code.toUpperCase()}</span>
-                <span className="tag">{c.code === 'us' ? 'From $11/hr' : `Pricing in ${c.currency}`}</span>
+                <span className="tag">{`From ${startPrice(c.code, c.currencySymbol)}/hr`}</span>
               </span>
               <span style={{ fontSize: 20, fontWeight: 700 }}>{c.name}</span>
               <span className="focus">{c.focus}</span>
@@ -272,23 +274,119 @@ export function HowItWorks() {
   )
 }
 
-/** Reviews: GDPR means no client names, so we use first-name Google reviews. */
+/** Google reviews (public, 5.0). GDPR: no client firm names, so reviewers are shown by first name or initials. */
 export function Proof() {
+  const [lead, ...rest] = REVIEWS
   return (
-    <section className="wrap row" style={{ paddingTop: 96, paddingBottom: 48, gap: 24 }}>
-      <figure className="lift" style={{ flex: '2 1 560px', margin: 0, background: 'var(--teal-tint)', borderRadius: 24, padding: 44 }}>
-        <blockquote style={{ margin: 0, fontFamily: 'var(--font-head)', fontSize: 26, lineHeight: 1.45, fontWeight: 600 }}>
-          <span className="placeholder">[Google review quote, in the reviewer’s own words]</span>
-        </blockquote>
-        <figcaption style={{ marginTop: 22, color: 'var(--body)' }}><b className="placeholder">[First name]</b>, <span className="placeholder">[type of firm, country]</span> · <span style={{ color: 'var(--teal-text)', fontWeight: 700 }}>Google review</span></figcaption>
-      </figure>
-      <div className="lift" style={{ flex: '1 1 300px', background: 'var(--navy)', color: '#fff', borderRadius: 24, padding: 36, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
-        <p className="eyebrow" style={{ color: 'var(--cyan-soft)' }}>Why no client logos?</p>
-        <p style={{ margin: 0, color: 'var(--mist)', lineHeight: 1.6 }}>Under GDPR we don’t publish the names of the firms we work for. Our Google reviews come from real clients, in their own words.</p>
-        <a href="https://share.google/v2dGnRlKA4KoRt90H" style={{ color: '#fff', fontWeight: 700 }} rel="noopener">Read our Google reviews →</a>
+    <section className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
+      <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 28 }}>
+        <div><p className="eyebrow">What clients say</p><h2 className="h2" style={{ marginBottom: 0 }}>Rated {GOOGLE_RATING.score} on Google</h2></div>
+        <a href={GOOGLE_RATING.url} rel="noopener" target="_blank" style={{ fontWeight: 700 }}>Read all our Google reviews →</a>
+      </div>
+      <div className="row" style={{ gap: 24 }}>
+        <figure className="lift" style={{ flex: '2 1 560px', margin: 0, background: 'var(--teal-tint)', borderRadius: 24, padding: 44 }}>
+          <p aria-label="5 out of 5 stars" style={{ margin: '0 0 14px', color: '#f5a623', fontSize: 22, letterSpacing: 2 }}>★★★★★</p>
+          <blockquote style={{ margin: 0, fontFamily: 'var(--font-head)', fontSize: 24, lineHeight: 1.45, fontWeight: 600 }}>“{lead.quote}”</blockquote>
+          <figcaption style={{ marginTop: 22, color: 'var(--body)' }}><b>{lead.who}</b> · <span style={{ color: 'var(--teal-text)', fontWeight: 700 }}>Google review</span></figcaption>
+        </figure>
+        <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+          {rest.map((r) => (
+            <figure key={r.who} className="card lift" style={{ margin: 0 }}>
+              <p aria-label="5 out of 5 stars" style={{ margin: '0 0 8px', color: '#f5a623', letterSpacing: 2 }}>★★★★★</p>
+              <blockquote style={{ margin: 0, fontWeight: 600, lineHeight: 1.5 }}>“{r.quote}”</blockquote>
+              <figcaption style={{ marginTop: 10, color: 'var(--muted)', fontSize: 14 }}>{r.who} · Google review</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <p style={{ marginTop: 18, color: 'var(--muted)', fontSize: 14 }}>Under GDPR we don’t publish the names of the firms we work for. Reviews are shown as written on Google.</p>
+    </section>
+  )
+}
+
+/** Real numbers supplied by Stellarwiz */
+export function Stats() {
+  return (
+    <section className="wrap" aria-label="Stellarwiz in numbers" style={{ paddingTop: 24, paddingBottom: 24 }}>
+      <ul className="stats">
+        {STATS.map((x) => <li key={x.label}><b>{x.value}</b><span>{x.label}</span></li>)}
+      </ul>
+    </section>
+  )
+}
+
+/** Anonymous case studies (no client names, GDPR) */
+export function CaseStudies({ country, limit = 4, heading = 'Results firms have seen' }: { country?: Country; limit?: number; heading?: string }) {
+  const href = p(country?.code ?? 'uk', 'case-studies')
+  return (
+    <section id="case-studies" className="tint">
+      <div className="wrap section">
+        <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 28 }}>
+          <div><p className="eyebrow">Case studies</p><h2 className="h2" style={{ marginBottom: 0 }}>{heading}</h2></div>
+          <p style={{ margin: 0, color: 'var(--body)', maxWidth: 440, lineHeight: 1.6 }}>Real engagements, shared without client names. Figures are as reported by Stellarwiz.</p>
+        </div>
+        <div className="cases">
+          {CASE_STUDIES.slice(0, limit).map((cs) => (
+            <a key={cs.slug} href={`${href}#${cs.slug}`} className="case lift">
+              {cs.region && <span className="tag" style={{ alignSelf: 'flex-start' }}>{cs.region}</span>}
+              <h3>{cs.title}</h3>
+              <ul className="case-nums">{cs.highlights.map((h) => <li key={h.label}><b>{h.value}</b><span>{h.label}</span></li>)}</ul>
+              <span className="more">Read the case study →</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )
+}
+
+/** Malhar's country copy, detailed service list and local software */
+export function RegionalServices({ country }: { country: Country }) {
+  const r = REGIONS[country.code]
+  return (
+    <section id="local-services" className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
+      <p className="eyebrow">Services in {country.name}</p>
+      <h2 className="h2" style={{ maxWidth: 900 }}>{r.heading}</h2>
+      <div style={{ maxWidth: 860, display: 'grid', gap: 12, marginBottom: 28 }}>
+        {r.intro.map((t) => <p key={t} style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7, fontSize: 17 }}>{t}</p>)}
+        {r.coverage && <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7 }}><b>Regional coverage:</b> {r.coverage}</p>}
+      </div>
+      <div className="table-wrap">
+        <table>
+          <caption className="sr-only">Services offered in {country.name}</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">What we do</th></tr></thead>
+          <tbody>
+            {r.services.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500 }}>{d}</td></tr>)}
+            {r.software.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: 'var(--tint)', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500, background: 'var(--tint)' }}>{d}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <RegulatoryNote />
+    </section>
+  )
+}
+
+export function RegulatoryNote() {
+  return <p className="reg-note">{REGULATORY_NOTE}</p>
+}
+
+export function GrowthServices() {
+  return (
+    <section id="business-growth" className="tint">
+      <div className="wrap section">
+        <p className="eyebrow">Beyond compliance</p>
+        <h2 className="h2">{GROWTH.heading}</h2>
+        <div style={{ maxWidth: 860, display: 'grid', gap: 12, marginBottom: 28 }}>{GROWTH.intro.map((t) => <p key={t} style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7, fontSize: 17 }}>{t}</p>)}</div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 18 }}>
+          {GROWTH.services.map(([t, d]) => <div key={t} className="card lift" style={{ background: '#fff' }}><h3 style={{ margin: '0 0 8px', fontSize: 20 }}>{t}</h3><p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.6 }}>{d}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function PricingNote() {
+  return <p className="reg-note" style={{ marginTop: 14 }}>{PRICING_DISCLAIMER}</p>
 }
 
 export function FaqList({ faqs, title = 'What firms ask us first', contactHref }: { faqs: Faq[]; title?: string; contactHref?: string }) {
@@ -378,6 +476,7 @@ export function Footer({ country }: { country?: Country }) {
         <div>
           <h2>Company</h2>
           <a href={p(cc, 'about')}>About</a>
+          <a href={p(cc, 'case-studies')}>Case studies</a>
           <a href={p(cc, 'industries')}>Industries</a>
           <a href={p(cc, 'data-security')}>Data security &amp; GDPR</a>
           <a href={p(cc, 'faq')}>FAQ</a>

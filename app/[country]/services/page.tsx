@@ -1,4 +1,4 @@
-import { EngagementModels, FinalCta, JsonLd, PageHero } from '@/components/site'
+import { EngagementModels, FinalCta, JsonLd, PageHero, RegionalServices, GrowthServices } from '@/components/site'
 import { type CountryCode } from '@/lib/countries'
 import { countryParams, sharedMeta } from '@/lib/meta'
 import { PAGES } from '@/lib/pages'
@@ -56,6 +56,8 @@ export default async function Services({ params }: { params: Promise<{ country: 
           )
         })}
       </section>
+      <RegionalServices country={c} />
+      <GrowthServices />
       <EngagementModels country={c} />
       <FinalCta country={c} />
       <JsonLd data={breadcrumbLd(crumbs.map((x) => ({ name: x.name, path: x.href })))} />

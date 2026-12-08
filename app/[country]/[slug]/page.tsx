@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { EnquiryForm, QuoteBuilder } from '@/components/client'
-import { FaqList, FinalCta, HowItWorks, JsonLd, PageHero, Pod, Security } from '@/components/site'
+import { FaqList, FinalCta, HowItWorks, JsonLd, PageHero, Pod, Security, PricingNote, RegulatoryNote, CaseStudies } from '@/components/site'
 import { COUNTRIES, type CountryCode } from '@/lib/countries'
 import { getPage, PAGES, RATES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
@@ -73,6 +73,7 @@ export default async function CountryPage({ params }: Props) {
           <PricingTable cc={cc} />
           <p style={{ marginTop: 18 }}><a className="btn btn-navy" href="#quote">Get a tailored quote</a></p>
           <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 14 }}>Every option includes senior review, an engagement manager, ISO 27001 secured access and a 10-hour free trial.</p>
+          <PricingNote />
         </section>
       )}
 
@@ -94,10 +95,12 @@ export default async function CountryPage({ params }: Props) {
           <p className="eyebrow">{page.kind === 'guide' ? 'What to check' : 'What’s included'}</p>
           <h2 className="h2">{page.kind === 'guide' ? 'Four things to ask any provider' : 'Work we take off your desk'}</h2>
           <ul className="ticks">{page.includes.map((i) => <li key={i}>{i}</li>)}</ul>
+          {page.kind === 'service' && <RegulatoryNote />}
         </section>
       )}
 
       <Pod />
+      {page.kind !== 'guide' && <CaseStudies country={c} limit={3} heading="How firms use Stellarwiz" />}
       <Security country={c} />
       {page.kind !== 'pricing' && <HowItWorks />}
       {faqs.length > 0 && <FaqList faqs={faqs} title="Questions about this service" contactHref={p(cc, 'contact')} />}

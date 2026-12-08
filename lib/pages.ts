@@ -104,7 +104,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced accounting cost Hong Kong',
       query: 'how much does outsourced bookkeeping cost in Hong Kong',
       intent: 'Comparing',
-      answer: 'Hong Kong firms can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Answer a few quick questions below for a tailored HKD quote. Every option includes senior review and a 10-hour free trial.',
+      answer: 'Hong Kong firms can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Rates start at HK$125 an hour, HK$8,250 a month part-time and HK$15,500 a month full-time. Answer a few quick questions below for a tailored HKD quote. Every option includes senior review and a 10-hour free trial.',
     },
   ],
   ae: [
@@ -176,7 +176,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced accounting cost Dubai',
       query: 'how much does outsourced accounting cost in Dubai',
       intent: 'Comparing',
-      answer: 'UAE firms and businesses can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Answer a few quick questions below for a tailored AED quote. Every option includes senior review and a 10-hour free trial.',
+      answer: 'UAE firms and businesses can work with Stellarwiz with a dedicated resource (about 160 hours a month), fixed hours, per hour, or a fixed price per job. Rates start at AED 60 an hour, AED 3,850 a month part-time and AED 7,250 a month full-time. Answer a few quick questions below for a tailored AED quote. Every option includes senior review and a 10-hour free trial.',
     },
   ],
   uk: [
@@ -248,7 +248,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced bookkeeping cost UK',
       query: 'how much does it cost to outsource bookkeeping per hour in the UK',
       intent: 'Comparing',
-      answer: 'UK practices can work with Stellarwiz in four ways: dedicated full-time (about 160 hours a month), part-time (about 80 hours), hourly as needed, or a fixed price per job after we review the scope. [Add GBP rates.] Every option includes senior review and an engagement manager.',
+      answer: 'UK practices can work with Stellarwiz in four ways: dedicated full-time (about 160 hours a month), part-time (about 80 hours), hourly as needed, or a fixed price per job after we review the scope. Rates start at £12 an hour, £800 a month part-time and £1,500 a month full-time. Every option includes senior review and an engagement manager.',
     },
     {
       key: 'guide-safety', slug: 'is-outsourcing-to-india-safe', kind: 'guide',
@@ -267,24 +267,24 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
     {
       key: 'accounting', slug: 'outsourced-accounting-for-cpa-firms', kind: 'service',
       title: 'Outsourced Accounting for CPA Firms',
-      description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll and sales tax, reviewed before it reaches you. From $11/hr. 10 hours free.',
+      description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll and sales tax, reviewed before it reaches you. From $16/hr. 10 hours free.',
       h1: 'Outsourced accounting for CPA firms',
       keyword: 'outsourced accounting for CPA firms',
       query: 'who can handle overflow work for my CPA firm',
       intent: 'Deciding',
-      answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $11 an hour and the first 10 hours are free.',
+      answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $16 an hour and the first 10 hours are free.',
       includes: ['Bookkeeping and month-end close', '1040, 1120, 1120-S and 1065 preparation', 'Payroll processing', 'Multi-state sales tax', 'Financial statements'],
       faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in QuickBooks Online and Desktop, Xero, Sage and Zoho Books. [Confirm US tax software such as UltraTax, Lacerte, Drake, ProConnect with Stellarwiz.]' }, TRIAL_FAQ],
     },
     {
       key: 'bookkeeping', slug: 'outsourced-bookkeeping-services', kind: 'service',
       title: 'Outsourced Bookkeeping Services for CPA Firms',
-      description: 'Offshore bookkeepers for your QuickBooks and Xero clients. Reconciled, reviewed and on time. From $11 an hour.',
+      description: 'Offshore bookkeepers for your QuickBooks and Xero clients. Reconciled, reviewed and on time. From $16 an hour.',
       h1: 'Outsourced bookkeeping for your QuickBooks and Xero clients',
       keyword: 'outsourced bookkeeping services',
       query: 'reliable offshore bookkeeper for QuickBooks clients',
       intent: 'Deciding',
-      answer: 'Stellarwiz bookkeepers keep your clients’ books current in QuickBooks or Xero: categorising transactions, reconciling bank and card accounts, and closing each month. A senior reviewer checks the work before it reaches you. Bookkeepers start at $11 an hour, or $1,200 a month full-time.',
+      answer: 'Stellarwiz bookkeepers keep your clients’ books current in QuickBooks or Xero: categorising transactions, reconciling bank and card accounts, and closing each month. A senior reviewer checks the work before it reaches you. Bookkeeping starts at $16 an hour, or $2,000 a month full-time.',
       includes: ['Transaction coding and reconciliations', 'Accounts payable and receivable', 'Month-end close', 'Catch-up and clean-up bookkeeping'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -296,7 +296,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'tax preparation outsourcing 1040 1120 1065',
       query: 'can I outsource 1040 returns during tax season',
       intent: 'Deciding',
-      answer: 'Yes. Stellarwiz tax preparers prepare 1040s and business returns (1120, 1120-S, 1065) in your tax software from the documents you upload. A senior reviewer checks every return, and you review and e-file. Tax preparers start at $15 an hour.',
+      answer: 'Yes. Stellarwiz tax preparers prepare 1040s and business returns (1120, 1120-S, 1065) in your tax software from the documents you upload. A senior reviewer checks every return, and you review and e-file. Tax preparer rates are quoted to your volume and software.',
       includes: ['Individual 1040 returns', 'C-corp and S-corp returns', 'Partnership 1065 returns', 'Workpapers and review notes'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -327,12 +327,12 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
     {
       key: 'pricing', slug: 'pricing', kind: 'pricing',
       title: 'Offshore Accountant Rates for CPA Firms (USD)',
-      description: 'Offshore bookkeepers from $11/hr, tax preparers from $15/hr. Hourly, part-time, full-time or fixed price. All rates listed.',
+      description: 'Offshore accountants from $16/hr, $1,100/month part-time or $2,000/month full-time. Hourly, part-time, full-time or fixed price.',
       h1: 'What an offshore accountant costs',
       keyword: 'offshore accountant hourly rate',
       query: 'how much does an offshore accountant cost per hour',
       intent: 'Comparing',
-      answer: 'At Stellarwiz, bookkeepers start at $11 an hour, tax preparers at $15, senior accountants at $18 and CPA-level reviewers at $20. Full-time staff (about 160 hours a month) start at $1,200. Every plan includes senior review, an engagement manager and a 10-hour free trial.',
+      answer: 'At Stellarwiz, bookkeeping and accounting support starts at $16 an hour, $1,100 a month part-time (about 80 hours) or $2,000 a month full-time (about 160 hours). Tax preparers, senior accountants and CPA-level reviewers are quoted to your scope. Every plan includes senior review, an engagement manager and a 10-hour free trial.',
     },
     {
       key: 'guide-hire', slug: 'offshore-vs-hiring', kind: 'guide',
@@ -391,7 +391,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced bookkeeping cost Canada',
       query: 'how much does outsourced bookkeeping cost in Canada',
       intent: 'Comparing',
-      answer: 'Canadian firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add CAD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
+      answer: 'Canadian firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. Rates start at C$23 an hour, C$1,500 a month part-time and C$2,850 a month full-time. Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   au: [
@@ -451,7 +451,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'offshore accountant cost Australia',
       query: 'how much does an offshore accountant cost in Australia',
       intent: 'Comparing',
-      answer: 'Australian practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add AUD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
+      answer: 'Australian practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. Rates start at A$24 an hour, A$1,550 a month part-time and A$2,950 a month full-time. Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   nz: [
@@ -499,7 +499,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'outsourced bookkeeping cost NZ',
       query: 'how much does it cost to outsource bookkeeping in NZ',
       intent: 'Comparing',
-      answer: 'NZ practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add NZD rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
+      answer: 'NZ practices can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. Rates start at NZ$29 an hour, NZ$1,900 a month part-time and NZ$3,600 a month full-time. Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
   eu: [
@@ -535,7 +535,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'accounting outsourcing cost Europe',
       query: 'how much does finance and accounting outsourcing cost',
       intent: 'Comparing',
-      answer: 'European firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. [Add EUR rates.] Every option includes senior review, an engagement manager and a 10-hour free trial.',
+      answer: 'European firms can work with Stellarwiz full-time (about 160 hours a month), part-time (about 80 hours), hourly, or at a fixed price per job. Rates start at €15 an hour, €960 a month part-time and €1,800 a month full-time. Every option includes senior review, an engagement manager and a 10-hour free trial.',
     },
   ],
 }
@@ -545,7 +545,7 @@ export const HUBS: Record<CountryCode, { title: string; description: string; key
   hk: { title: 'Outsourced Accounting Services Hong Kong | Stellarwiz', description: 'Offshore accounting for Hong Kong firms: bookkeeping, profits tax, audit support, MPF payroll. ISO 27001 certified, GDPR compliant. 10 hours free.', keyword: 'outsourced accounting services Hong Kong', query: 'offshore accounting support for a Hong Kong accounting firm' },
   ae: { title: 'Outsourced Accounting Services Dubai & UAE | Stellarwiz', description: 'Offshore accounting for UAE firms: bookkeeping, VAT, corporate tax, WPS payroll. ISO 27001 certified, GDPR compliant. 10 hours free.', keyword: 'outsourced accounting services Dubai', query: 'accounting outsourcing company for UAE businesses' },
   uk: { title: 'Outsourced Accounting Services UK | Stellarwiz', description: 'Offshore accounting team for UK accountancy practices: year-end, VAT & MTD, Self Assessment, payroll. ISO 27001. Try 10 hours free.', keyword: 'outsourced accounting services UK', query: 'who can take overflow work from my accountancy practice' },
-  us: { title: 'Outsourced Accounting for CPA Firms | Stellarwiz US', description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll, sales tax. From $11/hr, reviewed work, 10 hours free.', keyword: 'outsourced accounting for CPA firms', query: 'who can handle overflow work for my CPA firm' },
+  us: { title: 'Outsourced Accounting for CPA Firms | Stellarwiz US', description: 'Offshore accountants for US CPA firms: bookkeeping, tax prep, payroll, sales tax. From $16/hr, reviewed work, 10 hours free.', keyword: 'outsourced accounting for CPA firms', query: 'who can handle overflow work for my CPA firm' },
   ca: { title: 'Outsourced Accounting Services Canada | Stellarwiz', description: 'Offshore accounting help for Canadian CPA practices: bookkeeping, GST/HST, T1 & T2, year-end. 10 hours free.', keyword: 'outsourced accounting services Canada', query: 'offshore help for a Canadian CPA practice' },
   au: { title: 'Outsourced Accounting Services Australia | Stellarwiz', description: 'Offshore accountants for Australian practices: BAS & IAS, SMSF, EOFY, payroll. ISO 27001 certified. 10 hours free.', keyword: 'outsourced accounting services Australia', query: 'offshore accountants for Australian practices' },
   nz: { title: 'Outsourced Accounting Services NZ | Stellarwiz', description: 'Offshore support for New Zealand practices: Xero bookkeeping, GST returns, annual accounts. 10 hours free.', keyword: 'outsourced accounting services NZ', query: 'offshore support for a NZ accounting practice' },
@@ -559,21 +559,31 @@ export function getPage(country: CountryCode, slug: string) {
 // ---- Pricing ----
 export type Role = { id: string; name: string; hourly: number | null; partTime: number | null; fullTime: number | null }
 
-const US_ROLES: Role[] = [
-  { id: 'bk', name: 'Bookkeeper', hourly: 11, partTime: 650, fullTime: 1200 },
-  { id: 'tp', name: 'Tax Preparer', hourly: 15, partTime: 1000, fullTime: 1800 },
-  { id: 'sa', name: 'Senior Accountant', hourly: 18, partTime: 1100, fullTime: 2000 },
-  { id: 'mg', name: 'Manager / CPA Reviewer', hourly: 20, partTime: 1500, fullTime: 2800 },
-]
+/** Indicative starting rates supplied by Stellarwiz (Dec 2026): hourly support, part-time (80 hrs/month), full-time (160 hrs/month). */
+const START: Record<CountryCode, [number, number, number]> = {
+  uk: [12, 800, 1500], us: [16, 1100, 2000], ca: [23, 1500, 2850], au: [24, 1550, 2950],
+  nz: [29, 1900, 3600], eu: [15, 960, 1800], hk: [125, 8250, 15500], ae: [60, 3850, 7250],
+}
 /** UK and Europe know ACCA; elsewhere buyers look for CPA */
 const reviewerTitle = (c: CountryCode) => (['uk', 'eu', 'hk', 'ae'].includes(c) ? 'Manager / CA / ACCA Reviewer' : 'Manager / CA / CPA Reviewer')
-const withReviewer = (c: CountryCode, roles: Role[]) => roles.map((r) => (r.id === 'mg' ? { ...r, name: reviewerTitle(c) } : r))
-const blank = (c: CountryCode): Role[] => withReviewer(c, US_ROLES.map((r) => ({ ...r, hourly: null, partTime: null, fullTime: null })))
-
-/** null = rate not supplied yet for this currency (shown as "Ask for a quote") */
-export const RATES: Record<CountryCode, Role[]> = {
-  us: withReviewer('us', US_ROLES), uk: blank('uk'), ca: blank('ca'), au: blank('au'), nz: blank('nz'), eu: blank('eu'), hk: blank('hk'), ae: blank('ae'),
+/** Starting rate covers bookkeeping and general accounting support. Specialist roles are quoted ("On request"). */
+const rolesFor = (c: CountryCode): Role[] => {
+  const [hourly, partTime, fullTime] = START[c]
+  return [
+    { id: 'bk', name: 'Bookkeeper / Accountant', hourly, partTime, fullTime },
+    { id: 'tp', name: c === 'us' || c === 'ca' ? 'Tax Preparer' : 'Tax Accountant', hourly: null, partTime: null, fullTime: null },
+    { id: 'sa', name: 'Senior Accountant', hourly: null, partTime: null, fullTime: null },
+    { id: 'mg', name: reviewerTitle(c), hourly: null, partTime: null, fullTime: null },
+  ]
 }
+
+/** null = specialist rate quoted on request */
+export const RATES: Record<CountryCode, Role[]> = {
+  us: rolesFor('us'), uk: rolesFor('uk'), ca: rolesFor('ca'), au: rolesFor('au'), nz: rolesFor('nz'), eu: rolesFor('eu'), hk: rolesFor('hk'), ae: rolesFor('ae'),
+}
+
+/** "£12/hr" style starting price, using the country's symbol */
+export const startPrice = (c: CountryCode, sym: string) => `${sym}${START[c][0]}`
 
 // ---- Shared content from the client brief ----
 export const INDUSTRIES = [

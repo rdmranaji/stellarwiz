@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PriceBuilder } from '@/components/client'
 import {
-  EngagementModels, TechExpertise, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe,
+  EngagementModels, TechExpertise, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe, Stats, CaseStudies, RegionalServices, PricingNote,
 } from '@/components/site'
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries'
 import { HUBS, MAIN_FAQS, PAGES, RATES } from '@/lib/pages'
@@ -31,6 +31,7 @@ export default async function CountryHub({ params }: Props) {
     <main>
       <Hero country={c} />
       <TrustMarquee />
+      <Stats />
       <section id="services" className="wrap" style={{ paddingTop: 56, paddingBottom: 80 }}>
         <p className="eyebrow">What we do in {c.name}</p>
         <h2 className="h2" style={{ maxWidth: 820, marginBottom: 32 }}>Outsourced accounting for {ADJ[cc]} firms, built around your local rules.</h2>
@@ -53,6 +54,7 @@ export default async function CountryHub({ params }: Props) {
           <p style={{ marginTop: 24, color: 'var(--body)' }}>Weighing it up? {guides.map((g) => <a key={g.slug} href={p(cc, g.slug)} style={{ fontWeight: 700 }}>{g.h1}</a>)}</p>
         )}
       </section>
+      <RegionalServices country={c} />
       <ServiceCatalogue country={c} />
       <TechExpertise />
       <Problems />
@@ -61,10 +63,12 @@ export default async function CountryHub({ params }: Props) {
       <Security country={c} />
       <section className="wrap" style={{ paddingTop: 96, paddingBottom: 48 }}>
         <PriceBuilder country={cc} quoteHref={p(cc, 'contact') + '?trial=1'} />
+        <PricingNote />
       </section>
       <EngagementModels country={c} />
       <WhoWeServe country={c} />
       <HowItWorks />
+      <CaseStudies country={c} />
       <Proof />
       <FaqList faqs={MAIN_FAQS} contactHref={p(cc, 'contact')} />
       <Markets current={c} />

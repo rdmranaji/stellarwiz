@@ -15,7 +15,7 @@ export function p(country: CountryCode, ...parts: string[]) {
 export const abs = (path: string) => SITE_URL + path
 
 /** Pages that exist in every country folder (same path suffix everywhere) */
-export const SHARED_SECTIONS = ['', 'services', 'hire', 'offshoring-compliance', 'choose-an-outsourcing-partner', 'about', 'contact', 'faq', 'industries', 'data-security', 'blog'] as const
+export const SHARED_SECTIONS = ['', 'services', 'hire', 'offshoring-compliance', 'choose-an-outsourcing-partner', 'about', 'case-studies', 'contact', 'faq', 'industries', 'data-security', 'blog'] as const
 
 /** hreflang map for a path suffix that exists in every country */
 export function sharedAlternates(suffix: string) {

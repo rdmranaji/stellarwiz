@@ -1,4 +1,4 @@
-import { EngagementModels, TechExpertise, FinalCta, PageHero, Pod, Security, ServiceCatalogue, Team, WhoWeServe } from '@/components/site'
+import { EngagementModels, TechExpertise, FinalCta, PageHero, Pod, Security, ServiceCatalogue, Team, WhoWeServe, Stats, CaseStudies } from '@/components/site'
 import { countryParams, sharedMeta } from '@/lib/meta'
 import { countryOr404 } from '@/lib/route'
 import { p } from '@/lib/seo'
@@ -24,6 +24,7 @@ export default async function About({ params }: { params: Promise<{ country: str
           <p style={{ margin: '12px 0 0', lineHeight: 1.7, color: 'var(--body)' }}>To support businesses globally with expert financial guidance and services, optimising efficiency, compliance and strategic decision-making for their success.</p>
         </div>
       </section>
+      <Stats />
       <Team country={c} />
       <section className="wrap" style={{ paddingBottom: 48 }}>
         <div className="row" style={{ gap: 20 }}>
@@ -38,6 +39,7 @@ export default async function About({ params }: { params: Promise<{ country: str
       <Pod />
       <Security country={c} />
       <WhoWeServe country={c} />
+      <CaseStudies country={c} />
       <FinalCta country={c} />
     </main>
   )
