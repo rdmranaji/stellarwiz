@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { JsonLd } from '@/components/site'
 import { HoverMemory } from '@/components/client'
+import { LaunchCountdown, launchGateScript } from '@/components/launch'
 import { organizationLd, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
@@ -20,8 +21,12 @@ export const viewport: Viewport = { themeColor: '#102A5C' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sora.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${sora.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: launchGateScript }} />
+      </head>
       <body>
+        <LaunchCountdown />
         <JsonLd data={organizationLd()} />
         {children}
         <HoverMemory />
