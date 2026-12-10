@@ -50,6 +50,6 @@ with sync_playwright() as pw:
     tmp = pathlib.Path('/tmp/blogimg.html')
     for p in posts:
         tmp.write_text(page(p)); pg.goto(tmp.as_uri()); pg.wait_for_timeout(60)
-        pg.screenshot(path=str(out / f"{p['slug']}.jpg"), type='jpeg', quality=82)
+        pg.screenshot(path=str(out / f"{p['slug']}.jpg"), type='jpeg', quality=52)
     b.close()
 print(len(posts), 'images')
