@@ -274,7 +274,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       intent: 'Deciding',
       answer: 'Stellarwiz gives US CPA firms a dedicated offshore team for bookkeeping, 1040 and business tax prep, payroll and sales tax. Staff work in your software and to your checklists, and a senior reviewer checks every file before it comes back. Rates start at $16 an hour and the first 10 hours are free.',
       includes: ['Bookkeeping and month-end close', '1040, 1120, 1120-S and 1065 preparation', 'Payroll processing', 'Multi-state sales tax', 'Financial statements'],
-      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works daily in QuickBooks Online and Desktop, Xero, Sage and Zoho Books. [Confirm US tax software such as UltraTax, Lacerte, Drake, ProConnect with Stellarwiz.]' }, TRIAL_FAQ],
+      faqs: [SECURITY_FAQ, { q: 'Which software do you use?', a: 'We work in your systems. Our team works in QuickBooks Online and Desktop, Xero, Sage Intacct and NetSuite, and in Drake Tax, UltraTax CS, Lacerte and ProSeries for tax, subject to resource availability.' }, TRIAL_FAQ],
     },
     {
       key: 'bookkeeping', slug: 'outsourced-bookkeeping-services', kind: 'service',
@@ -367,7 +367,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'T1 T2 tax preparation outsourcing',
       query: 'can I outsource T2 corporate returns',
       intent: 'Deciding',
-      answer: 'Yes. Stellarwiz prepares T1 personal and T2 corporate returns for Canadian firms in your tax software, from the records you share. A senior reviewer checks each return, and you review and file. [Confirm Canadian tax software with Stellarwiz.]',
+      answer: 'Yes. Stellarwiz prepares T1 personal and T2 corporate returns for Canadian firms in your tax software, from the records you share. A senior reviewer checks each return, and you review and file. We work in TaxCycle, Taxprep and ProFile, subject to permitted use and resource availability.',
       includes: ['T1 personal returns', 'T2 corporate returns', 'Supporting schedules and workpapers'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },

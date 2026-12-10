@@ -444,3 +444,22 @@ tr:last-child td { border-bottom: 0; }
 .case-nums li { flex-wrap: wrap; row-gap: 2px; }
 .case-nums b { flex-shrink: 0; }
 .case-nums span { flex: 1 1 130px; }
+
+/* flags in country picker */
+.picker summary, .picker a { display: inline-flex; align-items: center; gap: 8px; }
+.picker a { display: flex; }
+.flag { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); flex: none; }
+
+/* the last-hovered card stays blue; the featured card hands over */
+.market.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.market.is-active .code, .market.is-active .more { color: var(--cyan); }
+.market.is-active .focus { color: var(--mist); }
+.market.is-active .tag { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.markets.has-active .market.featured:not(.is-active):not(:hover) { background: #fff; color: var(--ink); border-color: var(--line); }
+.markets.has-active .market.featured:not(.is-active):not(:hover) .code, .markets.has-active .market.featured:not(.is-active):not(:hover) .more { color: var(--navy); }
+.markets.has-active .market.featured:not(.is-active):not(:hover) .focus { color: var(--muted); }
+.markets.has-active .market.featured:not(.is-active):not(:hover) .tag { background: var(--teal-tint); color: var(--teal-text); }
+.markets.has-active .market.is-active:not(:hover) ~ .market:hover { }
+
+.picker ul { min-width: 290px; }
+.picker a { white-space: nowrap; }

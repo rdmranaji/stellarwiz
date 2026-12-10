@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { COUNTRIES, getCountry, type CountryCode } from '@/lib/countries'
+import { COUNTRIES, FLAG, getCountry, type CountryCode } from '@/lib/countries'
 import { RATES } from '@/lib/pages'
 
 const YEAR = 60 * 60 * 24 * 365
@@ -19,11 +19,17 @@ export function CountryPicker({ current }: { current?: CountryCode }) {
   const c = current ? getCountry(current) : undefined
   return (
     <details className="picker">
-      <summary aria-label="Choose your country">{c ? `${c.shortName} · ${c.currency}` : 'Country'} ▾</summary>
+      <summary aria-label="Choose your country">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {c && <img className="flag" src={`/flags/${FLAG[c.code]}.svg`} alt="" width={20} height={15} />}
+        {c ? `${c.shortName} · ${c.currency}` : 'Country'} ▾
+      </summary>
       <ul>
         {COUNTRIES.map((k) => (
           <li key={k.code}>
             <a href={`/${k.code}/`} aria-current={k.code === current} onClick={() => setCountryCookie(k.code)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="flag" src={`/flags/${FLAG[k.code]}.svg`} alt="" width={20} height={15} />
               {k.name} · {k.currency}
             </a>
           </li>
@@ -459,4 +465,22 @@ export function MtdChecker() {
       </div>
     </div>
   )
+}
+
+/** Card grids: the last card you pointed at (or tabbed to) stays highlighted after the mouse leaves */
+export function HoverMemory() {
+  useEffect(() => {
+    const mark = (e: Event) => {
+      const card = (e.target as HTMLElement | null)?.closest?.('.markets .market') as HTMLElement | null
+      if (!card) return
+      const grid = card.closest('.markets')!
+      grid.querySelectorAll('.market.is-active').forEach((x) => x !== card && x.classList.remove('is-active'))
+      card.classList.add('is-active')
+      grid.classList.add('has-active')
+    }
+    document.addEventListener('mouseover', mark)
+    document.addEventListener('focusin', mark)
+    return () => { document.removeEventListener('mouseover', mark); document.removeEventListener('focusin', mark) }
+  }, [])
+  return null
 }

@@ -19,6 +19,9 @@ export type Country = {
   focus: string
 }
 
+/** flag file in /public/flags (flag-icons, MIT) */
+export const FLAG: Record<CountryCode, string> = { uk: 'gb', us: 'us', ca: 'ca', au: 'au', nz: 'nz', eu: 'eu', hk: 'hk', ae: 'ae' }
+
 export const UK_PHONE = '+44 7822 030667'
 export const UK_WHATSAPP = '+44 7822 030667'
 export const INDIA_PHONE = '+91 91572 48585'

@@ -93,8 +93,9 @@ export const SERVICE_GROUPS: { title: string; items: string[] }[] = [
 
 /** Grouped for the "Our technical expertise" section */
 export const SOFTWARE_GROUPS: { title: string; items: string[] }[] = [
-  { title: 'Accounting', items: ['Xero', 'QuickBooks Online', 'QuickBooks Desktop', 'Sage', 'Zoho Books', 'FreeAgent', 'KashFlow'] },
-  { title: 'Tax & practice', items: ['IRIS', 'TaxCalc', 'CCH', 'CaseWare', 'VT'] },
+  { title: 'Accounting', items: ['Xero', 'QuickBooks Online', 'QuickBooks Desktop', 'Sage', 'Sage 50', 'Sage Intacct', 'Zoho Books', 'FreeAgent', 'KashFlow', 'MYOB', 'ABSS', 'TallyPrime'] },
+  { title: 'ERP', items: ['NetSuite', 'SAP', 'Microsoft Dynamics 365', 'Odoo'] },
+  { title: 'Tax & practice', items: ['IRIS', 'TaxCalc', 'CCH', 'Caseware', 'VT', 'Drake Tax', 'UltraTax CS', 'Lacerte', 'ProSeries', 'TaxCycle', 'Taxprep', 'ProFile'] },
   { title: 'Payroll', items: ['BrightPay', 'Moneysoft', 'Capium'] },
   { title: 'Reporting', items: ['Power BI', 'Excel'] },
 ]

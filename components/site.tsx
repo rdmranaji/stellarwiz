@@ -54,7 +54,6 @@ export function Header({ country }: { country?: Country }) {
           <span>ISO 9001 &amp; ISO 27001 certified · GDPR compliant · ACCA Approved Employer (Gold)</span>
           <span className="links">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={telHref(phone)}>{phone}</a>
             <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} className="wa-link" aria-label="Chat with us on WhatsApp">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d={WA_PATH} /></svg>WhatsApp
             </a>
@@ -115,7 +114,7 @@ export function Wave({ fill = '#fff' }: { fill?: string }) {
   )
 }
 
-const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'ACCA Approved Employer · Gold', 'Accountex London exhibitor', 'Led by CA & CMA directors', 'GDPR compliant', 'Xero', 'QuickBooks', 'Sage', 'IRIS', 'CCH', 'TaxCalc', 'BrightPay', 'FreeAgent', 'Zoho Books']
+const TRUST_ITEMS = ['ISO 9001 Quality', 'ISO 27001 Information Security', 'GDPR compliant', 'ACCA Approved Employer · Gold', 'Accountex London exhibitor', 'Led by CA & CMA directors', ...SOFTWARE_GROUPS.flatMap((g) => g.items).filter((x) => x !== 'Excel')]
 
 export function TrustMarquee() {
   const row = TRUST_ITEMS.flatMap((t, i) => [<span key={t}>{t}</span>, <span key={i + 's'} aria-hidden="true">★</span>])

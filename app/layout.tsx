@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { JsonLd } from '@/components/site'
+import { HoverMemory } from '@/components/client'
 import { organizationLd, SITE_URL } from '@/lib/seo'
 import './globals.css'
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={organizationLd()} />
         {children}
+        <HoverMemory />
       </body>
     </html>
   )
