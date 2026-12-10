@@ -22,7 +22,7 @@ export const TEAM: Person[] = [
   {
     slug: 'malhar-dalwadi',
     // Old-site URL did not open (10 Dec). Add Malhar's correct LinkedIn URL here; the button shows again automatically.
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/in/malhar-dalwadi-cma-51b6a2127/',
     story: [
       'Malhar founded Stellarwiz to give accounting firms the kind of reliable, reviewed support he would want for his own clients. He is the third generation of his family in cost and management accounting, and has more than ten years in practice.',
       'He is an associate member of CIMA (UK) with the CGMA designation, an affiliate of CIPFA (UK) and a Fellow of the Institute of Cost Accountants of India. He also holds an MBA in Finance and certifications in SAP FI-CO, GST, information systems security audit (DISSA) and forensic audit (DFA).',
