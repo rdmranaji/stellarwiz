@@ -79,7 +79,7 @@ export function organizationLd() {
       postalCode: '380006',
       addressCountry: 'IN',
     },
-    founder: [{ '@type': 'Person', name: 'Malhar Dalwadi', jobTitle: 'Founder & Director', sameAs: 'https://www.linkedin.com/in/cma-malhar-dalwadi-51b6a2127' }],
+    founder: [{ '@type': 'Person', name: 'Malhar Dalwadi', jobTitle: 'Founder & Director' }],
     employee: [{ '@type': 'Person', name: 'Shuchi Dalwadi', jobTitle: 'Director' }, { '@type': 'Person', name: 'Ashwin Dalwadi', jobTitle: 'Strategic Advisor' }],
     hasCredential: ['ISO 9001', 'ISO 27001', 'ACCA Approved Employer – Trainee Development (Gold)'],
     sameAs: [

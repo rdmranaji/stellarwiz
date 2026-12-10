@@ -34,7 +34,7 @@ export default async function Profile({ params }: Props) {
         <div className="profile-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={m.photo} alt={`${m.name}, ${m.role}`} />
-          <a className="btn btn-navy" href={m.linkedin} rel="noopener" target="_blank">Connect on LinkedIn</a>
+          {m.linkedin && <a className="btn btn-navy" href={m.linkedin} rel="noopener" target="_blank">Connect on LinkedIn</a>}
           <ul className="chips" style={{ listStyle: 'none', padding: 0, margin: 0 }}>{m.credentials.map((x) => <li key={x}><span className="chip" style={{ fontSize: 13, padding: '8px 12px' }}>{x}</span></li>)}</ul>
         </div>
         <div>
@@ -50,7 +50,7 @@ export default async function Profile({ params }: Props) {
       </section>
       <FinalCta country={c} />
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Person', name: m.name.replace(/^(CMA|CA) /, ''), honorificPrefix: m.name.split(' ')[0], jobTitle: m.role, image: m.photo, url: abs(p(c.code, 'about', m.slug)), sameAs: [m.linkedin], worksFor: { '@id': abs('/#org') }, knowsAbout: m.expertise, hasCredential: m.credentials },
+        { '@context': 'https://schema.org', '@type': 'Person', name: m.name.replace(/^(CMA|CA) /, ''), honorificPrefix: m.name.split(' ')[0], jobTitle: m.role, image: m.photo, url: abs(p(c.code, 'about', m.slug)), sameAs: m.linkedin ? [m.linkedin] : undefined, worksFor: { '@id': abs('/#org') }, knowsAbout: m.expertise, hasCredential: m.credentials },
         breadcrumbLd(crumbs.map((x) => ({ name: x.name, path: x.href }))),
       ]} />
     </main>

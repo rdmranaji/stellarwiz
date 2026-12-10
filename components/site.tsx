@@ -555,9 +555,9 @@ export function Team({ country }: { country?: Country }) {
                 </div>
                 <div className="leader-links">
                   <a href={`${country ? p(country.code, 'about') : '/uk/about/'}${m.slug}/`} className="leader-read">Read full profile →</a>
-                  <a href={m.linkedin} className="leader-li" rel="noopener" target="_blank" aria-label={`${m.name} on LinkedIn`}>
+                  {m.linkedin && <a href={m.linkedin} className="leader-li" rel="noopener" target="_blank" aria-label={`${m.name} on LinkedIn`}>
                     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d={LI_PATH} /></svg>
-                  </a>
+                  </a>}
                 </div>
               </div>
             </li>
