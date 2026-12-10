@@ -3,7 +3,8 @@ import { type CountryCode } from '@/lib/countries'
 import { countryParams, sharedMeta } from '@/lib/meta'
 import { PAGES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
-import { categories } from '@/lib/services'
+import { categories, WORK_DESC } from '@/lib/services'
+import { WorkList } from '@/components/client'
 import { ROLES } from '@/lib/hire'
 import { breadcrumbLd, p } from '@/lib/seo'
 
@@ -44,8 +45,8 @@ export default async function Services({ params }: { params: Promise<{ country: 
                   })}</ul>
                 </div>
                 <div>
-                  <h3>Work this team handles</h3>
-                  <ul className="ticks">{k.work.map((w) => <li key={w}>{w}</li>)}</ul>
+                  <h3>Work this team handles <small style={{ fontWeight: 500, color: 'var(--muted)', fontSize: 13 }}>(click for details)</small></h3>
+                  <WorkList items={k.work} descriptions={WORK_DESC} team={k.title} />
                 </div>
               </div>
               <div className="cat-foot">

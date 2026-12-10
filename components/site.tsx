@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import {
-  COUNTRIES, EMAIL, INDIA_PHONE, UK_PHONE, UK_WHATSAPP, phoneFor, telHref, waHref, type Country,
+  COUNTRIES, EMAIL, FLAG, INDIA_PHONE, UK_PHONE, UK_WHATSAPP, phoneFor, telHref, waHref, type Country,
 } from '@/lib/countries'
 import { CLIENT_TYPES, INDUSTRIES, PAGES, startPrice, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
@@ -220,6 +220,7 @@ export function Markets({ current }: { current?: Country }) {
               <span style={{ fontSize: 20, fontWeight: 700 }}>{c.name}</span>
               <span className="focus">{c.focus}</span>
               <span className="sr-only">{main.h1}</span>
+              <img className="mflag" src={`/flags/${FLAG[c.code]}.svg`} alt="" aria-hidden="true" width={64} height={48} loading="lazy" />
             </a>
           )
         })}

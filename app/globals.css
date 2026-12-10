@@ -463,3 +463,21 @@ tr:last-child td { border-bottom: 0; }
 
 .picker ul { min-width: 290px; }
 .picker a { white-space: nowrap; }
+
+/* 10 Dec: flags on market cards, sticky step highlight, service pop-ups */
+.market { position: relative; overflow: hidden; }
+.market .mflag { position: absolute; right: -10px; bottom: -8px; width: 76px; height: auto; border-radius: 6px; opacity: 0.14; transform: rotate(-12deg); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.market:hover .mflag, .market.is-active .mflag, .market.featured .mflag { opacity: 0.32; transform: rotate(-8deg) scale(1.05); }
+.markets.has-active .market.featured:not(.is-active):not(:hover) .mflag { opacity: 0.14; transform: rotate(-12deg); }
+.market > span { position: relative; z-index: 1; }
+.steps li.is-active .circle { background: var(--navy); color: #fff; border-color: var(--navy); }
+.steps.has-active li:not(.is-active):not(:hover) .circle.on { background: #fff; color: var(--navy); border-color: #9fd9e3; }
+.work-btn { all: unset; cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; color: var(--ink); border-bottom: 1px dashed #9fd9e3; line-height: 1.5; }
+.work-btn span { color: var(--teal-text); font-weight: 800; }
+.work-btn:hover, .work-btn:focus-visible { color: var(--navy); border-bottom-color: var(--navy); }
+.work-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.work-pop { position: fixed; inset: 0; z-index: 100; background: rgba(12, 26, 54, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; animation: wpfade 0.18s ease-out; }
+.work-card { background: #fff; border-radius: 22px; padding: 34px; max-width: 540px; width: 100%; box-shadow: 0 30px 80px rgba(12, 26, 54, 0.35); border-top: 6px solid var(--teal); }
+.work-card h3 { text-transform: none; letter-spacing: 0; margin: 8px 0 12px; font-size: 26px; color: var(--navy); }
+.work-card p { line-height: 1.65; color: var(--body); }
+@keyframes wpfade { from { opacity: 0; } to { opacity: 1; } }

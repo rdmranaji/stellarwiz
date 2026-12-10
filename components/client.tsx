@@ -126,6 +126,7 @@ const MODELS = [
   { id: 'hourly', label: 'Hourly', unit: '/hr', note: 'Pay only for the hours you use.' },
   { id: 'partTime', label: 'Part-time', unit: '/mo', note: 'About 80 hours a month, same person every month.' },
   { id: 'fullTime', label: 'Full-time', unit: '/mo', note: 'About 160 hours a month, working only for your firm.' },
+  { id: 'perJob', label: 'Per job', unit: '', note: 'A fixed price for a defined job. Send us the job description and scope of work, and we quote before any work starts.' },
 ] as const
 
 /** "See your price in ten seconds" builder. Shows "Ask for a quote" where local rates aren't set yet. */
@@ -136,7 +137,8 @@ export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quo
   const [model, setModel] = useState<(typeof MODELS)[number]['id']>('fullTime')
   const r = roles.find((x) => x.id === role)!
   const m = MODELS.find((x) => x.id === model)!
-  const value = r[model]
+  const value = model === 'perJob' ? null : r[model]
+  const perJob = model === 'perJob'
   return (
     <div className="calc">
       <div style={{ flex: '1 1 440px', minWidth: 0, position: 'relative' }}>
@@ -161,7 +163,7 @@ export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quo
         {value ? (
           <p className="price">{c.currencySymbol}{value.toLocaleString('en-US')}<small>{m.unit}</small></p>
         ) : (
-          <p className="price" style={{ fontSize: 34 }}>Ask for a quote</p>
+          <p className="price" style={{ fontSize: 34 }}>{perJob ? 'Quoted per job' : 'Ask for a quote'}</p>
         )}
         <p style={{ margin: '0 0 14px', color: 'var(--body)' }}>{m.note}</p>
         <ul style={{ margin: '0 0 18px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8, fontSize: 15, color: 'var(--body)' }}>
@@ -169,9 +171,9 @@ export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quo
           <li>✓ ISO 27001 secured access</li>
           <li>✓ First 10 hours free</li>
         </ul>
-        <a className="btn btn-navy" href={value ? quoteHref : `/${country}/pricing/#quote`}>{value ? 'Start with this team' : 'Get my quote'}</a>
+        <a className="btn btn-navy" href={perJob ? `/${country}/contact/?job=1` : value ? quoteHref : `/${country}/pricing/#quote`}>{perJob ? 'Send your scope of work' : value ? 'Start with this team' : 'Get my quote'}</a>
         <p style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--muted)' }}>
-          {value ? `Starting rates in ${c.currency}. Your final rate depends on experience and scope.` : `${c.currency} rates are on request.`} Prefer a fixed price? Ask for a per-job quote.
+          {perJob ? `Quoted in ${c.currency} once we have seen the job description and scope of work.` : <>{value ? `Starting rates in ${c.currency}. Your final rate depends on experience and scope.` : `${c.currency} rates are on request.`} Prefer a fixed price? Choose Per job.</>}
         </p>
       </div>
     </div>
@@ -181,6 +183,8 @@ export function PriceBuilder({ country, quoteHref }: { country: CountryCode; quo
 /** Enquiry / consultation form. Posts to /api/enquiry, which forwards to the CRM. */
 export function EnquiryForm({ country }: { country: CountryCode }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [model, setModel] = useState('')
+  useEffect(() => { if (new URLSearchParams(location.search).get('job')) setModel('Per job (fixed price)') }, [])
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setState('sending')
@@ -209,12 +213,13 @@ export function EnquiryForm({ country }: { country: CountryCode }) {
         </select>
       </label>
       <label className="field">How would you like to work?
-        <select name="model" defaultValue="">
+        <select name="model" value={model} onChange={(e) => setModel(e.target.value)}>
           <option value="" disabled>Choose one</option>
-          <option>Full-time (about 160 hrs/month)</option><option>Part-time (about 80 hrs/month)</option><option>Hourly</option><option>Fixed price per job</option><option>Not sure yet</option>
+          <option>Full-time (about 160 hrs/month)</option><option>Part-time (about 80 hrs/month)</option><option>Hourly</option><option>Per job (fixed price)</option><option>Not sure yet</option>
         </select>
       </label>
-      <label className="field full">Tell us a little about the work<textarea name="message" /></label>
+      <label className="field full">{model.startsWith('Per job') ? 'Job description and scope of work' : 'Tell us a little about the work'}
+        <textarea name="message" required={model.startsWith('Per job')} placeholder={model.startsWith('Per job') ? 'What the job is, how many clients or entities, period covered, software used and your deadline' : undefined} /></label>
       <label className="field full" style={{ flexDirection: 'row', alignItems: 'center', gap: 10, fontWeight: 400 }}>
         <input type="checkbox" name="consultation" value="yes" style={{ width: 20, height: 20 }} /> I’d like to book a consultation call
       </label>
@@ -469,18 +474,59 @@ export function MtdChecker() {
 
 /** Card grids: the last card you pointed at (or tabbed to) stays highlighted after the mouse leaves */
 export function HoverMemory() {
+  // Card groups where the last card pointed at stays highlighted after the mouse leaves.
+  const GROUPS: [string, string][] = [['.markets', '.market'], ['.steps', 'li'], ['.memory', '.card']]
   useEffect(() => {
     const mark = (e: Event) => {
-      const card = (e.target as HTMLElement | null)?.closest?.('.markets .market') as HTMLElement | null
-      if (!card) return
-      const grid = card.closest('.markets')!
-      grid.querySelectorAll('.market.is-active').forEach((x) => x !== card && x.classList.remove('is-active'))
-      card.classList.add('is-active')
-      grid.classList.add('has-active')
+      const el = e.target as HTMLElement | null
+      for (const [g, item] of GROUPS) {
+        const card = el?.closest?.(`${g} ${item}`) as HTMLElement | null
+        if (!card) continue
+        const grid = card.closest(g)!
+        grid.querySelectorAll('.is-active').forEach((x) => x !== card && x.classList.remove('is-active'))
+        card.classList.add('is-active')
+        grid.classList.add('has-active')
+        return
+      }
     }
     document.addEventListener('mouseover', mark)
     document.addEventListener('focusin', mark)
     return () => { document.removeEventListener('mouseover', mark); document.removeEventListener('focusin', mark) }
   }, [])
   return null
+}
+
+/** "Work this team handles": each item opens a pop-up with its description. */
+export function WorkList({ items, descriptions, team }: { items: string[]; descriptions: Record<string, string>; team: string }) {
+  const [open, setOpen] = useState<string | null>(null)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+  return (
+    <>
+      <ul className="ticks work-list">
+        {items.map((w) => (
+          <li key={w}>
+            {descriptions[w]
+              ? <button type="button" className="work-btn" aria-haspopup="dialog" onClick={() => setOpen(w)}>{w}<span aria-hidden="true">+</span></button>
+              : w}
+          </li>
+        ))}
+      </ul>
+      {open && (
+        <div className="work-pop" role="presentation" onClick={() => setOpen(null)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="work-pop-title" className="work-card" onClick={(e) => e.stopPropagation()}>
+            <p className="eyebrow" style={{ margin: 0 }}>{team}</p>
+            <h3 id="work-pop-title">{open}</h3>
+            <p>{descriptions[open]}</p>
+            <p style={{ fontSize: 14, color: 'var(--muted)' }}>Every file is prepared by our team and checked by a senior reviewer before it reaches you.</p>
+            <button type="button" className="btn btn-navy" autoFocus onClick={() => setOpen(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </>
+  )
 }
