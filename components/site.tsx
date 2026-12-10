@@ -611,13 +611,18 @@ export function TechExpertise() {
     <section id="software" className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
       <div className="row" style={{ gap: 16, alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 28 }}>
         <div><p className="eyebrow">Our technical expertise</p><h2 className="h2" style={{ marginBottom: 0 }}>We work in your software, not ours.</h2></div>
-        <p style={{ margin: 0, color: 'var(--body)', maxWidth: 420, lineHeight: 1.6 }}>No migrations, no new logins for your clients. Our team is trained on the tools UK, US and Australian practices use every day.</p>
+        <p style={{ margin: 0, color: 'var(--body)', maxWidth: 420, lineHeight: 1.6 }}>No migrations, no new logins for your clients. Our team is trained on the tools practices in all eight of our markets use every day.</p>
       </div>
+      {/* Three columns: Accounting | Tax & practice | ERP, Payroll and Reporting stacked in one column */}
       <div className="sw-groups">
-        {SOFTWARE_GROUPS.map((g) => (
-          <div key={g.title} className="sw-group">
-            <p className="sw-title">{g.title}</p>
-            <ul>{g.items.map((i) => <li key={i} className="sw-tile">{i}</li>)}</ul>
+        {[['Accounting'], ['Tax & practice'], ['ERP', 'Payroll', 'Reporting']].map((col) => (
+          <div key={col[0]} className="sw-group">
+            {SOFTWARE_GROUPS.filter((g) => col.includes(g.title)).map((g) => (
+              <div key={g.title} className="sw-sub">
+                <p className="sw-title">{g.title}</p>
+                <ul>{g.items.map((i) => <li key={i} className="sw-tile">{i}</li>)}</ul>
+              </div>
+            ))}
           </div>
         ))}
       </div>
