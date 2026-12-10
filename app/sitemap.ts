@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { COUNTRIES } from '@/lib/countries'
+import { COUNTRIES, COUNTRY_CODES } from '@/lib/countries'
 import { INDUSTRIES, PAGES } from '@/lib/pages'
-import { POSTS } from '@/lib/blog'
+import { postsFor } from '@/lib/blog'
 import { ROLES, roleAlternates } from '@/lib/hire'
 import { TEAM } from '@/lib/company'
 import { abs, keyAlternates, p, SHARED_SECTIONS, sharedAlternates } from '@/lib/seo'
@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
   out.push({ url: abs('/uk/tax-deadlines/'), lastModified: now, priority: 0.7 }, { url: abs('/us/tax-deadlines/'), lastModified: now, priority: 0.7 }, { url: abs('/uk/mtd-income-tax-checker/'), lastModified: now, priority: 0.7 })
-  for (const post of POSTS) out.push({ url: abs(p('uk', 'blog', post.slug)), lastModified: new Date(post.modified), priority: 0.5 })
+  for (const cc of COUNTRY_CODES) for (const post of postsFor(cc)) out.push({ url: abs(p(cc, 'blog', post.slug)), lastModified: new Date(post.modified), priority: 0.5 })
   out.push({ url: abs('/privacy/'), lastModified: now, priority: 0.2 }, { url: abs('/cookies/'), lastModified: now, priority: 0.2 })
   return out
 }

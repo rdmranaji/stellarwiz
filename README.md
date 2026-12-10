@@ -59,3 +59,7 @@ Anything shown as `[in brackets]` on the site is a placeholder:
 - CRM webhook URL for enquiries
 - Privacy and cookie policy text
 - Second website language
+
+## Blog (country-specific, 10 Dec 2026)
+- `data/blog-posts.json`: each post has `market` — `uk` (only in /uk/blog/), `all` (every country, local tax wording, self-canonical + hreflang) or a country code for new local posts.
+- Featured images: `python3 -I scripts/blog-images.py .` renders brand-coloured 1200x630 JPGs into `public/blog/<slug>.jpg`. Run it after adding a post.

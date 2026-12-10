@@ -626,6 +626,7 @@ export function TechExpertise() {
           </div>
         ))}
       </div>
+      <p className="sw-more">…and many more. Working in a different system? Our team learns your software and your process.</p>
     </section>
   )
 }

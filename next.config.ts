@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     return [
       ...(posts as { slug: string }[]).map((x) => ({ source: `/${x.slug}`, destination: `/uk/blog/${x.slug}/`, permanent: true })),
       { source: '/blogs', destination: '/uk/blog/', permanent: true },
+      // UK-only posts live in /uk/blog/; the same address in another country's folder moves there
+      ...(posts as { slug: string; market: string }[]).filter((x) => x.market === 'uk').map((x) => ({
+        source: `/:cc(us|ca|au|nz|eu|hk|ae)/blog/${x.slug}/`, destination: `/uk/blog/${x.slug}/`, permanent: true,
+      })),
       { source: '/frequently-asked-questions', destination: '/uk/faq/', permanent: true },
       { source: '/data-security-and-gdpr', destination: '/uk/data-security/', permanent: true },
       { source: '/about-us', destination: '/uk/about/', permanent: true },
