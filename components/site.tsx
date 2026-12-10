@@ -4,8 +4,9 @@ import {
 } from '@/lib/countries'
 import { CLIENT_TYPES, INDUSTRIES, PAGES, startPrice, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
-import { ENGAGEMENT_MODELS, localise, SERVICE_GROUPS, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
-import { CountryPicker, HeroMap, LocalClock, RotatingWord } from './client'
+import { ENGAGEMENT_MODELS, localise, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
+import { CountryPicker, HeroMap, LocalClock, RotatingWord, WorkList } from './client'
+import { categories, WORK_DESC } from '@/lib/services'
 import { CASE_STUDIES, GOOGLE_RATING, PRICING_DISCLAIMER, REVIEWS, STATS } from '@/lib/proof'
 import { GROWTH, REGIONS, REGULATORY_NOTE } from '@/lib/regions'
 import type { CountryCode } from '@/lib/countries'
@@ -340,28 +341,34 @@ export function CaseStudies({ country, limit = 4, heading = 'Results firms have 
   )
 }
 
-/** Malhar's country copy, detailed service list and local software */
+/** Malhar's detailed country service scope and local software. Collapsed by default (the five teams above are the
+ *  main list) but kept on the page, so visitors can open it and search engines read the full keyword-rich scope. */
 export function RegionalServices({ country }: { country: Country }) {
   const r = REGIONS[country.code]
   return (
-    <section id="local-services" className="wrap" style={{ paddingTop: 80, paddingBottom: 48 }}>
-      <p className="eyebrow">Services in {country.name}</p>
-      <h2 className="h2" style={{ maxWidth: 900 }}>{r.heading}</h2>
-      <div style={{ maxWidth: 860, display: 'grid', gap: 12, marginBottom: 28 }}>
-        {r.intro.map((t) => <p key={t} style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7, fontSize: 17 }}>{t}</p>)}
-        {r.coverage && <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7 }}><b>Regional coverage:</b> {r.coverage}</p>}
-      </div>
-      <div className="table-wrap">
-        <table>
-          <caption className="sr-only">Services offered in {country.name}</caption>
-          <thead><tr><th scope="col">Service</th><th scope="col">What we do</th></tr></thead>
-          <tbody>
-            {r.services.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500 }}>{d}</td></tr>)}
-            {r.software.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: 'var(--tint)', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500, background: 'var(--tint)' }}>{d}</td></tr>)}
-          </tbody>
-        </table>
-      </div>
-      <RegulatoryNote />
+    <section id="local-services" className="wrap" style={{ paddingTop: 32, paddingBottom: 48 }}>
+      <details className="scope">
+        <summary>
+          <span><span className="eyebrow" style={{ display: 'block', marginBottom: 6 }}>Services in {country.name}</span>
+          <span className="scope-title">{r.heading}</span></span>
+          <span className="scope-hint">Full service scope</span>
+        </summary>
+        <div style={{ maxWidth: 860, display: 'grid', gap: 12, margin: '20px 0 28px' }}>
+          {r.intro.map((t) => <p key={t} style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7, fontSize: 17 }}>{t}</p>)}
+          {r.coverage && <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7 }}><b>Regional coverage:</b> {r.coverage}</p>}
+        </div>
+        <div className="table-wrap">
+          <table>
+            <caption className="sr-only">Services offered in {country.name}</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">What we do</th></tr></thead>
+            <tbody>
+              {r.services.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500 }}>{d}</td></tr>)}
+              {r.software.map(([t, d]) => <tr key={t}><th scope="row" style={{ background: 'var(--tint)', fontSize: 15, color: 'var(--ink)' }}>{t}</th><td style={{ fontWeight: 500, background: 'var(--tint)' }}>{d}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <RegulatoryNote />
+      </details>
     </section>
   )
 }
@@ -569,22 +576,26 @@ export function Team({ country }: { country?: Country }) {
   )
 }
 
-/** Every service Stellarwiz offers (from stellarwiz.com) */
+/** The five service teams for a country (Malhar's list, 10 Dec 2026); each item opens a pop-up description */
 export function ServiceCatalogue({ country }: { country?: Country }) {
+  const cc = (country?.code ?? 'uk') as CountryCode
+  const cats = categories(cc)
+  const words = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
   return (
     <section className="tint">
       <div className="wrap section">
         <p className="eyebrow">Everything we do</p>
-        <h2 className="h2">Sixteen services, one team.</h2>
-        <div className="row" style={{ gap: 24, marginTop: 24 }}>
-          {SERVICE_GROUPS.map((g) => (
-            <div key={g.title} className="grow" style={{ background: '#fff', borderRadius: 20, padding: 28 }}>
-              <h3 style={{ margin: '0 0 16px', fontSize: 21 }}>{g.title}</h3>
-              <ul className="ticks" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>{g.items.map((i) => <li key={i}>{localise(i, country?.code)}</li>)}</ul>
+        <h2 className="h2">{words[cats.length]} teams. Every service your firm needs.</h2>
+        <div className="svc-grid">
+          {cats.map((k) => (
+            <div key={k.no} className="svc-card">
+              <p className="svc-no">{k.no}</p>
+              <h3>{k.title}</h3>
+              <WorkList items={k.work} descriptions={WORK_DESC} team={k.title} />
             </div>
           ))}
         </div>
-        {country && <p style={{ marginTop: 20 }}><a href={p(country.code, 'services')} style={{ fontWeight: 700 }}>See the roles you can hire →</a></p>}
+        <p style={{ marginTop: 20 }}><a href={p(cc, 'services')} style={{ fontWeight: 700 }}>See the roles you can hire for each team →</a></p>
       </div>
     </section>
   )

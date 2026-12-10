@@ -3,7 +3,7 @@ import { type CountryCode } from '@/lib/countries'
 import { countryParams, sharedMeta } from '@/lib/meta'
 import { PAGES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
-import { categories, WORK_DESC } from '@/lib/services'
+import { categories, roleKey, WORK_DESC } from '@/lib/services'
 import { WorkList } from '@/components/client'
 import { ROLES } from '@/lib/hire'
 import { breadcrumbLd, p } from '@/lib/seo'
@@ -22,7 +22,7 @@ export default async function Services({ params }: { params: Promise<{ country: 
   return (
     <main>
       <PageHero country={cc} crumbs={crumbs} h1="Build your offshore team"
-        answer={`Hire qualified bookkeepers, accountants, tax preparers and audit staff for your firm in ${c.name}. Pick from four teams below, or mix roles across them. Every file is prepared, then checked by a senior reviewer.`}>
+        answer={`Hire qualified bookkeepers, accountants, tax preparers and audit staff for your firm in ${c.name}. Pick from the ${cats.length} teams below, or mix roles across them. Every file is prepared, then checked by a senior reviewer.`}>
         <nav aria-label="Service categories" className="cat-jump">
           {cats.map((k) => <a key={k.no} href={`#cat-${k.no}`}><span>{k.no}</span>{k.title}</a>)}
         </nav>
@@ -40,7 +40,8 @@ export default async function Services({ params }: { params: Promise<{ country: 
                 <div>
                   <h3>Roles you can hire</h3>
                   <ul className="chips" style={{ listStyle: 'none', padding: 0, margin: 0 }}>{k.roles.map((r) => {
-                    const m = ROLES.find((x) => r.toLowerCase().startsWith(x.title(cc).split(' ')[0]) || (x.key === 'tax' && /tax/i.test(r)) || (x.key === 'audit' && /audit/i.test(r)) || (x.key === 'va' && /virtual/i.test(r)))
+                    const key = roleKey(r)
+                    const m = key ? ROLES.find((x) => x.key === key) : undefined
                     return <li key={r}>{m ? <a className="chip" href={p(cc, 'hire', m.slug(cc))}>{r}</a> : <span className="chip">{r}</span>}</li>
                   })}</ul>
                 </div>
