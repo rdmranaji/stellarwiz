@@ -510,6 +510,15 @@ tr:last-child td { border-bottom: 0; }
   .picker a { white-space: normal; }
 }
 
+/* Small laptops / tablets (861–1100px): keep the country picker and trial button on the right so the country list never opens off-screen */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav { gap: 14px; }
+  .menu { gap: 18px; font-size: 14.5px; }
+}
+@media (min-width: 861px) and (max-width: 1060px) {
+  .menu { order: 3; width: 100%; gap: 26px; font-size: 15px; }
+}
+
 /* ===== Mobile polish (11 Dec 2026). Desktop unchanged: everything below only applies to small screens ===== */
 .mnav, .fl-text, .floaters .fl-trial { display: none; }
 
