@@ -566,15 +566,21 @@ const START: Record<CountryCode, [number, number, number]> = {
 }
 /** UK and Europe know ACCA; elsewhere buyers look for CPA */
 const reviewerTitle = (c: CountryCode) => (['uk', 'eu', 'hk', 'ae'].includes(c) ? 'Manager / CA / ACCA Reviewer' : 'Manager / CA / CPA Reviewer')
-/** Starting rate covers bookkeeping and general accounting support. Specialist roles are quoted ("On request"). */
+/** Rate card approved 11 Dec 2026 ("Stellarwiz_suggested_rate_card.xlsx"): [hourly, part-time 80 hrs, full-time 160 hrs].
+ *  B2B = the rate for accounting firms (unchanged starting rate); then direct bookkeeper, senior, reviewer. */
+const CARD: Record<CountryCode, [number, number, number][]> = {
+  uk: [[12, 800, 1500], [14, 950, 1700], [18, 1250, 2250], [23, 1550, 2700]],
+  us: [[16, 1100, 2000], [18, 1250, 2250], [24, 1650, 3000], [30, 2050, 3600]],
+  ca: [[23, 1500, 2850], [26, 1800, 3200], [34, 2350, 4300], [43, 2900, 5150]],
+  au: [[24, 1550, 2950], [27, 1850, 3300], [35, 2450, 4450], [44, 3000, 5300]],
+  nz: [[29, 1900, 3600], [32, 2250, 4050], [43, 2950, 5400], [54, 3700, 6500]],
+  eu: [[15, 960, 1800], [16, 1150, 2050], [22, 1500, 2700], [27, 1850, 3250]],
+  hk: [[125, 8250, 15500], [140, 9700, 17450], [185, 12800, 23250], [235, 15900, 27900]],
+  ae: [[60, 3850, 7250], [65, 4550, 8150], [87, 6000, 10900], [109, 7450, 13050]],
+}
 const rolesFor = (c: CountryCode): Role[] => {
-  const [hourly, partTime, fullTime] = START[c]
-  return [
-    { id: 'bk', name: 'Bookkeeper / Accountant', hourly, partTime, fullTime },
-    { id: 'tp', name: c === 'us' || c === 'ca' ? 'Tax Preparer' : 'Tax Accountant', hourly: null, partTime: null, fullTime: null },
-    { id: 'sa', name: 'Senior Accountant', hourly: null, partTime: null, fullTime: null },
-    { id: 'mg', name: reviewerTitle(c), hourly: null, partTime: null, fullTime: null },
-  ]
+  const names: [string, string][] = [['bk', 'B2B Bookkeeper / Accountant'], ['bd', 'Bookkeeper / Accountant'], ['sa', 'Senior Accountant'], ['mg', reviewerTitle(c)]]
+  return names.map(([id, name], k) => { const [hourly, partTime, fullTime] = CARD[c][k]; return { id, name, hourly, partTime, fullTime } })
 }
 
 /** null = specialist rate quoted on request */

@@ -40,7 +40,7 @@ function PricingTable({ cc }: { cc: CountryCode }) {
           {RATES[cc].map((r) => (
             <tr key={r.id}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{r.name}</th><td data-label="Hourly">{fmt(r.hourly, '/hr')}</td><td data-label="Part-time (about 80 hrs/month)">{fmt(r.partTime, '/mo')}</td><td data-label="Full-time (about 160 hrs/month)">{fmt(r.fullTime, '/mo')}</td></tr>
           ))}
-          <tr><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>Fixed price per job</th><td colSpan={3} data-label="Price">Quoted after we review the scope</td></tr>
+          <tr><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>Fixed price per job</th><td colSpan={3} data-label=""><em>Quoted after we review the scope</em></td></tr>
         </tbody>
       </table>
     </div>
