@@ -32,7 +32,6 @@ export default function Page() {
           h: '2. Third-party services',
           p: [
             'If you click to chat on WhatsApp or open our Google reviews or LinkedIn profiles, those services may set their own cookies under their own policies once you are on their sites.',
-            'Some images on this site are still served from our previous website while we move them across. No tracking cookies are set by them.',
           ],
         },
         {

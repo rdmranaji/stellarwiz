@@ -4,7 +4,7 @@ import {
   EngagementModels, TechExpertise, FaqList, FinalCta, Hero, HowItWorks, JsonLd, Markets, Pod, Problems, Proof, Security, ServiceCatalogue, Team, TrustMarquee, WhoWeServe, Stats, CaseStudies, RegionalServices, PricingNote,
 } from '@/components/site'
 import { COUNTRY_CODES, type CountryCode } from '@/lib/countries'
-import { HUBS, MAIN_FAQS, PAGES, RATES } from '@/lib/pages'
+import { HUBS, mainFaqs, PAGES, RATES } from '@/lib/pages'
 import { countryOr404 } from '@/lib/route'
 import { buildMetadata, faqLd, p, serviceLd, sharedAlternates } from '@/lib/seo'
 
@@ -70,12 +70,12 @@ export default async function CountryHub({ params }: Props) {
       <HowItWorks />
       <CaseStudies country={c} />
       <Proof />
-      <FaqList faqs={MAIN_FAQS} contactHref={p(cc, 'contact')} />
+      <FaqList faqs={mainFaqs(cc)} contactHref={p(cc, 'contact')} />
       <Markets current={c} />
       <FinalCta country={c} />
       <JsonLd data={[
         serviceLd({ name: `Outsourced accounting services, ${c.name}`, description: HUBS[cc].description, path: p(cc), country: c, lowPrice: RATES[cc][0].hourly }),
-        faqLd(MAIN_FAQS),
+        faqLd(mainFaqs(cc)),
       ]} />
     </main>
   )

@@ -9,7 +9,7 @@ const ROLES_ACC = ['Bookkeeper', 'Accountant', 'AP/AR Assistant', 'Senior Accoun
 const ROLES_TAX = ['Tax Preparer', 'Tax Accountant', 'Senior Tax Accountant', 'Professional Tax Reviewer']
 const ROLES_AUDIT = ['Audit Associate', 'Audit Senior', 'Audit Manager']
 const ROLES_PAY = ['Payroll Assistant', 'Payroll Specialist', 'Senior Payroll Accountant']
-const GROWTH_WORK = ['Cost management accounting & advisory', 'Power BI consulting', 'Inventory management', 'Accounting system integration', 'Virtual assistance', 'Fund management']
+const GROWTH_WORK = ['Cost management accounting & advisory', 'Power BI consulting', 'Inventory management', 'Accounting system integration', 'Virtual assistance', 'Treasury, Cash Flow & Fund Administration Support']
 const ROLES_GROWTH = ['Cost & Management Accountant', 'Power BI Analyst', 'Inventory Management Specialist', 'Accounting Systems Integration Specialist', 'Virtual Assistant', 'Treasury & Working Capital Analyst']
 
 type Plan = { acc: string[]; accRoles: string[]; tax: string[]; audit: string[] | null; pay: string[] }
@@ -82,6 +82,12 @@ export function categories(c: CountryCode): Category[] {
     { title: 'Business Growth & Specialised Services', intro: 'Extra skills your firm can offer clients without hiring a specialist.', roles: ROLES_GROWTH, work: GROWTH_WORK, links: [] },
   ]
   return list.map((k, i) => ({ ...k, no: String(i + 1).padStart(2, '0') }))
+}
+
+/** Quote checklist, question 6: this country's own services (tax and payroll items from SERVICES) */
+export function quoteServices(c: CountryCode): string[] {
+  const s = SERVICES[c]
+  return ['Bookkeeping & reconciliations', 'Accounts payable & receivable', 'Year-end accounts', 'Management accounts', ...s.tax, ...s.pay, ...(s.audit ? ['Audit support'] : []), 'Business growth & specialised services', 'Other']
 }
 
 /** Which "Hire an offshore …" page a role chip links to (null = no page yet) */
@@ -215,5 +221,5 @@ export const WORK_DESC: Record<string, string> = {
   'Inventory management': 'Inventory valuation, stock reconciliation, ageing and ABC analysis, stock turnover, reorder levels and slow-moving stock reports.',
   'Accounting system integration': 'Software implementation support, ERP integration, data migration, chart of accounts set-up, workflow automation and reconciliation with other business apps.',
   'Virtual assistance': 'Dedicated remote administrative support: document management, data entry, invoice administration, email management and back-office coordination.',
-  'Fund management': 'Cash flow planning, fund flow analysis, working capital and liquidity monitoring, treasury reporting and receivables and payables management.',
+  'Treasury, Cash Flow & Fund Administration Support': 'Cash flow planning, fund flow analysis, working capital and liquidity monitoring, treasury reporting and receivables and payables management.',
 }

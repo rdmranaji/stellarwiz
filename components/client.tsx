@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { COUNTRIES, FLAG, getCountry, type CountryCode } from '@/lib/countries'
 import { RATES } from '@/lib/pages'
+import { quoteServices } from '@/lib/services'
 
 const YEAR = 60 * 60 * 24 * 365
 
@@ -197,7 +198,7 @@ export function EnquiryForm({ country }: { country: CountryCode }) {
     }
   }
   if (state === 'sent') {
-    return <p role="status" style={{ fontSize: 18, fontWeight: 700 }}>Thanks. A member of our business development team will reply within one working day.</p>
+    return <p role="status" style={{ fontSize: 18, fontWeight: 700 }}>Thanks for your enquiry. We will revert you shortly.</p>
   }
   return (
     <form className="form" onSubmit={onSubmit}>
@@ -343,7 +344,6 @@ export function ConsultationForm({ country }: { country: CountryCode }) {
   )
 }
 
-const QUOTE_SERVICES = ['Bookkeeping', 'VAT / GST / sales tax', 'Payroll', 'Year-end accounts', 'Tax returns', 'Management accounts', 'Audit support', 'Other']
 
 function quoteCode(cc: CountryCode) {
   const d = new Date()
@@ -395,7 +395,7 @@ export function QuoteBuilder({ country }: { country: CountryCode }) {
       <fieldset><legend>4. Annual turnover of your firm or business</legend><Radio name="turnover" opts={[`Under ${s}1M`, `${s}1M – ${s}5M`, `${s}5M – ${s}20M`, `Over ${s}20M`]} /></fieldset>
       <fieldset><legend>5. Years in business</legend><Radio name="age" opts={['Under 2 years', '2 – 5 years', '5 – 10 years', '10+ years']} /></fieldset>
       <fieldset><legend>6. Services you need</legend>
-        <div className="opts">{QUOTE_SERVICES.map((o) => <label key={o} className="opt"><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}</div>
+        <div className="opts">{quoteServices(country).map((o) => <label key={o} className="opt"><input type="checkbox" name="services" value={o} /><span>{o}</span></label>)}</div>
       </fieldset>
       <fieldset><legend>7. How would you like to work?</legend><Radio name="model" opts={['Dedicated resource', 'Fixed hours', 'Per hour', 'Job-based', 'Not sure yet']} /></fieldset>
       <fieldset><legend>8. Where should we send your quote?</legend>

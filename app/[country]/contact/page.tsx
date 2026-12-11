@@ -31,7 +31,7 @@ export default async function Contact({ params }: { params: Promise<{ country: s
               Monday to Friday
             </p>
           </div>
-          <a className="btn" href={waHref(c.whatsapp)} style={{ background: '#25D366', color: '#0b1a3a' }}>Message us on WhatsApp</a>
+          <a className="btn" href={waHref(c.whatsapp)} target="_blank" rel="noopener noreferrer" style={{ background: '#25D366', color: '#0b1a3a' }}>Message us on WhatsApp</a>
           <a className="btn btn-navy" href="#book">Book a consultation</a>
         </aside>
       </section>

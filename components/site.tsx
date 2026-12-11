@@ -28,6 +28,8 @@ export function Stars() {
   )
 }
 
+const FIRM_ADJ: Record<string, string> = { uk: 'UK', us: 'US', ca: 'Canadian', au: 'Australian', nz: 'New Zealand', eu: 'European', hk: 'Hong Kong', ae: 'UAE' }
+
 function Logo({ href }: { href: string }) {
   return (
     <Link href={href} className="logo" aria-label="Stellarwiz home">
@@ -55,7 +57,7 @@ export function Header({ country }: { country?: Country }) {
           <span>ISO 9001 &amp; ISO 27001 certified · GDPR compliant · ACCA Approved Employer (Gold)</span>
           <span className="links">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} className="wa-link" aria-label="Chat with us on WhatsApp">
+            <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer" className="wa-link" aria-label="Chat with us on WhatsApp">
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d={WA_PATH} /></svg>WhatsApp
             </a>
           </span>
@@ -83,7 +85,7 @@ export function Hero({ country }: { country?: Country }) {
       <Stars />
       <div className="wrap hero">
         <div className="swr" style={{ flex: '1 1 520px', minWidth: 0 }}>
-          <p className="pill"><span className="dot" />{country ? `Outsourced accounting for ${country.name === 'Europe' ? 'European' : country.name} firms` : 'Finance & accounting outsourcing partner since 2023'}</p>
+          <p className="pill"><span className="dot" />{country ? `Outsourced accounting for ${FIRM_ADJ[country.code]} firms` : 'Finance & accounting outsourcing partner since 2023'}</p>
           <h1>More hands for <RotatingWord />.<br />Without another hire.</h1>
           <p className="hero-sub">Accounting firms, CPA and CA practices, and growing businesses use our qualified accountants to work in their software, follow their checklists and send back work that’s already been reviewed. You stay in charge. We just take the pile off your desk.</p>
           <div className="hero-ctas">
@@ -300,7 +302,7 @@ export function Proof() {
           ))}
         </div>
       </div>
-      <p style={{ marginTop: 18, color: 'var(--muted)', fontSize: 14 }}>Under GDPR we don’t publish the names of the firms we work for. Reviews are shown as written on Google.</p>
+      <p style={{ marginTop: 18, color: 'var(--muted)', fontSize: 14 }}>We respect the confidentiality of our clients and our contractual and professional obligations. Client names, logos and engagement details are not disclosed without appropriate authorisation. Client testimonials are based on publicly available Google reviews.</p>
     </section>
   )
 }
@@ -422,7 +424,7 @@ export function FinalCta({ country }: { country?: Country }) {
         <div className="hero-ctas" style={{ justifyContent: 'center' }}>
           <a className="btn btn-cyan" href={cc ? p(cc, 'contact') + '?trial=1' : '#markets'}>Start my free trial</a>
           <a className="btn btn-ghost" href={cc ? p(cc, 'contact') + '#book' : '#markets'}>Book a consultation</a>
-          <a className="btn btn-ghost" href={waHref(country?.whatsapp ?? UK_WHATSAPP)}>Chat on WhatsApp</a>
+          <a className="btn btn-ghost" href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -432,10 +434,10 @@ export function FinalCta({ country }: { country?: Country }) {
 export function Floaters({ country }: { country?: Country }) {
   return (
     <div className="floaters">
-      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
+      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d={WA_PATH} /></svg>
       </a>
-      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP) + '?text=' + encodeURIComponent(`Hi Stellarwiz, I'd like to chat about outsourcing${country ? ` (${country.name})` : ''}.`)} aria-label="Chat with us (opens WhatsApp)" style={{ background: 'var(--navy)' }}>
+      <a target="_blank" rel="noopener noreferrer" href={waHref(country?.whatsapp ?? UK_WHATSAPP) + '?text=' + encodeURIComponent(`Hi Stellarwiz, I'd like to chat about outsourcing${country ? ` (${country.name})` : ''}.`)} aria-label="Chat with us (opens WhatsApp)" style={{ background: 'var(--navy)' }}>
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
       </a>
     </div>
@@ -466,7 +468,7 @@ export function Footer({ country }: { country?: Country }) {
           </p>
           <p className="social" style={{ margin: 0 }}>
             {SOCIAL.map(([label, href, path]) => (
-              <a key={label} href={href} rel="noopener" aria-label={`Stellarwiz on ${label}`}>
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Stellarwiz on ${label}`}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={path} /></svg>
               </a>
             ))}
@@ -502,7 +504,7 @@ export function Footer({ country }: { country?: Country }) {
       <div className="footer-base">
         <div className="wrap">
           <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 certified · GDPR compliant · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span>
-          <span className="credit">Website designed &amp; powered by <a href="https://globalwebguru.com" rel="noopener">Global Web Guru</a></span>
+          <span className="credit">Website designed &amp; powered by <a href="https://globalwebguru.com" target="_blank" rel="noopener">Global Web Guru</a></span>
         </div>
       </div>
     </footer>
@@ -531,9 +533,9 @@ export function PageHero({ crumbs, h1, answer, children, country }: { crumbs: { 
 /** Directors and key stakeholders */
 export function Team({ country }: { country?: Country }) {
   const facts = [
-    ['30+', 'years of combined practice'],
+    ['70+', 'years of combined practice'],
     ['4', 'professional bodies: ICAI, ICMAI, CIMA, CIPFA'],
-    ['2023–24', 'ICMAI President on our board'],
+    ['2023–24', 'Past ICMAI President on our board'],
   ]
   return (
     <section id="team" className="dark leaders" aria-labelledby="team-title">

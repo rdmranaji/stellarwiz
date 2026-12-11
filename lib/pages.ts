@@ -201,7 +201,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       query: 'can I outsource limited company year-end accounts',
       intent: 'Deciding',
       answer: 'Yes. UK practices send us client records and we prepare year-end accounts and working papers in your software, following your checklist. A senior reviewer checks every set before it reaches you, so your team only reviews and signs off. Turnaround is agreed per job, and you can start with a free 10-hour trial.',
-      includes: ['Statutory accounts for limited companies', 'Working papers to your template', 'Corporation tax computations [confirm scope]', 'Sole trader and partnership accounts'],
+      includes: ['Statutory accounts for limited companies', 'Working papers to your template', 'Corporation tax computations, CT600 preparation support and supporting tax schedules for review and submission by the authorised UK tax professional', 'Sole trader and partnership accounts'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
     {
@@ -427,7 +427,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'SMSF accounting outsourcing',
       query: 'outsource SMSF financial statements',
       intent: 'Deciding',
-      answer: 'Stellarwiz prepares SMSF financial statements, member statements and fund tax returns for Australian practices, in your SMSF software. Each fund is checked by a senior reviewer so the file reaches you ready for review and audit. [Confirm SMSF software with Stellarwiz.]',
+      answer: 'Stellarwiz prepares SMSF financial statements, member statements and fund tax returns for Australian practices,. Each fund is checked by a senior reviewer so the file reaches you ready for review and audit. Our team works within your preferred SMSF accounting and administration software, subject to agreed software compatibility and specialist resource availability.',
       includes: ['SMSF financial statements', 'Member statements', 'SMSF annual returns', 'Audit-ready workpapers'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -523,7 +523,7 @@ export const PAGES: Record<CountryCode, SitePage[]> = {
       keyword: 'VAT compliance outsourcing',
       query: 'outsource EU VAT returns and bookkeeping',
       intent: 'Deciding',
-      answer: 'Stellarwiz prepares VAT returns and the bookkeeping behind them for European firms and businesses, in your systems. A senior reviewer checks each return before it goes to you or your local adviser for filing. [Confirm countries covered with Stellarwiz.]',
+      answer: 'Stellarwiz prepares VAT returns and the bookkeeping behind them for European firms and businesses, in your systems. A senior reviewer checks each return before it goes to you or your local adviser for filing. Our European VAT compliance support covers Ireland, Germany, France, the Netherlands, Belgium, Spain, Italy, Portugal, Austria, Denmark, Sweden, Finland, Luxembourg and other EU markets, subject to country-specific service capabilities.',
       includes: ['VAT return preparation', 'VAT reconciliations', 'Bookkeeping behind each return'],
       faqs: [SECURITY_FAQ, TRIAL_FAQ],
     },
@@ -596,11 +596,26 @@ export const CLIENT_TYPES = [
   'SMEs & start-ups', 'Corporate entities', 'Owner-managed businesses',
 ]
 
+/** Local tax wording for the first main FAQ ("VAT" only for UK, UAE and Europe) */
+const LOCAL_TAX: Record<string, string> = {
+  uk: 'VAT and MTD', us: 'sales and use tax', ca: 'GST/HST', au: 'GST and BAS', nz: 'GST',
+  eu: 'VAT', hk: 'Profits Tax, Employer’s Returns and MPF support', ae: 'VAT and Corporate Tax',
+}
+function servicesAnswer(cc?: string) {
+  const tax = (cc && LOCAL_TAX[cc]) || 'indirect tax (VAT, GST and sales tax)'
+  return `Bookkeeping, accounts payable and receivable, bank reconciliations, payroll, ${tax}, year-end accounts, tax return preparation, management reporting and month-end close. Tell us what’s piling up and we’ll match the right people to it.`
+}
+
+/** Main FAQs with the country's own tax wording */
+export function mainFaqs(cc?: string): Faq[] {
+  return MAIN_FAQS.map((f, i) => (i === 0 ? { ...f, a: servicesAnswer(cc) } : f))
+}
+
 export const MAIN_FAQS: Faq[] = [
-  { q: 'What accounting and finance services do you offer?', a: 'Bookkeeping, accounts payable and receivable, bank reconciliations, payroll, VAT and sales tax, year-end accounts, tax return preparation, management reporting and month-end close. Tell us what’s piling up and we’ll match the right people to it.' },
+  { q: 'What accounting and finance services do you offer?', a: servicesAnswer() },
   { q: 'How do you keep our data secure and compliant?', a: 'We are ISO 27001 certified for information security and ISO 9001 for quality, and we handle personal data in line with GDPR. Staff work behind firewalls and VPN, USB drives and printers are disabled, all activity is logged, the office has 24/7 CCTV, and an NDA is signed before any work starts.' },
-  { q: 'What qualifications and software experience does your team have?', a: 'Stellarwiz is led by chartered accountants (ICAI) and cost and management accountants (ICMAI, CIMA/CGMA, CIPFA affiliate), with directors bringing 10 to 30+ years of practice. Our team works daily in Xero, QuickBooks Online and Desktop, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent, Zoho, BrightPay, Moneysoft, Capium and KashFlow. We are also an ACCA Approved Employer (Gold) for trainee development.' },
+  { q: 'What qualifications and software experience does your team have?', a: 'Stellarwiz is led by chartered accountants (ICAI) and cost and management accountants (ICMAI, CIMA/CGMA, CIPFA affiliate), with directors bringing 13 to 45+ years of practice. Our team works daily in Xero, QuickBooks Online and Desktop, Sage, IRIS, CCH, CaseWare, TaxCalc, FreeAgent, Zoho, BrightPay, Moneysoft, Capium and KashFlow. We are also an ACCA Approved Employer (Gold) for trainee development.' },
   { q: 'How do you make sure the work is accurate and on time?', a: 'Every file goes through a preparer, then a senior reviewer, before it reaches you. Your engagement manager tracks deadlines and sends a weekly update.' },
   { q: 'How does pricing work, and how do we get started?', a: 'Choose a dedicated resource, fixed hours each month, per hour, or a fixed price per job, and switch between them any time. Start with a free trial on real work. We then handle the handover from your outgoing bookkeeper and onboard you in about two weeks.' },
-  { q: 'Who leads Stellarwiz?', a: 'Founder and Director CMA Malhar Dalwadi, Director CA Shuchi Dalwadi and Strategic Advisor CMA Ashwin Dalwadi, President of ICMAI for 2023–24.' },
+  { q: 'Who leads Stellarwiz?', a: 'Founder and Director CMA Malhar Dalwadi, Director CA Shuchi Dalwadi and Strategic Advisor CMA Ashwin Dalwadi, past President of ICMAI (2023–24) and a member of its Central Council (2023–27).' },
 ]

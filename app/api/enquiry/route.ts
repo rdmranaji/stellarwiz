@@ -54,7 +54,9 @@ export async function POST(req: Request) {
     delivered = delivered || Boolean(res?.ok)
   }
   if (!key && !hook) {
-    console.log('[enquiry] RESEND_API_KEY / ENQUIRY_WEBHOOK_URL not set; enquiry received:', enquiry.email, enquiry.country)
+    // No delivery set up: say so, so the visitor sees the email/WhatsApp fallback instead of a false "thanks".
+    console.error('[enquiry] RESEND_API_KEY / ENQUIRY_WEBHOOK_URL not set; enquiry NOT delivered:', enquiry.email, enquiry.country)
+    return NextResponse.json({ ok: false, error: 'Enquiry delivery is not set up' }, { status: 503 })
   } else if (!delivered) {
     return NextResponse.json({ ok: false, error: 'Could not deliver enquiry' }, { status: 502 })
   }
