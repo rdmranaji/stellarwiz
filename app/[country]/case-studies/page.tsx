@@ -34,7 +34,7 @@ export default async function CaseStudiesPage({ params }: { params: Promise<{ co
             <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7, fontSize: 17, maxWidth: 880 }}>{cs.summary}</p>
             {cs.quote && <blockquote style={{ margin: 0, fontFamily: 'var(--font-head)', fontSize: 22, fontWeight: 600 }}>“{cs.quote}” <span style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--muted)', fontWeight: 500 }}>Client feedback</span></blockquote>}
             <div className="table-wrap" style={{ background: '#fff' }}>
-              <table>
+              <table className="stack">
                 <caption className="sr-only">Engagement details: {cs.title}</caption>
                 <tbody>{cs.facts.map(([k, v]) => <tr key={k}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{k}</th><td style={{ fontWeight: 600 }}>{v}</td></tr>)}</tbody>
               </table>

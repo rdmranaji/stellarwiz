@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { COUNTRIES, FLAG, getCountry, type CountryCode } from '@/lib/countries'
 import { RATES } from '@/lib/pages'
 import { quoteServices } from '@/lib/services'
@@ -15,6 +15,29 @@ function readCookie(name: string) {
   return document.cookie.split('; ').find((c) => c.startsWith(name + '='))?.split('=')[1]
 }
 
+/** Phone menu (☰). Closes when a link is tapped or the visitor taps outside. */
+export function MobileMenu({ links, trial }: { links: string[][]; trial: string }) {
+  const ref = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const close = (e: MouseEvent) => { if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false }
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [])
+  const shut = () => { if (ref.current) ref.current.open = false }
+  return (
+    <details className="mnav" ref={ref}>
+      <summary aria-label="Open menu">
+        <svg className="i-open" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg className="i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </summary>
+      <div className="mnav-panel">
+        {links.map(([l, h]) => <a key={l} href={h} onClick={shut}>{l}</a>)}
+        <a className="btn btn-cyan" href={trial} onClick={shut}>Try 10 hours free</a>
+      </div>
+    </details>
+  )
+}
+
 /** Country switcher. Picking a country is remembered so the visitor is never redirected back. */
 export function CountryPicker({ current }: { current?: CountryCode }) {
   const c = current ? getCountry(current) : undefined
@@ -23,7 +46,7 @@ export function CountryPicker({ current }: { current?: CountryCode }) {
       <summary aria-label="Choose your country">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {c && <img className="flag" src={`/flags/${FLAG[c.code]}.svg`} alt="" width={20} height={15} />}
-        {c ? `${c.shortName} · ${c.currency}` : 'Country'} ▾
+        {c ? <><span className="pk-name">{c.shortName} · </span>{c.currency}</> : 'Country'} ▾
       </summary>
       <ul>
         {COUNTRIES.map((k) => (

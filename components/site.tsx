@@ -5,7 +5,7 @@ import {
 import { CLIENT_TYPES, INDUSTRIES, PAGES, startPrice, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
 import { ENGAGEMENT_MODELS, localise, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
-import { CountryPicker, HeroMap, LocalClock, RotatingWord, WorkList } from './client'
+import { CountryPicker, HeroMap, MobileMenu, LocalClock, RotatingWord, WorkList } from './client'
 import { categories, WORK_DESC } from '@/lib/services'
 import { CASE_STUDIES, GOOGLE_RATING, PRICING_DISCLAIMER, REVIEWS, STATS } from '@/lib/proof'
 import { GROWTH, REGIONS, REGULATORY_NOTE } from '@/lib/regions'
@@ -54,7 +54,7 @@ export function Header({ country }: { country?: Country }) {
     <>
       <div className="topbar">
         <div className="wrap">
-          <span>ISO 9001 &amp; ISO 27001 certified · GDPR compliant · ACCA Approved Employer (Gold)</span>
+          <span className="tb-certs">ISO 9001 &amp; ISO 27001 certified · GDPR compliant · ACCA Approved Employer (Gold)</span>
           <span className="links">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer" className="wa-link" aria-label="Chat with us on WhatsApp">
@@ -69,7 +69,8 @@ export function Header({ country }: { country?: Country }) {
           <div className="menu">{links.map(([l, h]) => <a key={l} href={h}>{l}</a>)}</div>
           <div className="nav-cta">
             <CountryPicker current={cc} />
-            <a className="btn btn-cyan" href={trial} style={{ fontSize: 15, padding: '13px 22px' }}>Try 10 hours free</a>
+            <a className="btn btn-cyan nav-trial" href={trial} style={{ fontSize: 15, padding: '13px 22px' }}>Try 10 hours free</a>
+            <MobileMenu links={links} trial={trial} />
           </div>
         </nav>
       </header>
@@ -360,7 +361,7 @@ export function RegionalServices({ country }: { country: Country }) {
           {r.coverage && <p style={{ margin: 0, color: 'var(--body)', lineHeight: 1.7 }}><b>Regional coverage:</b> {r.coverage}</p>}
         </div>
         <div className="table-wrap">
-          <table>
+          <table className="stack">
             <caption className="sr-only">Services offered in {country.name}</caption>
             <thead><tr><th scope="col">Service</th><th scope="col">What we do</th></tr></thead>
             <tbody>
@@ -434,12 +435,13 @@ export function FinalCta({ country }: { country?: Country }) {
 export function Floaters({ country }: { country?: Country }) {
   return (
     <div className="floaters">
-      <a href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d={WA_PATH} /></svg>
+      <a className="fl-wa" href={waHref(country?.whatsapp ?? UK_WHATSAPP)} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" style={{ background: '#25D366' }}>
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d={WA_PATH} /></svg><span className="fl-text">WhatsApp</span>
       </a>
-      <a target="_blank" rel="noopener noreferrer" href={waHref(country?.whatsapp ?? UK_WHATSAPP) + '?text=' + encodeURIComponent(`Hi Stellarwiz, I'd like to chat about outsourcing${country ? ` (${country.name})` : ''}.`)} aria-label="Chat with us (opens WhatsApp)" style={{ background: 'var(--navy)' }}>
+      <a className="fl-chat" target="_blank" rel="noopener noreferrer" href={waHref(country?.whatsapp ?? UK_WHATSAPP) + '?text=' + encodeURIComponent(`Hi Stellarwiz, I'd like to chat about outsourcing${country ? ` (${country.name})` : ''}.`)} aria-label="Chat with us (opens WhatsApp)" style={{ background: 'var(--navy)' }}>
         <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
       </a>
+      <a className="fl-trial" href={country ? p(country.code, 'contact') + '?trial=1' : '#markets'}>Try 10 hours free</a>
     </div>
   )
 }

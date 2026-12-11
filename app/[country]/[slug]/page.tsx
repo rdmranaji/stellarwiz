@@ -33,14 +33,14 @@ function PricingTable({ cc }: { cc: CountryCode }) {
   const fmt = (v: number | null, unit: string) => (v ? `${c.currencySymbol}${v.toLocaleString('en-US')}${unit}` : 'On request')
   return (
     <div className="table-wrap">
-      <table>
+      <table className="stack price-table">
         <caption className="sr-only">Starting rates in {c.currency}</caption>
         <thead><tr><th scope="col">Role</th><th scope="col">Hourly</th><th scope="col">Part-time (about 80 hrs/month)</th><th scope="col">Full-time (about 160 hrs/month)</th></tr></thead>
         <tbody>
           {RATES[cc].map((r) => (
-            <tr key={r.id}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{r.name}</th><td>{fmt(r.hourly, '/hr')}</td><td>{fmt(r.partTime, '/mo')}</td><td>{fmt(r.fullTime, '/mo')}</td></tr>
+            <tr key={r.id}><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>{r.name}</th><td data-label="Hourly">{fmt(r.hourly, '/hr')}</td><td data-label="Part-time (about 80 hrs/month)">{fmt(r.partTime, '/mo')}</td><td data-label="Full-time (about 160 hrs/month)">{fmt(r.fullTime, '/mo')}</td></tr>
           ))}
-          <tr><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>Fixed price per job</th><td colSpan={3}>Quoted after we review the scope</td></tr>
+          <tr><th scope="row" style={{ background: '#fff', fontSize: 15, color: 'var(--ink)' }}>Fixed price per job</th><td colSpan={3} data-label="Price">Quoted after we review the scope</td></tr>
         </tbody>
       </table>
     </div>
