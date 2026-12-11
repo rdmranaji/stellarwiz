@@ -4,7 +4,7 @@
  * Microsoft Clarity (heatmaps + recordings): put the project ID in CLARITY_ID once the project exists.
  */
 export const GA_ID = 'G-L0LEQETP9V'
-export const CLARITY_ID: string = ''
+export const CLARITY_ID: string = 'zrh2lhmwc5'
 export const CONSENT_KEY = 'sw_consent' // 'granted' | 'denied', stored in localStorage
 
 /** Search engine ownership tags (Google Search Console + Bing Webmaster Tools, ravi@globalwebguru.com) */
