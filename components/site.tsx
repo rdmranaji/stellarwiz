@@ -5,6 +5,7 @@ import {
 import { CLIENT_TYPES, INDUSTRIES, PAGES, startPrice, type Faq } from '@/lib/pages'
 import { p } from '@/lib/seo'
 import { ENGAGEMENT_MODELS, localise, SOFTWARE_GROUPS, TEAM } from '@/lib/company'
+import { CookieSettingsLink } from '@/components/analytics'
 import { CountryPicker, HeroMap, MobileMenu, LocalClock, RotatingWord, WorkList } from './client'
 import { categories, WORK_DESC } from '@/lib/services'
 import { CASE_STUDIES, GOOGLE_RATING, PRICING_DISCLAIMER, REVIEWS, STATS } from '@/lib/proof'
@@ -505,7 +506,7 @@ export function Footer({ country }: { country?: Country }) {
       </div>
       <div className="footer-base">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 certified · GDPR compliant · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a></span>
+          <span>© {new Date().getFullYear()} Stellarwiz Global Solutions Pvt. Ltd. · ISO 9001 · ISO 27001 certified · GDPR compliant · Udyam UDYAM-GJ-01-0322381 · <a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a> · <CookieSettingsLink /></span>
           <span className="credit">Website designed &amp; powered by <a href="https://globalwebguru.com" target="_blank" rel="noopener">Global Web Guru</a></span>
         </div>
       </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { track } from '@/lib/track'
 import { COUNTRIES, FLAG, getCountry, type CountryCode } from '@/lib/countries'
 import { RATES } from '@/lib/pages'
 import { quoteServices } from '@/lib/services'
@@ -213,11 +214,16 @@ export function EnquiryForm({ country }: { country: CountryCode }) {
     e.preventDefault()
     setState('sending')
     const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+    const kind = String(data.type || (new URLSearchParams(location.search).get('trial') ? 'trial' : 'enquiry'))
+    const ev = { form: 'enquiry', lead_type: kind, service: String(data.service || ''), work_model: String(data.model || ''), consultation: data.consultation ? 'yes' : 'no', site_country: country }
+    track('lead_form_submit', ev)
     try {
       const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, country, page: location.pathname }) })
       setState(res.ok ? 'sent' : 'error')
+      track(res.ok ? 'generate_lead' : 'lead_form_error', { ...ev, status: res.status })
     } catch {
       setState('error')
+      track('lead_form_error', { ...ev, status: 0 })
     }
   }
   if (state === 'sent') {
@@ -338,10 +344,13 @@ export function ConsultationForm({ country }: { country: CountryCode }) {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setState('sending')
     const data = Object.fromEntries(new FormData(e.currentTarget).entries())
+    const ev = { form: 'consultation', lead_type: 'consultation', slot: String(data.slot || ''), site_country: country }
+    track('lead_form_submit', ev)
     try {
       const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, type: 'consultation', consultation: 'yes', timezone: tz, country, page: location.pathname }) })
       setState(res.ok ? 'sent' : 'error')
-    } catch { setState('error') }
+      track(res.ok ? 'generate_lead' : 'lead_form_error', { ...ev, status: res.status })
+    } catch { setState('error'); track('lead_form_error', { ...ev, status: 0 }) }
   }
   if (state === 'sent') return <p role="status" style={{ fontSize: 18, fontWeight: 700 }}>Request received. We’ll confirm your consultation time by email within one working day.</p>
   return (
@@ -388,12 +397,15 @@ export function QuoteBuilder({ country }: { country: CountryCode }) {
     const services = fd.getAll('services').join(', ')
     const answers = Object.fromEntries([...fd.entries()].filter(([k]) => k !== 'services'))
     const qc = quoteCode(country)
+    const ev = { form: 'quote', lead_type: 'quote', quote_code: qc, services, work_model: String(answers.model || answers.work || ''), volume: String(answers.volume || ''), site_country: country }
+    track('lead_form_submit', ev)
     try {
       const res = await fetch('/api/enquiry/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...answers, service: services, type: 'quote', quoteCode: qc, country, page: location.pathname }) })
-      if (!res.ok) throw new Error()
+      if (!res.ok) throw new Error(String(res.status))
       setCode(qc); setState('idle')
-    } catch { setState('error') }
+      track('generate_lead', ev); track('quote_code_generated', ev)
+    } catch (err) { setState('error'); track('lead_form_error', { ...ev, status: Number((err as Error).message) || 0 }) }
   }
   if (code) {
     return (

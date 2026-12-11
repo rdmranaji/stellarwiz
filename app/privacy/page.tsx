@@ -13,7 +13,7 @@ export default function Page() {
     <LegalPage
       title="Privacy policy"
       href="/privacy/"
-      updated="8 December 2026"
+      updated="11 December 2026"
       intro={[
         'At Stellarwiz, we recognise the importance of protecting personal, financial and confidential business information. As an international accounting and finance outsourcing service provider, we are committed to responsible data handling, confidentiality and information security.',
         'This policy explains how we collect, use, store, share and protect personal information obtained through this website, our business communications and our professional service engagements.',
@@ -128,7 +128,7 @@ export default function Page() {
         },
         {
           h: '12. Cookies',
-          p: ['This website uses only a small number of essential cookies. See our cookie policy for details.'],
+          p: ['This website uses a small number of essential cookies and, only if you accept them, analytics cookies from Google Analytics and Microsoft Clarity that help us understand how the site is used (including heatmaps and anonymised session recordings). We do not send your name, email or form answers to these tools. See our cookie policy for the full list and how to change your choice.'],
         },
         {
           h: '13. Other websites',
